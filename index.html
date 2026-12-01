@@ -389,19 +389,51 @@
   </div>
   <script>
     (function () {
-      var synth = window.speechSynthesis;
-      if (!synth || !window.SpeechSynthesisUtterance) { document.documentElement.classList.add("no-tts"); return; }
       var items = Array.prototype.slice.call(document.querySelectorAll("article.item"));
-      var allBtn = document.getElementById("listen-all"), pauseBtn = document.getElementById("listen-pause"), stopBtn = document.getElementById("listen-stop");
+      var allBtn = document.getElementById("listen-all");
+      var pauseBtn = document.getElementById("listen-pause");
+      var stopBtn = document.getElementById("listen-stop");
+      var synth = window.speechSynthesis;
+      var hasSynth = !!(synth && window.SpeechSynthesisUtterance);
+      var canAudio = typeof Audio !== "undefined";
+      if (!canAudio && !hasSynth) { document.documentElement.classList.add("no-tts"); return; }
+
       var voice = null, queue = [], chunks = [], current = null, run = 0, mode = null, speakTimer = null;
+      var engine = null; // "mp3" | "tts"
+      var cues = [];
+      var mp3All = null;
+      var mp3Item = items.map(function () { return null; });
+
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function itemSrc(i) { return "audio/item-" + pad(i + 1) + ".mp3"; }
+      var allSrc = "audio/boletim.mp3";
+
+      var audio = null;
+      if (canAudio) {
+        audio = new Audio();
+        audio.preload = "metadata";
+        audio.setAttribute("playsinline", "true");
+        audio.setAttribute("webkit-playsinline", "true");
+      }
+
+      if (canAudio) {
+        fetch("audio/cues.json", { credentials: "same-origin" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d && d.items) cues = d.items; })
+          .catch(function () {});
+      }
+
       function pickVoice() {
+        if (!hasSynth) return;
         var v = synth.getVoices();
         voice = v.filter(function (x) { return /^pt[-_]BR/i.test(x.lang); })[0]
           || v.filter(function (x) { return /^pt/i.test(x.lang); })[0]
           || null;
       }
-      pickVoice();
-      if ("onvoiceschanged" in synth) synth.onvoiceschanged = pickVoice;
+      if (hasSynth) {
+        pickVoice();
+        if ("onvoiceschanged" in synth) synth.onvoiceschanged = pickVoice;
+      }
 
       function textOf(a) {
         var parts = [];
@@ -427,19 +459,24 @@
         b.textContent = "▶ Ouvir";
         b.setAttribute("aria-label", "Ouvir: " + a.querySelector("h2").textContent);
         b.addEventListener("click", function () {
-          if (current === i && mode === "item" && !synth.paused) stop();
-          else start([i], "item");
+          if (mode === "item" && current === i && engine && !isPaused()) stop();
+          else startItem(i);
         });
         a.querySelector("p.source").after(b);
         a._btn = b;
       });
 
+      function isPaused() {
+        if (engine === "mp3" && audio) return audio.paused && mode !== null;
+        if (engine === "tts" && synth) return !!synth.paused;
+        return false;
+      }
+
       function ui() {
-        var on = current !== null;
+        var on = mode !== null;
         pauseBtn.hidden = stopBtn.hidden = !on;
-        pauseBtn.textContent = synth.paused ? "▶ Continuar" : "❚❚ Pausar";
+        pauseBtn.textContent = isPaused() ? "▶ Continuar" : "❚❚ Pausar";
         allBtn.setAttribute("aria-pressed", on && mode === "all" ? "true" : "false");
-        allBtn.textContent = on && mode === "all" ? "▶ Ouvir o boletim" : "▶ Ouvir o boletim";
         items.forEach(function (a, i) {
           var here = current === i;
           a.classList.toggle("listening", here);
@@ -448,10 +485,83 @@
         });
       }
 
+      function clearAudioHandlers() {
+        if (!audio) return;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.ontimeupdate = null;
+      }
+
+      function hushAudio() {
+        if (!audio) return;
+        clearAudioHandlers();
+        try { audio.pause(); } catch (e) {}
+        try { audio.currentTime = 0; } catch (e) {}
+      }
+
+      function hushTts() {
+        if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+        queue = []; chunks = [];
+        if (hasSynth) { try { synth.cancel(); } catch (e) {} }
+      }
+
+      function stop() {
+        run++;
+        hushTts();
+        hushAudio();
+        current = null; mode = null; engine = null;
+        ui();
+      }
+
+      function highlightFromTime() {
+        if (mode !== "all" || !cues.length || !audio) return;
+        var t = audio.currentTime;
+        var idx = null;
+        for (var i = 0; i < cues.length; i++) {
+          if (t >= cues[i].start && t < cues[i].end) { idx = cues[i].index; break; }
+        }
+        if (idx !== current) {
+          current = idx;
+          ui();
+          if (idx !== null) {
+            try { items[idx].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+          }
+        }
+      }
+
+      function playMp3(src, m, itemIndex) {
+        var my = ++run;
+        hushTts();
+        clearAudioHandlers();
+        try { audio.pause(); } catch (e) {}
+        engine = "mp3";
+        mode = m;
+        current = (m === "item") ? itemIndex : null;
+        audio.onended = function () { if (run === my) stop(); };
+        audio.onerror = function () { if (run === my) fallbackTts(m, itemIndex); };
+        audio.ontimeupdate = function () { if (run === my) highlightFromTime(); };
+        audio.src = src;
+        var p = audio.play();
+        if (p && p.catch) {
+          p.catch(function () { if (run === my) fallbackTts(m, itemIndex); });
+        }
+        if (m === "item") {
+          try { items[itemIndex].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+        }
+        ui();
+      }
+
+      function fallbackTts(m, itemIndex) {
+        hushAudio();
+        if (!hasSynth) { stop(); return; }
+        var list = (m === "all") ? items.map(function (_, i) { return i; }) : [itemIndex];
+        startTts(list, m);
+      }
+
       function speakNext(r) {
         if (r !== run) return;
         if (!chunks.length) {
-          if (!queue.length) { current = null; mode = null; ui(); return; }
+          if (!queue.length) { current = null; mode = null; engine = null; ui(); return; }
           current = queue.shift();
           chunks = splitText(textOf(items[current]));
           try { items[current].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
@@ -466,33 +576,45 @@
         ui();
       }
 
-      function start(list, m) {
+      function startTts(list, m) {
         run++;
+        hushAudio();
         if (speakTimer) clearTimeout(speakTimer);
-        synth.cancel();
+        if (hasSynth) { try { synth.cancel(); } catch (e) {} }
+        engine = "tts";
         mode = m;
         queue = list.slice();
         chunks = [];
         current = null;
-        // Chrome often drops speak() if it runs in the same turn as cancel()
         speakTimer = setTimeout(function () { speakNext(run); }, 80);
         ui();
       }
-      function stop() {
-        run++;
-        if (speakTimer) clearTimeout(speakTimer);
-        queue = []; chunks = []; current = null; mode = null;
-        synth.cancel();
-        ui();
+
+      function startAll() {
+        if (mode === "all" && engine) { stop(); return; }
+        if (canAudio && mp3All !== false) playMp3(allSrc, "all", 0);
+        else if (hasSynth) startTts(items.map(function (_, i) { return i; }), "all");
       }
 
-      allBtn.addEventListener("click", function () {
-        if (mode === "all" && current !== null) stop();
-        else start(items.map(function (_, i) { return i; }), "all");
-      });
+      function startItem(i) {
+        if (canAudio && mp3Item[i] !== false) playMp3(itemSrc(i), "item", i);
+        else if (hasSynth) startTts([i], "item");
+      }
+
+      allBtn.addEventListener("click", startAll);
       pauseBtn.addEventListener("click", function () {
-        if (synth.paused) synth.resume(); else synth.pause();
-        ui();
+        if (engine === "mp3" && audio) {
+          if (audio.paused) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            audio.pause();
+          }
+          ui();
+        } else if (engine === "tts" && hasSynth) {
+          if (synth.paused) synth.resume(); else synth.pause();
+          ui();
+        }
       });
       stopBtn.addEventListener("click", stop);
       window.addEventListener("pagehide", stop);
