@@ -155,6 +155,10 @@ O Gilson combinou (1º/12) liberar espaço: `audio/` no site guarda **só o bole
 O Piper erra números com vírgula, ordinais, siglas e palavras em inglês ("data center", "megawatts", "Satoshi") e nomes raros ("Jhade"). Quando algo soar mal, reescreva só o texto falado (por extenso, separando sílabas ou trocando por sinônimo) e gere de novo.
 - **Marca e Caetité na voz (Gilson aprovou em 1º/12):** no texto falado, escreva a marca como "Pícsel Nécsso" (com "Pixel Nexo" o Piper diz "pichéu nécsso"). Na abertura falada, use vírgula: "Pícsel Nécsso Notícias. Caetité, e região, …". Na página, continua "PixelNexo" e "Caetité e região". Só muda o texto falado.
 
+## Botão Instalar (1º de dezembro de 2026)
+
+O Gilson pediu um botão **Instalar** no Notícias. Fica no topo, à direita, **ao lado do Compartilhar**, dentro de `<div class="masthead-actions">`: `#install-noticias` (mesmas cores #F6D732 / #1B0F00; redondo só com ícone no celular, com a palavra "Instalar" a partir de 720px), e logo abaixo do cabeçalho o aviso `#install-hint`. O script usa `beforeinstallprompt` (Chrome/Android/Edge) e chama `prompt()`; no iPhone/iPad e no Firefox mostra a explicação de como adicionar à tela inicial; some se o app já estiver instalado. Em toda edição (7h, 14h, dia novo), **mantenha esse botão, o aviso e o script** como estão; não remova nem mude sem o Gilson pedir.
+
 ## Botão Compartilhar (1º de dezembro de 2026)
 
 - No topo, à direita, `#share-noticias` com as cores do pixelnexo.com.br (fundo #F6D732, ícone #1B0F00). Usa `navigator.share`; se não tiver, abre `https://wa.me/?text=` com o link https://noticias.pixelnexo.com.br/. Não mude sem o Gilson pedir.
