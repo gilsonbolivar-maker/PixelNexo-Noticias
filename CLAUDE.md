@@ -153,3 +153,4 @@ O Gilson combinou (1º/12) liberar espaço: `audio/` no site guarda **só o bole
 
 ### Pronúncia
 O Piper erra números com vírgula, ordinais, siglas e palavras em inglês ("data center", "megawatts", "Satoshi") e nomes raros ("Jhade"). Quando algo soar mal, reescreva só o texto falado (por extenso, separando sílabas ou trocando por sinônimo) e gere de novo.
+- **Marca e Caetité na voz (Gilson aprovou em 1º/12):** no texto falado, escreva a marca como "Pícsel Nécsso" (com "Pixel Nexo" o Piper diz "pichéu nécsso"). Na abertura falada, use vírgula: "Pícsel Nécsso Notícias. Caetité, e região, …". Na página, continua "PixelNexo" e "Caetité e região". Só muda o texto falado.
