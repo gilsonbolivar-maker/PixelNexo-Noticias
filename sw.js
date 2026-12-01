@@ -1,7 +1,7 @@
 // PixelNexo Notícias — service worker
 // Página: rede primeiro (notícias sempre frescas), cache só se estiver offline.
 // Fontes e ícones: cache primeiro.
-const VERSION = "pn-v2-2026-12-01";
+const VERSION = "pn-v3-2026-12-01";
 const STATIC = [
   "./",
   "./index.html",
@@ -47,6 +47,21 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
+    );
+    return;
+  }
+
+  // Áudio: rede primeiro, para o boletim novo não ficar preso no cache.
+  // Não entra no addAll do install (os MP3 são pesados). Se a rede falhar, usa cópia opcional.
+  if (/\/audio\//.test(url.pathname)) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }
