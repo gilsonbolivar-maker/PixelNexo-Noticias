@@ -1,89 +1,89 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 6.702313,
-    "duration": 6.702313
+    "end": 6.737143,
+    "duration": 6.737143
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 7.202,
-      "end": 41.624,
-      "duration": 34.422
+      "start": 7.237,
+      "end": 41.497,
+      "duration": 34.26
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 42.274,
-      "end": 73.001,
-      "duration": 30.727
+      "start": 42.147,
+      "end": 72.792,
+      "duration": 30.645
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 73.651,
-      "end": 99.77,
-      "duration": 26.119
+      "start": 73.442,
+      "end": 99.422,
+      "duration": 25.98
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 100.42,
-      "end": 136.547,
-      "duration": 36.127
+      "start": 100.072,
+      "end": 136.048,
+      "duration": 35.976
     },
     {
       "index": 4,
       "file": "item-05",
-      "start": 137.197,
-      "end": 154.176,
-      "duration": 16.979
+      "start": 136.698,
+      "end": 153.805,
+      "duration": 17.107
     },
     {
       "index": 5,
       "file": "item-06",
-      "start": 154.826,
-      "end": 184.243,
-      "duration": 29.416
+      "start": 154.455,
+      "end": 184.045,
+      "duration": 29.591
     },
     {
       "index": 6,
       "file": "item-07",
-      "start": 184.893,
-      "end": 223.386,
-      "duration": 38.494
+      "start": 184.695,
+      "end": 223.7,
+      "duration": 39.005
     },
     {
       "index": 7,
       "file": "item-08",
-      "start": 224.036,
-      "end": 253.022,
-      "duration": 28.985
+      "start": 224.35,
+      "end": 253.114,
+      "duration": 28.765
     },
     {
       "index": 8,
       "file": "item-09",
-      "start": 253.672,
-      "end": 288.322,
-      "duration": 34.651
+      "start": 253.764,
+      "end": 288.299,
+      "duration": 34.535
     },
     {
       "index": 9,
       "file": "item-10",
-      "start": 288.972,
-      "end": 317.692,
-      "duration": 28.72
+      "start": 288.949,
+      "end": 317.634,
+      "duration": 28.685
     },
     {
       "index": 10,
       "file": "item-11",
-      "start": 318.342,
-      "end": 359.553,
-      "duration": 41.211
+      "start": 318.284,
+      "end": 359.692,
+      "duration": 41.408
     }
   ],
-  "total": 359.903,
+  "total": 360.042,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5
 }
