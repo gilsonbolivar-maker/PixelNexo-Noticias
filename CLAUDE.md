@@ -58,12 +58,12 @@ Item de outro dia:
 1. `cd ~/PixelNexo-Noticias && git pull`
 2. Escolha as notícias (região, sem o que a regra 5 manda deixar de fora).
 3. Reescreva e coloque os `<article>` no `<main>`, na ordem certa: no mesmo dia, edição das 14h em cima, edição das 7h embaixo. Cada item com fonte e link. Sem fonte, não entra.
-4. Atualize `.dateline` e `<title>` se for um boletim de outro dia. Às 7h, o index é página nova do dia; o dia anterior vai para `AAAA-MM-DD.html` quando essa estrutura estiver no ar (veja a seção "Duas edições por dia").
+4. Atualize `.dateline` e `<title>` se for um boletim de outro dia. Às 7h, o index é página nova do dia; o dia anterior vai para `AAAA-MM-DD.html` (veja a seção "Duas edições por dia").
 5. Confira o HTML (tags fechadas) e que cada link de fonte abre (HTTP 200).
 6. **Inclusão automática autorizada em 1º/12/2026:** não é preciso mostrar o texto ao Gilson antes de publicar as edições das 7h e das 14h. As regras de reescrever, região, o que fica de fora e fonte em cada item continuam obrigatórias.
 7. Publique: `git add index.html && git commit -m "Boletim DD de mês de AAAA" && git push origin main`. Se mexer em `sw.js`, `manifest.webmanifest`, ícones, fontes, `edicoes.json` ou páginas datadas, inclua esses arquivos no commit e suba o `VERSION` em `sw.js` (ex.: `pn-v6-AAAA-MM-DD-07h` ou `pn-v6-AAAA-MM-DD-14h`).
 8. Espere o Pages atualizar e confira https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/ (o texto novo tem que aparecer).
-9. A Cloudflare **atualiza sozinha** com o `git push` em `main`. O projeto Pages `pixelnexo-noticias` está ligado ao GitHub. O build copia `index.html`, `manifest.webmanifest`, `sw.js`, favicons, `fonts/` e `icons/` para `dist/` (o `CLAUDE.md` e o `README.md` não vão pro ar). Quando as páginas datadas entrarem no ar, o build também precisa copiar `edicoes.json` e os `AAAA-MM-DD.html`. Não invente token nem rode wrangler. Espere o deploy da Cloudflare e confira https://noticias.pixelnexo.com.br/.
+9. A Cloudflare **atualiza sozinha** com o `git push` em `main`. O projeto Pages `pixelnexo-noticias` está ligado ao GitHub. O build copia `index.html`, `404.html`, `sw.js`, `manifest.webmanifest`, favicons, `edicoes.json`, `fonts/`, `icons/`, `audio/` e os `AAAA-MM-DD.html` para `dist/` (o `CLAUDE.md` e o `README.md` não vão pro ar). Não invente token nem rode wrangler. Espere o deploy da Cloudflare e confira https://noticias.pixelnexo.com.br/.
 10. O endereço principal continua sendo https://noticias.pixelnexo.com.br/.
 
 Não apague notícia, arquivo ou commit antigo sem o Gilson decidir. Se precisar tirar algo da página, comente com ele antes. Não use `rm` em coisa que não foi combinado apagar.
@@ -76,7 +76,7 @@ O Gilson pediu o site instalável, responsivo, e o botão **Ouvir**.
 - App instalável: `manifest.webmanifest` (nome PixelNexo Notícias, ícone PixelNexo), `sw.js` (página sempre busca a rede primeiro; fontes e ícones ficam em cache; se estiver offline, mostra a última página), ícones em `icons/`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
 - Layout responsivo, sem barra de lado, de celular estreito a computador. Coluna até ~740px. Links de Fonte com área de toque maior no celular.
 - **Ouvir** toca os áudios gravados com o Piper (ver seção abaixo). Se um MP3 faltar, cai na voz do aparelho (`speechSynthesis`, pt-BR). **Não é a rádio**. Tem "Ouvir o boletim" no topo (Pausar / Continuar / Parar) e "Ouvir" em cada notícia. Lê título e texto; não lê data, fonte nem rodapé. Os botões são criados pelo script; não coloque botão dentro do `<article>` na mão. Se o aparelho não tiver voz, os botões ficam escondidos.
-- Os 11 textos e o rodapé continuam iguais.
+- O rodapé de crédito continua em toda página do boletim.
 
 ## O que este boletim não é
 
@@ -88,10 +88,10 @@ O Gilson pediu o site instalável, responsivo, e o botão **Ouvir**.
 ## Onde o boletim está no ar (1º de dezembro de 2026)
 
 - **Endereço principal, escolhido pelo Gilson:** https://noticias.pixelnexo.com.br/
-- Cloudflare Pages, projeto `pixelnexo-noticias` (conta Gbolivarf), ligado ao GitHub `gilsonbolivar-maker/PixelNexo-Noticias`, branch `main`. Cada push em `main` publica. Build: `mkdir -p dist && cp index.html sw.js manifest.webmanifest favicon.svg favicon-32.png apple-touch-icon.png dist/ && cp -r fonts icons audio dist/`, pasta de saída `dist`. Preview de outras branches está desligado. Endereço técnico: https://pixelnexo-noticias.pages.dev/
+- Cloudflare Pages, projeto `pixelnexo-noticias` (conta Gbolivarf), ligado ao GitHub `gilsonbolivar-maker/PixelNexo-Noticias`, branch `main`. Cada push em `main` publica. Build: `mkdir -p dist && cp index.html 404.html sw.js manifest.webmanifest favicon.svg favicon-32.png apple-touch-icon.png edicoes.json dist/ && cp -r fonts icons audio dist/ && (cp 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].html dist/ 2>/dev/null || true)`, pasta de saída `dist`. Preview de outras branches está desligado. Endereço técnico: https://pixelnexo-noticias.pages.dev/
 - DNS: CNAME `noticias.pixelnexo.com.br` → `pixelnexo-noticias.pages.dev`, com proxy da Cloudflare. Não mexa em `aurora`, `radio`, `n8n` nem nos outros registros.
 - GitHub Pages continua no ar: https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/
-- No site vão `index.html`, `audio/`, o PWA (`manifest.webmanifest`, `sw.js`, favicons, `icons/`) e `fonts/`. Não publique `CLAUDE.md`, `README.md` nem imagens de prévia.
+- No site vão `index.html`, `404.html`, `edicoes.json`, as páginas `AAAA-MM-DD.html`, `audio/`, o PWA (`manifest.webmanifest`, `sw.js`, favicons, `icons/`) e `fonts/`. Não publique `CLAUDE.md`, `README.md` nem imagens de prévia.
 
 ## Status em 1º de dezembro de 2026
 
@@ -105,12 +105,12 @@ O Gilson gostou da voz da Oracle e pediu áudio em cada notícia. É de graça: 
 - Motor: Piper (binário local) + voz `pt_BR-faber-medium` (masculina, neural, 22 kHz), tudo em `~/PixelNexo-Noticias-voz/` (fora do git). Nada instalado no sistema.
   - `piper/piper`, `voices/pt_BR-faber-medium.onnx(.json)`
   - `scripts/textos/intro.txt` e `scripts/textos/item-NN.txt`: **texto falado** (o que a voz lê)
-  - `scripts/textos_falados.py`: fonte desses textos (INTRO + lista ITEMS); `python3 scripts/textos_falados.py scripts/textos` regrava os .txt
+  - `scripts/textos_falados.py`: **legado** (só tem os 11 textos de 1º/12 e um `assert` de 11). Não use para as edições novas: escreva `scripts/textos/intro.txt` e `scripts/textos/item-NN.txt` direto.
   - `scripts/gerar-mp3.sh`: gera tudo. Rode: `bash ~/PixelNexo-Noticias-voz/scripts/gerar-mp3.sh`
   - Saída: `site-audio/` (boletim.mp3, item-01..11.mp3, cues.json); trabalho em `wav/`, `mp3/`, log em `gerar-log.txt`
 - No site: `audio/boletim.mp3`, `audio/item-01.mp3` … `item-11.mp3`, `audio/cues.json`. MP3 mono 96 kbps, volume normalizado.
 - Tempo: ~1,5 min para gerar o boletim inteiro (~6 min de áudio). Uma notícia ~5–10 s.
-- Hoje o script gera exatamente `item-01`..`item-11` (lista fixa no laço e no Python do concat). Se o número de notícias mudar, ajuste os dois lugares no `gerar-mp3.sh`.
+- O `gerar-mp3.sh` agora **conta** os `scripts/textos/item-NN.txt` (01..N, sem buracos, sem sobra) e gera N itens. Rode com `DIA=AAAA-MM-DD`: o dia e N vão para `cues.json` (`dia`, `itens`), e a página só toca o MP3 se o dia e o número de itens baterem com a página; senão cai na voz do aparelho. Ele também move (`mv`) o `site-audio/` anterior para `arquivo/site-audio-<data-hora>/`. Cópia do script antigo: `scripts/gerar-mp3.sh.antes-2026-12-01-11fixos`.
 
 ### Como a página usa
 - "Ouvir o boletim" toca `audio/boletim.mp3`; o destaque da notícia em andamento vem de `audio/cues.json` (início/fim de cada item no boletim).
@@ -122,21 +122,21 @@ O Gilson gostou da voz da Oracle e pediu áudio em cada notícia. É de graça: 
 ### Passo a passo quando o boletim mudar
 1. `cd ~/PixelNexo-Noticias && git pull`
 2. Edite os `<article>` (regras de sempre; fonte em cada um; 14h em cima, 7h embaixo). A inclusão automática está autorizada (veja a seção "Duas edições por dia"): não precisa mostrar o texto antes de publicar.
-3. Escreva o **texto falado** de cada notícia em `scripts/textos_falados.py` (título + texto; sem data `.when`, sem Fonte, sem rodapé), **na mesma ordem da página**. Atualize `INTRO` com a data do `.dateline`. Expanda para a voz:
+3. Escreva o **texto falado** em `~/PixelNexo-Noticias-voz/scripts/textos/`: `intro.txt` e `item-01.txt` … `item-NN.txt` (título + texto; sem data `.when`, sem Fonte, sem rodapé), **na mesma ordem da página** (14h em cima, 7h embaixo). Abertura (`intro.txt`): "Pícsel Nécsso Notícias. Caetité, e região, <dia da semana>, <data por extenso>." Em edição das 7h (dia novo), mova a pasta antiga: `mv ~/PixelNexo-Noticias-voz/scripts/textos ~/PixelNexo-Noticias-voz/arquivo/textos-AAAA-MM-DD-HHMM && mkdir ~/PixelNexo-Noticias-voz/scripts/textos`. Em edição das 14h, os textos das 7h já estão lá: renumere (as novas ficam em `item-01…`, as das 7h seguem) sem deixar buraco nem sobra. Expanda para a voz:
    - números e porcentagens: "51,23%" → "cinquenta e um vírgula vinte e três por cento"; "1,5 milhão" → "um milhão e quinhentos mil"
    - datas: "1º" → "primeiro"; "quarta (2)" → "quarta, dia dois"; anos por extenso
    - "R$ 35 mil" → "trinta e cinco mil reais"; "8h às 14h" → "oito horas às quatorze horas"; "nº 302" → "número trezentos e dois"; "Dra." → "Doutora"; "17º BPM" → "décimo sétimo Batalhão de Polícia Militar"; "m³" → "metros cúbicos"; "5 MW" → "cinco megawatts"
    - siglas soletradas com espaço: "U B S", "F P M", "I C M S", "C G N"; "INMET" → "Inmet"
-   - "PixelNexo" → "Pixel Nexo"; tire travessões e aspas; tire parênteses
+   - "PixelNexo" → "Pícsel Nécsso" (nunca "Pixel Nexo": o Piper diz "pichéu"); tire travessões e aspas; tire parênteses
    - **Não mude o sentido.** O texto da página continua o original.
-4. `python3 ~/PixelNexo-Noticias-voz/scripts/textos_falados.py ~/PixelNexo-Noticias-voz/scripts/textos`
-5. Arquive o conjunto atual antes de trocar: `mkdir -p ~/PixelNexo-Noticias-voz/arquivo/AAAA-MM-DD && mv ~/PixelNexo-Noticias/audio/* ~/PixelNexo-Noticias-voz/arquivo/AAAA-MM-DD/` (data do boletim antigo).
-6. `bash ~/PixelNexo-Noticias-voz/scripts/gerar-mp3.sh` (gera itens, boletim com vinheta + pausas de 0,65 s, e cues.json).
+4. (Passo antigo do `textos_falados.py`: não se usa mais.)
+5. Arquive o `audio/` atual do site antes de trocar: `mkdir -p ~/PixelNexo-Noticias-voz/arquivo/AAAA-MM-DD-HHMM && mv ~/PixelNexo-Noticias/audio/* ~/PixelNexo-Noticias-voz/arquivo/AAAA-MM-DD-HHMM/` (nunca `rm`).
+6. `DIA=AAAA-MM-DD bash ~/PixelNexo-Noticias-voz/scripts/gerar-mp3.sh` (gera itens, boletim com vinheta + pausas de 0,65 s, e `cues.json` com `dia` e `itens`). Dura uns 2 minutos.
 7. `cp ~/PixelNexo-Noticias-voz/site-audio/* ~/PixelNexo-Noticias/audio/`
 8. Se entrou, saiu ou mudou a ordem de notícia: regenere **todos** os itens e o boletim, nunca só um.
 
 ### Conferir antes de mostrar
-- Número de `item-NN.mp3` = número de `<article class="item">` na página; nenhum arquivo vazio.
+- Número de `item-NN.mp3` = número de `<article class="item">` na página (somando as duas edições); nenhum arquivo vazio; `cues.json` com `dia` = o dia do `data-dia` do `index.html` e `itens` = esse número.
 - `gerar-log.txt`: `words_per_sec` entre ~2,4 e 3,1 em todos (fora disso, algo foi cortado ou travou).
 - `cues.json` tem um item por notícia e `total` ≈ duração do boletim.
 - Textos da página iguais, menos as notícias novas aprovadas.
@@ -146,7 +146,7 @@ O Gilson gostou da voz da Oracle e pediu áudio em cada notícia. É de graça: 
 - Inclusão automática autorizada (1º/12/2026): não precisa mostrar o texto antes de publicar. Fonte em cada item continua obrigatória.
 - Suba o `VERSION` em `sw.js` (ex.: `pn-v6-AAAA-MM-DD-07h` ou `pn-v6-AAAA-MM-DD-14h`). O `sw.js` busca áudio na rede primeiro e não põe MP3 no cache de instalação.
 - `git add index.html sw.js audio/ && git commit -m "Boletim DD de mês de AAAA com áudio" && git push origin main`
-- A Cloudflare precisa copiar `audio/` para `dist`. Build correto: `mkdir -p dist && cp index.html sw.js manifest.webmanifest favicon.svg favicon-32.png apple-touch-icon.png dist/ && cp -r fonts icons audio dist/`. Esse build **foi aplicado na Cloudflare em 1º/12, 13h47 (horário da Bahia)**, antes do push dos áudios. Não invente token nem use wrangler. Depois do deploy, confira que https://noticias.pixelnexo.com.br/audio/item-01.mp3 abre.
+- A Cloudflare precisa copiar `audio/`, `edicoes.json`, `404.html` e os `AAAA-MM-DD.html` para `dist`. Build correto (já aplicado em 1º/12): `mkdir -p dist && cp index.html 404.html sw.js manifest.webmanifest favicon.svg favicon-32.png apple-touch-icon.png edicoes.json dist/ && cp -r fonts icons audio dist/ && (cp 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].html dist/ 2>/dev/null || true)`. Esse build **foi aplicado na Cloudflare em 1º/12, 13h47 (horário da Bahia)**, antes do push dos áudios. Não invente token nem use wrangler. Depois do deploy, confira que https://noticias.pixelnexo.com.br/audio/item-01.mp3 abre.
 
 ### Espaço
 O Gilson combinou (1º/12) liberar espaço: `audio/` no site guarda **só o boletim atual**. O conjunto anterior vai para `~/PixelNexo-Noticias-voz/arquivo/<data>/` (passo 5). Não apague nada além disso sem ele decidir.
@@ -159,59 +159,88 @@ O Piper erra números com vírgula, ordinais, siglas e palavras em inglês ("dat
 
 - No topo, à direita, `#share-noticias` com as cores do pixelnexo.com.br (fundo #F6D732, ícone #1B0F00). Usa `navigator.share`; se não tiver, abre `https://wa.me/?text=` com o link https://noticias.pixelnexo.com.br/. Não mude sem o Gilson pedir.
 
+## Duas edições por dia (7h e 14h) — no ar desde 1º de dezembro de 2026
 
-## Duas edições por dia (7h e 14h) — 1º de dezembro de 2026
+O Gilson pediu duas buscas por dia, no horário da Bahia (UTC-3): **7h** e **14h**. Autorizou a inclusão automática das notícias e reforçou: **nunca esquecer de citar a fonte**. Quem faz as buscas é o **Claude Code desta VM, por cron** (seção "Rotina automática" mais abaixo).
 
-O Gilson pediu duas buscas por dia, no horário da Bahia (UTC-3): **7h** e **14h**. Também autorizou a inclusão automática das notícias, desde já, e reforçou: nunca esquecer de citar a fonte.
+### Como a página funciona
 
-### Situação neste momento
+- `index.html` é **sempre o dia de hoje (Bahia)**. Tem `<body data-dia="AAAA-MM-DD">`.
+- Dentro de `<main>`, uma `<section class="edition">` por edição, **a das 14h em cima, a das 7h embaixo**:
 
-- Estas regras de busca, ordem, fonte e inclusão automática valem desde já.
-- A navegação de arquivo (páginas `AAAA-MM-DD.html`, botão **Voltar** e **seletor de datas** no fim da página) está descrita abaixo, mas **ainda não está no ar**. Não publique essa estrutura e não ligue cron, timer nem agenda sozinho.
-- Enquanto a estrutura de arquivo não estiver no ar, as duas edições do mesmo dia ficam no `index.html`, com as das 14h em cima e as das 7h embaixo.
+```html
+<section class="edition" id="edicao-14h" aria-labelledby="titulo-edicao-14h">
+  <h3 class="edition-head" id="titulo-edicao-14h">Edição das 14h</h3>
+  <article class="item"> … </article>
+</section>
+<section class="edition" id="edicao-7h" aria-labelledby="titulo-edicao-7h">
+  <h3 class="edition-head" id="titulo-edicao-7h">Edição das 7h</h3>
+  <article class="item"> … </article>
+</section>
+```
 
-### Horários e ordem
+  Se a das 14h ainda não rodou, só existe a das 7h. O rótulo da faixa é a edição que realmente rodou.
+- Dias anteriores: `AAAA-MM-DD.html` na raiz. **Nunca `rm`.**
+- `edicoes.json` na raiz lista os dias: `{"hoje": "AAAA-MM-DD", "dias": [{"id": "AAAA-MM-DD", "url": "index.html" ou "AAAA-MM-DD.html", "rotulo": "2 de dezembro de 2026"}, …]}`. O `rotulo` não leva "(hoje)": a página acrescenta. No fim de **toda** página, o script lê o `edicoes.json` e monta: botão **Voltar** (dia anterior que existir; desativado se não houver), botão **Hoje** (só em dia antigo) e o **seletor de datas**. Por isso as páginas antigas não precisam ser reescritas.
+- Fim da página (depois do rodapé de crédito): `<nav class="archive-nav" id="nav-arquivo">` com `#voltar`, `#hoje-btn` e `#seletor-datas`. Não mexa nesse bloco nem no script dele.
+- `404.html`: endereço inexistente (dia que não foi publicado) mostra "Esta página não existe" com botão para o dia de hoje.
 
-- **7h:** busque notícias da região, reescreva, e **abra uma página nova no `index.html`**. O que estava no index (o dia anterior) vai para trás, numa página datada, quando essa estrutura estiver no ar. Na página nova entram só as notícias desta busca das 7h.
-- **14h:** busque de novo, reescreva, e coloque as notícias novas **acima** das das 7h, na mesma página do dia. As das 7h permanecem embaixo.
-- Na página, rotule as faixas: **Edição das 14h** e **Edição das 7h**. Se a busca das 14h ainda não aconteceu, a página do dia tem só a edição das 7h.
+### Edição das 7h (abre o dia novo)
 
-### Inclusão automática
+1. Pesquise, escolha e reescreva as notícias (regras de sempre, **fonte com link em cada uma**).
+2. Se o `data-dia` do `index.html` for de outro dia: `cp index.html AAAA-MM-DD.html` (data do `data-dia` do index que está saindo). Se esse arquivo datado já existir, primeiro `mv` o antigo para `~/PixelNexo-Noticias-voz/arquivo/`. Atualize o `edicoes.json`: o dia que saiu passa a `"url": "AAAA-MM-DD.html"`, entra o dia novo (`"url": "index.html"`) e `hoje` vira o dia novo.
+3. Reescreva o `index.html` do dia novo: `data-dia`, `<title>`, `.dateline` e **só** a faixa "Edição das 7h" com as notícias novas (mantenha cabeçalho, botões Ouvir e Compartilhar, scripts, rodapé e o bloco `nav-arquivo`). Não deixe notícias do dia anterior no index novo.
+4. Áudio (seção Piper), `sw.js` com `VERSION` `pn-vN-AAAA-MM-DD-07h`, commit, push, conferir no ar.
 
-Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática das notícias, desde já. **Não é preciso mostrar o texto a ele antes de publicar** o boletim das 7h ou das 14h. As outras regras continuam valendo: reescrever com as nossas palavras, priorizar a região, deixar de fora o que a regra 5 manda deixar de fora, e colocar fonte em cada item. O endereço principal, depois de publicado, continua sendo https://noticias.pixelnexo.com.br/.
+### Edição das 14h
+
+1. Pesquise de novo. Só entra o que **não** está na página de hoje. Coloque a nova `<section id="edicao-14h">` **acima** da das 7h, no mesmo `index.html`, e não mexa nas notícias das 7h.
+2. Se o `data-dia` do index não for o de hoje (a das 7h não rodou), faça primeiro a abertura do dia como na das 7h; a página terá só a faixa das 14h.
+3. Áudio de **todos** os itens da página (14h primeiro, depois 7h), `VERSION` `pn-vN-AAAA-MM-DD-14h`, commit, push, conferir no ar.
+
+### Se não houver notícia que valha a pena
+
+Deixe o site como está, não crie commit e escreva no log "SEM-PUBLICACAO" com o motivo. Isso vale para as duas edições. Se a edição das 7h não tiver nada, o index continua o do dia anterior até a de 14h (ou a das 7h do dia seguinte) abrir o dia novo.
 
 ### Fonte, sempre
 
-**Nunca esqueça de citar a fonte.** Cada `<article class="item">` leva o crédito e o **link da matéria original** em `<p class="source">`. Se a fonte citou outra, mantenha essa citação. **Sem fonte com link, a notícia não entra.** Não invente fonte, URL, fato, número ou nome.
+**Nunca esqueça de citar a fonte.** Cada `<article class="item">` leva o crédito e o **link da matéria original** em `<p class="source">`. Se a fonte citou outra, mantenha essa citação. **Sem fonte com link, a notícia não entra.** Não invente fonte, URL, fato, número ou nome. Confira que cada link abre (HTTP 200).
 
-### Páginas do dia e arquivo (quando essa estrutura entrar no ar)
+### Inclusão automática
 
-- `index.html` é sempre o dia de hoje (horário da Bahia).
-- Dias anteriores: `AAAA-MM-DD.html` na raiz do site (ex.: `2026-12-01.html`). **Não use `rm`.** Para abrir o dia novo às 7h: `cp index.html AAAA-MM-DD.html` (use a data do boletim que está saindo do index), depois reescreva o `index.html` com a edição das 7h do dia novo. Se precisar substituir um arquivo datado que já existe, arquive o anterior com `mv` para `~/PixelNexo-Noticias-voz/arquivo/` e só então copie o novo no lugar. Nada se apaga.
-- No **final da página** (depois do rodapé de crédito), em toda página de boletim:
-  - **Voltar:** vai para o dia anterior que existir (o arquivo datado mais recente antes desta página). Não é o "voltar" do navegador. Se não houver dia anterior, o botão fica desativado.
-  - **Seletor de datas:** lista só os dias que já têm página. "Hoje" aponta para `index.html`. Os outros apontam para `AAAA-MM-DD.html`.
-- Para não ter de reescrever o seletor em todas as páginas antigas a cada manhã, use um `edicoes.json` na raiz, com a data de `hoje` e a lista de `dias` (`id`, `url`, `rotulo`). O script da página monta o seletor e decide o destino do Voltar. O service worker busca esse JSON na rede primeiro.
-- PWA: o `start_url` continua `./` (quem abre o app cai no dia de hoje). Continuam o `manifest`, os ícones, as fontes e os botões **Ouvir** e **Compartilhar**. Cores: fundo `#16081F` / `#1A1020`, dourado do texto `#F5C518`, botão Compartilhar e o Voltar no padrão do pixelnexo.com.br (`#F6D732` no fundo, `#1B0F00` no ícone/texto). Nas páginas datadas, os caminhos de fontes, ícones e manifest são os mesmos do `index.html` (tudo na raiz do site).
-- Compartilhar no index: https://noticias.pixelnexo.com.br/. Em página de outro dia, o link compartilhado é o dessa página (`https://noticias.pixelnexo.com.br/AAAA-MM-DD.html`), para a pessoa mandar aquele boletim pelo WhatsApp.
-- Build da Cloudflare, quando essa estrutura entrar no ar: também copiar `edicoes.json` e os `AAAA-MM-DD.html` para `dist/`. Modelo: `mkdir -p dist && cp -f index.html sw.js manifest.webmanifest favicon.svg favicon-32.png apple-touch-icon.png edicoes.json dist/ && cp -f [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].html dist/ ; cp -r fonts icons audio dist/`. Não invente token nem use wrangler.
+Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já. **Não precisa mostrar o texto a ele antes de publicar.** As outras regras valem: reescrever com as nossas palavras, região, o que fica de fora, fonte em cada item.
 
 ### Áudio (Piper) com duas edições
 
-- A ordem dos `<article class="item">` na página continua mandando no arquivo: o primeiro item da página é `item-01.mp3`. Depois das 14h, as notícias da tarde vêm primeiro.
-- "Ouvir o boletim" toca um único `audio/boletim.mp3` com o que está na página naquele momento (às 7h, só a manhã; depois das 14h, a tarde e em seguida a manhã). Introdução falada: "Pícsel Nécsso Notícias. Caetité, e região, …", com a data do `.dateline`. Na página, o texto continua "PixelNexo" e "Caetité e região".
-- Às 14h, arquive o conjunto das 7h com `mv` (nunca `rm`) para `~/PixelNexo-Noticias-voz/arquivo/AAAA-MM-DD-07h/` e gere de novo **todos** os itens e o boletim do dia, nunca só os novos.
-- `audio/` no site continua guardando **só o boletim atual** (o do `index.html`). Nos dias anteriores, o "Ouvir" cai na voz do aparelho se o MP3 daquele dia não estiver no site. Os MP3 antigos permanecem no arquivo da Oracle; nada se apaga.
-- No texto falado das notícias não é preciso ler a linha "Fonte:". A fonte **não pode faltar** no HTML da página.
+- A ordem dos `<article class="item">` na página manda no arquivo: o primeiro item da página é `item-01.mp3`. Depois das 14h, as notícias da tarde vêm primeiro.
+- "Ouvir o boletim" toca um único `audio/boletim.mp3` com **o que está no index hoje** (às 7h, só a manhã; depois das 14h, a tarde e em seguida a manhã). Abertura falada: "Pícsel Nécsso Notícias. Caetité, e região, …" com a data. Na página o texto continua "PixelNexo" e "Caetité e região".
+- Às 14h regenere **todos** os itens e o boletim do dia (nunca só os novos), seguindo o "Passo a passo". Rode `DIA=AAAA-MM-DD bash scripts/gerar-mp3.sh`.
+- `audio/` no site guarda **só o boletim atual** (o do `index.html`). A página só toca o MP3 se `cues.json` tiver o `dia` igual ao `data-dia` e `itens` igual ao número de notícias; em página de dia antigo ou se não bater, cai na voz do aparelho. O áudio velho fica em `~/PixelNexo-Noticias-voz/arquivo/`; nada se apaga.
+- Na página a linha "Fonte:" nunca pode faltar, mesmo que a voz não a leia.
 
 ### Service worker
 
-- A cada publicação de edição (7h e 14h), suba o `VERSION` em `sw.js`, no formato `pn-vN-AAAA-MM-DD-07h` ou `pn-vN-AAAA-MM-DD-14h`.
-- Continue: página e `edicoes.json` na rede primeiro; fontes e ícones no cache; áudio na rede primeiro, sem MP3 no `addAll` da instalação; se estiver offline, mostre a última cópia.
-- Não coloque todos os `AAAA-MM-DD.html` no `STATIC` da instalação (a lista cresceria sem parar). Quando a pessoa abrir um dia antigo, busque na rede e, se responder, pode guardar essa página no cache da versão atual.
-- Não trate só o `index.html` no pedido de navegação: qualquer página do boletim nesta origem deve seguir a rede primeiro.
+- A cada publicação suba o `VERSION` em `sw.js`: `pn-vN-AAAA-MM-DD-07h` ou `pn-vN-AAAA-MM-DD-14h` (hoje: `pn-v6-2026-12-01-07h`).
+- Páginas do boletim (index e `AAAA-MM-DD.html`) e `edicoes.json`: rede primeiro; fontes e ícones em cache; áudio na rede primeiro, sem MP3 no `addAll`. Não coloque os `AAAA-MM-DD.html` no `STATIC`.
 
-### Regras que não mudam
+### Compartilhar e PWA
+
+- Compartilhar usa o link da página que a pessoa está vendo (`https://noticias.pixelnexo.com.br/` no index, `.../AAAA-MM-DD.html` em dia antigo). Cores: botão `#F6D732` com `#1B0F00`; fundo `#16081F` / `#1A1020`.
+- PWA: `start_url` `./` (abre no dia de hoje). Mantenha manifest, ícones, fontes, Ouvir e Compartilhar.
+
+## Rotina automática (cron na Oracle) — criada em 1º de dezembro de 2026
+
+- **Quem roda:** Claude Code (`claude -p`, v2.1.332, login do Gilson) na VM, pelo `crontab` do usuário `ubuntu`. **Vale até a assinatura Claude dele acabar, em 2026-12-12.** Depois disso, só continua se o Gilson pedir e Codex ou a Erika assumirem (troque o comando do `claude -p` em `edicao.sh`; o resto serve igual).
+- **Horário:** a VM está em UTC. Bahia (UTC-3) 7h = **10:00 UTC**; Bahia 14h = **17:00 UTC**:
+  - `0 10 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 07h`
+  - `0 17 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 14h`
+  - A linha antiga do AA232 (`*/10 * * * * … atualiza-auto.sh`) não é desta rotina: não mexa.
+- **Script:** `~/PixelNexo-Noticias-voz/scripts/edicao.sh 07h|14h` (também `teste` e `teste-perm`, que não publicam). Usa `flock` (`/tmp/pn-edicao.lock`), confere que o git está limpo, `git pull --ff-only`, copia o estado atual para `~/PixelNexo-Noticias-voz/arquivo/pre-edicao-…` e chama `claude -p` com `--permission-mode dontAsk`, ferramentas liberadas (Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash) e **proibidos** `rm`, `unlink`, `find -delete`, `git clean`, `git reset --hard`, `git push --force`, `sudo`, `crontab`, `systemctl`, `ssh`, `wrangler`. No fim confere o git e o site no ar.
+- **Log:** `~/PixelNexo-Noticias-voz/logs/edicao.log`. Cada execução termina com `RESULTADO: PUBLICADO <hash>`, `SEM-PUBLICACAO <motivo>` ou `FALHOU <motivo>`.
+- Para pausar: o Gilson ou a Erika comentam as duas linhas no `crontab -e`. Não ligue outro agendador para o Notícias.
+- Quando você (Claude) for chamado por esse cron, não pergunte nada: siga este arquivo, publique ou deixe como está, e feche com a linha `RESULTADO:`.
+
+## Regras que não mudam
 
 - Região: Caetité, Igaporã, Guanambi, Brumado, Livramento, Rio de Contas, Tanhaçu, Malhada de Pedras, Candiba, Sertão Produtivo, Sudoeste da Bahia.
 - Deixe de fora, salvo se o Gilson pedir: mortes, acidentes fatais, crimes, afogamentos, violência, e notícia nacional ou de outra região sem ligação com aqui.
