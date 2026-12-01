@@ -61,12 +61,22 @@ Item de outro dia:
 4. Atualize `.dateline` e `<title>` se for um boletim de outro dia.
 5. Confira o HTML (tags fechadas) e que cada link abre (HTTP 200).
 6. **Mostre ao Gilson o texto das notícias novas antes de publicar**, a não ser que ele tenha pedido explicitamente para publicar.
-7. Com o ok dele: `git add index.html && git commit -m "Boletim DD de mês de AAAA" && git push origin main`
+7. Com o ok dele: `git add index.html && git commit -m "Boletim DD de mês de AAAA" && git push origin main`. Se mexer em `sw.js`, `manifest.webmanifest`, ícones ou fontes, inclua esses arquivos no commit e suba o `VERSION` em `sw.js` (ex.: `pn-v3-AAAA-MM-DD`).
 8. Espere o Pages atualizar e confira https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/ (o texto novo tem que aparecer).
-9. A Cloudflare **atualiza sozinha** com o `git push` em `main`. O projeto Pages `pixelnexo-noticias` está ligado ao GitHub. O build copia só `index.html` e `fonts/` para `dist/` (o `CLAUDE.md` e o `README.md` não vão pro ar). Não invente token nem rode wrangler. Espere o deploy da Cloudflare e confira https://noticias.pixelnexo.com.br/. Não publique um texto que o Gilson ainda não aprovou.
+9. A Cloudflare **atualiza sozinha** com o `git push` em `main`. O projeto Pages `pixelnexo-noticias` está ligado ao GitHub. O build copia `index.html`, `manifest.webmanifest`, `sw.js`, favicons, `fonts/` e `icons/` para `dist/` (o `CLAUDE.md` e o `README.md` não vão pro ar). Não invente token nem rode wrangler. Espere o deploy da Cloudflare e confira https://noticias.pixelnexo.com.br/. Não publique um texto que o Gilson ainda não aprovou.
 10. Avise o Gilson com o link principal: https://noticias.pixelnexo.com.br/
 
 Não apague notícia, arquivo ou commit antigo sem o Gilson decidir. Se precisar tirar algo da página, comente com ele antes. Não use `rm` em coisa que não foi combinado apagar.
+
+
+## PWA e botão Ouvir (1º de dezembro de 2026)
+
+O Gilson pediu o site instalável, responsivo, e o botão **Ouvir**.
+
+- App instalável: `manifest.webmanifest` (nome PixelNexo Notícias, ícone PixelNexo), `sw.js` (página sempre busca a rede primeiro; fontes e ícones ficam em cache; se estiver offline, mostra a última página), ícones em `icons/`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
+- Layout responsivo, sem barra de lado, de celular estreito a computador. Coluna até ~740px. Links de Fonte com área de toque maior no celular.
+- **Ouvir** usa a voz do próprio aparelho (`speechSynthesis`, pt-BR). Não é servidor, não é áudio gravado e **não é a rádio**. Tem "Ouvir o boletim" no topo (Pausar / Continuar / Parar) e "Ouvir" em cada notícia. Lê título e texto; não lê data, fonte nem rodapé. Os botões são criados pelo script; não coloque botão dentro do `<article>` na mão. Se o aparelho não tiver voz, os botões ficam escondidos.
+- Os 11 textos e o rodapé continuam iguais.
 
 ## O que este boletim não é
 
@@ -78,10 +88,10 @@ Não apague notícia, arquivo ou commit antigo sem o Gilson decidir. Se precisar
 ## Onde o boletim está no ar (1º de dezembro de 2026)
 
 - **Endereço principal, escolhido pelo Gilson:** https://noticias.pixelnexo.com.br/
-- Cloudflare Pages, projeto `pixelnexo-noticias` (conta Gbolivarf), ligado ao GitHub `gilsonbolivar-maker/PixelNexo-Noticias`, branch `main`. Cada push em `main` publica. Build: `mkdir -p dist && cp index.html dist/ && cp -r fonts dist/`, pasta de saída `dist`. Preview de outras branches está desligado. Endereço técnico: https://pixelnexo-noticias.pages.dev/
+- Cloudflare Pages, projeto `pixelnexo-noticias` (conta Gbolivarf), ligado ao GitHub `gilsonbolivar-maker/PixelNexo-Noticias`, branch `main`. Cada push em `main` publica. Build: `mkdir -p dist && cp index.html manifest.webmanifest sw.js favicon.svg favicon-32.png apple-touch-icon.png dist/ && cp -r fonts icons dist`, pasta de saída `dist`. Preview de outras branches está desligado. Endereço técnico: https://pixelnexo-noticias.pages.dev/
 - DNS: CNAME `noticias.pixelnexo.com.br` → `pixelnexo-noticias.pages.dev`, com proxy da Cloudflare. Não mexa em `aurora`, `radio`, `n8n` nem nos outros registros.
 - GitHub Pages continua no ar: https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/
-- No site vão só `index.html` e `fonts/`. Não publique `CLAUDE.md`, `README.md` nem imagens de prévia.
+- No site vão `index.html`, o PWA (`manifest.webmanifest`, `sw.js`, favicons, `icons/`) e `fonts/`. Não publique `CLAUDE.md`, `README.md` nem imagens de prévia.
 
 ## Status em 1º de dezembro de 2026
 

@@ -2,7 +2,17 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16081F">
+  <meta name="description" content="Boletim de notícias de Caetité e região, com crédito e link de cada fonte.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PixelNexo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>PixelNexo Notícias — Caetité e região, 1º de dezembro de 2026</title>
   <style>
     @font-face {
@@ -86,7 +96,8 @@
       display: flex;
       align-items: center;
       gap: 0.7rem;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
     }
 
     .mark {
@@ -121,6 +132,20 @@
       letter-spacing: 0.01em;
       line-height: 1;
       white-space: nowrap;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+    h2, .item p, .colophon { overflow-wrap: anywhere; word-break: normal; }
+    .page {
+      padding-left: max(1.15rem, env(safe-area-inset-left));
+      padding-right: max(1.15rem, env(safe-area-inset-right));
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+    }
+    @media (max-width: 359px) {
+      .section-name { border-left: 0; padding-left: 0; margin-left: 0; flex-basis: 100%; }
+      .wordmark { font-size: 1.35rem; }
+      h2 { font-size: 1.25rem; }
     }
 
     .dateline {
@@ -197,7 +222,8 @@
 
     @media (min-width: 720px) {
       .page {
-        padding: 2.25rem 1.5rem 3.25rem;
+        width: min(740px, 100%);
+        padding: 2.25rem max(1.75rem, env(safe-area-inset-right)) 3.25rem max(1.75rem, env(safe-area-inset-left));
       }
 
       .mark {
@@ -214,6 +240,29 @@
       h2 { font-size: 1.7rem; margin-bottom: 0.65rem; }
       .item p { font-size: 1.08rem; line-height: 1.58; }
     }
+    @media (max-width: 719px) {
+      .item p.source { font-size: 0.95rem; line-height: 1.9; }
+      .source a {
+        display: inline-block;
+        padding: 0.35rem 0.15rem;
+        min-height: 44px;
+        line-height: 1.9;
+      }
+    }
+    .listen-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.9rem; }
+    .listen-btn {
+      font: 600 0.92rem "Source Sans 3", sans-serif;
+      color: var(--gold); background: transparent;
+      border: 1px solid var(--rule); border-radius: 999px;
+      min-height: 44px; padding: 0.4rem 1rem; cursor: pointer;
+      display:inline-flex; align-items:center; gap:0.4rem;
+    }
+    .listen-btn:hover, .listen-btn:focus-visible { border-color: var(--gold); background: rgba(245,197,24,0.08); outline:none; }
+    .listen-btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .listen-btn[hidden] { display:none; }
+    .item .listen-btn { margin-top: 0.6rem; min-height: 44px; padding: 0.35rem 0.95rem; font-size: 0.88rem; }
+    .no-tts .listen-bar, .no-tts .item .listen-btn { display:none; }
+    article.item.listening h2 { color: var(--gold); }
   </style>
 </head>
 <body>
@@ -252,6 +301,11 @@
         <span class="section-name">Notícias</span>
       </div>
       <p class="dateline">Caetité e região — terça-feira, 1º de dezembro de 2026</p>
+      <div class="listen-bar" role="group" aria-label="Ouvir o boletim">
+        <button type="button" class="listen-btn" id="listen-all" aria-pressed="false">▶ Ouvir o boletim</button>
+        <button type="button" class="listen-btn" id="listen-pause" hidden>❚❚ Pausar</button>
+        <button type="button" class="listen-btn" id="listen-stop" hidden>■ Parar</button>
+      </div>
     </header>
 
     <main>
@@ -333,5 +387,121 @@
       Os textos foram escritos com as nossas palavras, com o crédito e o link de cada fonte. As matérias originais não foram copiadas.
     </footer>
   </div>
+  <script>
+    (function () {
+      var synth = window.speechSynthesis;
+      if (!synth || !window.SpeechSynthesisUtterance) { document.documentElement.classList.add("no-tts"); return; }
+      var items = Array.prototype.slice.call(document.querySelectorAll("article.item"));
+      var allBtn = document.getElementById("listen-all"), pauseBtn = document.getElementById("listen-pause"), stopBtn = document.getElementById("listen-stop");
+      var voice = null, queue = [], chunks = [], current = null, run = 0, mode = null, speakTimer = null;
+      function pickVoice() {
+        var v = synth.getVoices();
+        voice = v.filter(function (x) { return /^pt[-_]BR/i.test(x.lang); })[0]
+          || v.filter(function (x) { return /^pt/i.test(x.lang); })[0]
+          || null;
+      }
+      pickVoice();
+      if ("onvoiceschanged" in synth) synth.onvoiceschanged = pickVoice;
+
+      function textOf(a) {
+        var parts = [];
+        a.querySelectorAll("h2, p:not(.source):not(.when)").forEach(function (el) { parts.push(el.textContent.trim()); });
+        return parts.join(". ");
+      }
+      function splitText(t) {
+        var out = [], buf = "";
+        var bits = t.split(/(?<=[\.!?…])\s+|\n+/);
+        bits.forEach(function (b) {
+          b = b.trim();
+          if (!b) return;
+          if (buf && (buf + " " + b).length > 180) { out.push(buf); buf = b; }
+          else buf = buf ? buf + " " + b : b;
+        });
+        if (buf) out.push(buf);
+        return out;
+      }
+
+      items.forEach(function (a, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "listen-btn"; b.setAttribute("aria-pressed", "false");
+        b.textContent = "▶ Ouvir";
+        b.setAttribute("aria-label", "Ouvir: " + a.querySelector("h2").textContent);
+        b.addEventListener("click", function () {
+          if (current === i && mode === "item" && !synth.paused) stop();
+          else start([i], "item");
+        });
+        a.querySelector("p.source").after(b);
+        a._btn = b;
+      });
+
+      function ui() {
+        var on = current !== null;
+        pauseBtn.hidden = stopBtn.hidden = !on;
+        pauseBtn.textContent = synth.paused ? "▶ Continuar" : "❚❚ Pausar";
+        allBtn.setAttribute("aria-pressed", on && mode === "all" ? "true" : "false");
+        allBtn.textContent = on && mode === "all" ? "▶ Ouvir o boletim" : "▶ Ouvir o boletim";
+        items.forEach(function (a, i) {
+          var here = current === i;
+          a.classList.toggle("listening", here);
+          a._btn.setAttribute("aria-pressed", here && mode === "item" ? "true" : "false");
+          a._btn.textContent = here && mode === "item" ? "■ Parar" : "▶ Ouvir";
+        });
+      }
+
+      function speakNext(r) {
+        if (r !== run) return;
+        if (!chunks.length) {
+          if (!queue.length) { current = null; mode = null; ui(); return; }
+          current = queue.shift();
+          chunks = splitText(textOf(items[current]));
+          try { items[current].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+        }
+        var u = new SpeechSynthesisUtterance(chunks.shift());
+        u.lang = "pt-BR";
+        if (voice) u.voice = voice;
+        u.rate = 1;
+        u.onend = function () { if (r === run) speakNext(r); };
+        u.onerror = function () { if (r === run) stop(); };
+        synth.speak(u);
+        ui();
+      }
+
+      function start(list, m) {
+        run++;
+        if (speakTimer) clearTimeout(speakTimer);
+        synth.cancel();
+        mode = m;
+        queue = list.slice();
+        chunks = [];
+        current = null;
+        // Chrome often drops speak() if it runs in the same turn as cancel()
+        speakTimer = setTimeout(function () { speakNext(run); }, 80);
+        ui();
+      }
+      function stop() {
+        run++;
+        if (speakTimer) clearTimeout(speakTimer);
+        queue = []; chunks = []; current = null; mode = null;
+        synth.cancel();
+        ui();
+      }
+
+      allBtn.addEventListener("click", function () {
+        if (mode === "all" && current !== null) stop();
+        else start(items.map(function (_, i) { return i; }), "all");
+      });
+      pauseBtn.addEventListener("click", function () {
+        if (synth.paused) synth.resume(); else synth.pause();
+        ui();
+      });
+      stopBtn.addEventListener("click", stop);
+      window.addEventListener("pagehide", stop);
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { scope: "./" }));
+    }
+  </script>
 </body>
 </html>
