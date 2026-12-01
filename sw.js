@@ -1,7 +1,7 @@
 // PixelNexo Notícias — service worker
 // Página: rede primeiro (notícias sempre frescas), cache só se estiver offline.
 // Fontes e ícones: cache primeiro.
-const VERSION = "pn-v4-2026-12-01";
+const VERSION = "pn-v5-2026-12-01";
 const STATIC = [
   "./",
   "./index.html",
