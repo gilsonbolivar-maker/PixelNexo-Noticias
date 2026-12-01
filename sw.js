@@ -1,10 +1,11 @@
 // PixelNexo Notícias — service worker
-// Página: rede primeiro (notícias sempre frescas), cache só se estiver offline.
-// Fontes e ícones: cache primeiro.
-const VERSION = "pn-v5-2026-12-01";
+// Páginas do boletim (index, AAAA-MM-DD.html) e edicoes.json: rede primeiro, cache só se estiver offline.
+// Fontes e ícones: cache primeiro. Áudio: rede primeiro.
+const VERSION = "pn-v6-2026-12-01-07h";
 const STATIC = [
   "./",
   "./index.html",
+  "./edicoes.json",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./favicon-32.png",
@@ -38,15 +39,23 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // links externos passam direto
 
-  if (req.mode === "navigate" || url.pathname.endsWith("/index.html")) {
+  const isPage = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/edicoes.json");
+  if (isPage) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put("./index.html", copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(VERSION).then((c) => {
+              c.put(req, copy);
+              if (url.pathname === "/" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/")) {
+                c.put("./index.html", res.clone());
+              }
+            });
+          }
           return res;
         })
-        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
+        .catch(() => caches.match(req).then((r) => r || (req.mode === "navigate" ? caches.match("./index.html").then((x) => x || caches.match("./")) : undefined)))
     );
     return;
   }

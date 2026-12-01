@@ -306,9 +306,81 @@
     .item .listen-btn { margin-top: 0.6rem; min-height: 44px; padding: 0.35rem 0.95rem; font-size: 0.88rem; }
     .no-tts .listen-bar, .no-tts .item .listen-btn { display:none; }
     article.item.listening h2 { color: var(--gold); }
+
+    /* Duas edições por dia + arquivo de dias */
+    section.edition { margin: 0; }
+    .edition-head {
+      margin: 0.1rem 0 0;
+      padding: 1.05rem 0 0.45rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--rule);
+    }
+    .archive-nav {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+    .archive-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: flex-end;
+    }
+    .voltar-btn, .hoje-btn {
+      /* cores do pixelnexo.com.br: #F6D732 e #1B0F00 */
+      font: 600 0.95rem "Source Sans 3", sans-serif;
+      color: #1B0F00;
+      background: #F6D732;
+      border: 1px solid #F6D732;
+      border-radius: 999px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.4rem 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .hoje-btn[hidden] { display: none; }
+    .voltar-btn:hover, .hoje-btn:hover { filter: brightness(1.06); }
+    .voltar-btn:focus-visible, .hoje-btn:focus-visible { outline: 2px solid #F0D862; outline-offset: 2px; }
+    .voltar-btn[aria-disabled="true"] {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--rule);
+      pointer-events: none;
+      cursor: default;
+    }
+    .date-picker { display: flex; flex-direction: column; gap: 0.35rem; flex: 1 1 14rem; min-width: 12rem; }
+    .date-picker label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .date-picker select {
+      min-height: 44px;
+      width: 100%;
+      background: #1A1020;
+      color: #F3EEE4;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font: 600 1rem "Source Sans 3", sans-serif;
+    }
+    .date-picker select:focus-visible { outline: 2px solid #F6D732; outline-offset: 2px; }
+    @media (min-width: 720px) {
+      .edition-head { font-size: 0.85rem; padding-top: 1.25rem; }
+    }
   </style>
 </head>
-<body>
+<body data-dia="2026-12-01">
   <div class="page">
     <header class="masthead">
       <div class="masthead-top">
@@ -362,6 +434,8 @@
     </header>
 
     <main>
+      <section class="edition" id="edicao-7h" aria-labelledby="titulo-edicao-7h">
+        <h3 class="edition-head" id="titulo-edicao-7h">Edição das 7h</h3>
       <article class="item">
         <h2>Barragem Luiz Vieira passa de 50% com as chuvas</h2>
         <p>O Açude Brumado, em Rio de Contas, chegou a 51,23% da capacidade na medição de segunda (30): 50,9 milhões de m³. Desde o começo das chuvas, o reservatório ganhou cerca de 1,5 milhão de m³. Com o nível maior e o solo úmido, a irrigação foi suspensa nesta semana. A barragem de Riacho do Paulo, entre Livramento e Dom Basílio, continua com o nível zerado. A próxima medição está prevista para quarta (2).</p>
@@ -434,11 +508,25 @@
         <p>O prefeito Valtécio Neves Aguiar publicou o Decreto nº 302, com medidas de contingenciamento por 90 dias, justificadas por oscilações em repasses como FPM e ICMS e pelo teto de gastos com pessoal. As repartições da administração direta passaram a funcionar das 8h às 14h, de segunda a sexta, sem alterar escolas, saúde, coleta de lixo e outros serviços essenciais. O decreto também suspende novas contratações — salvo reposição urgente em saúde e educação —, festas e patrocínios com dinheiro público, além de viagens e licitações não prioritárias.</p>
         <p class="source">Fonte: <a href="https://www.acheisudoeste.com.br/noticias/caetite/prefeitura-de-caetite-decreta-contingenciamento-trava-novas-contratacoes-e-suspende-festas">Achei Sudoeste</a></p>
       </article>
+      </section>
     </main>
 
     <footer class="colophon">
       Os textos foram escritos com as nossas palavras, com o crédito e o link de cada fonte. As matérias originais não foram copiadas.
     </footer>
+
+    <nav class="archive-nav" id="nav-arquivo" aria-label="Edições anteriores">
+      <div class="archive-nav-row">
+        <a class="voltar-btn" id="voltar" href="#" aria-disabled="true" tabindex="-1">Voltar</a>
+        <a class="hoje-btn" id="hoje-btn" href="./" hidden>Hoje</a>
+        <div class="date-picker">
+          <label for="seletor-datas">Ir para a data</label>
+          <select id="seletor-datas">
+            <option value="./" selected>1º de dezembro de 2026 (hoje)</option>
+          </select>
+        </div>
+      </div>
+    </nav>
   </div>
   <script>
     (function () {
@@ -456,6 +544,9 @@
       var cues = [];
       var mp3All = null;
       var mp3Item = items.map(function () { return null; });
+      var DIA = document.body.getAttribute("data-dia");
+      // MP3 só no index (hoje) e só se o cues.json for deste dia e deste número de notícias; senão voz do aparelho.
+      var audioOK = /\/(index\.html)?$/.test(location.pathname);
 
       function pad(n) { return (n < 10 ? "0" : "") + n; }
       function itemSrc(i) { return "audio/item-" + pad(i + 1) + ".mp3"; }
@@ -472,7 +563,10 @@
       if (canAudio) {
         fetch("audio/cues.json", { credentials: "same-origin" })
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) { if (d && d.items) cues = d.items; })
+          .then(function (d) {
+            if (d && d.items) cues = d.items;
+            if (d) audioOK = (!d.dia || d.dia === DIA) && (!d.itens || d.itens === items.length);
+          })
           .catch(function () {});
       }
 
@@ -645,12 +739,12 @@
 
       function startAll() {
         if (mode === "all" && engine) { stop(); return; }
-        if (canAudio && mp3All !== false) playMp3(allSrc, "all", 0);
+        if (canAudio && audioOK && mp3All !== false) playMp3(allSrc, "all", 0);
         else if (hasSynth) startTts(items.map(function (_, i) { return i; }), "all");
       }
 
       function startItem(i) {
-        if (canAudio && mp3Item[i] !== false) playMp3(itemSrc(i), "item", i);
+        if (canAudio && audioOK && mp3Item[i] !== false) playMp3(itemSrc(i), "item", i);
         else if (hasSynth) startTts([i], "item");
       }
 
@@ -677,7 +771,9 @@
     (function () {
       var btn = document.getElementById("share-noticias");
       if (!btn) return;
-      var PAGE_URL = "https://noticias.pixelnexo.com.br/";
+      var BASE_URL = "https://noticias.pixelnexo.com.br/";
+      var seg = location.pathname.split("/").pop();
+      var PAGE_URL = (!seg || seg === "index.html") ? BASE_URL : BASE_URL + seg;
       var SHARE_TITLE = "PixelNexo Notícias";
       var SHARE_TEXT = "Boletim de notícias de Caetité e região";
       var WA_TEXT = SHARE_TITLE + " — " + SHARE_TEXT + "\n" + PAGE_URL;
@@ -698,6 +794,48 @@
           openWhatsApp();
         }
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var DIA = document.body.getAttribute("data-dia");
+      var voltar = document.getElementById("voltar");
+      var hojeBtn = document.getElementById("hoje-btn");
+      var sel = document.getElementById("seletor-datas");
+      if (!voltar || !sel) return;
+      voltar.addEventListener("click", function (e) {
+        if (voltar.getAttribute("aria-disabled") === "true") e.preventDefault();
+      });
+      sel.addEventListener("change", function () { if (sel.value) window.location.href = sel.value; });
+      fetch("edicoes.json", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.dias || !d.dias.length) return;
+          var dias = d.dias.slice().sort(function (a, b) { return a.id < b.id ? 1 : (a.id > b.id ? -1 : 0); });
+          var hoje = d.hoje;
+          function href(x) { return x.id === hoje ? "./" : x.url; }
+          sel.innerHTML = "";
+          dias.forEach(function (x) {
+            var o = document.createElement("option");
+            o.value = href(x);
+            o.textContent = x.rotulo + (x.id === hoje ? " (hoje)" : "");
+            if (x.id === DIA) o.selected = true;
+            sel.appendChild(o);
+          });
+          var prev = null;
+          for (var i = 0; i < dias.length; i++) { if (dias[i].id < DIA) { prev = dias[i]; break; } }
+          if (prev) {
+            voltar.setAttribute("href", href(prev));
+            voltar.removeAttribute("aria-disabled");
+            voltar.removeAttribute("tabindex");
+          } else {
+            voltar.setAttribute("href", "#");
+            voltar.setAttribute("aria-disabled", "true");
+            voltar.setAttribute("tabindex", "-1");
+          }
+          if (hojeBtn) hojeBtn.hidden = (DIA === hoje);
+        })
+        .catch(function () {});
     })();
   </script>
   <script>
