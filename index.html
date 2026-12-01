@@ -128,6 +128,40 @@
       justify-content: center;
       font: 600 0.92rem "Source Sans 3", sans-serif;
     }
+    .masthead-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .share-btn[hidden] { display: none; }
+    .install-hint {
+      position: relative;
+      margin-top: 0.85rem;
+      padding: 0.85rem 2.6rem 0.85rem 0.95rem;
+      border: 1px solid #F6D732;
+      border-radius: 10px;
+      background: #1A1020;
+      color: #F3EEE4;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .install-hint[hidden] { display: none; }
+    .install-hint strong { color: #F6D732; }
+    .install-hint-close {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.35rem;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #F6D732;
+      font: 600 1.2rem "Source Sans 3", sans-serif;
+      cursor: pointer;
+    }
+    .install-hint-close:focus-visible { outline: 2px solid #F0D862; outline-offset: 2px; }
     .share-btn svg { width: 22px; height: 22px; display: block; }
     .share-btn .share-label { display: none; }
     .share-btn:hover { filter: brightness(1.06); }
@@ -416,6 +450,15 @@
         </div>
         <span class="section-name">Notícias</span>
       </div>
+        <div class="masthead-actions">
+        <button type="button" class="share-btn install-btn" id="install-noticias" aria-label="Instalar o app" title="Instalar o app" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v10.8"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.2 10.7 12 14.4l3.8-3.7"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 16.5v2a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-2"/>
+          </svg>
+          <span class="share-label">Instalar</span>
+        </button>
         <button type="button" class="share-btn" id="share-noticias" aria-label="Compartilhar" title="Compartilhar">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2v11.3"/>
@@ -424,6 +467,11 @@
           </svg>
           <span class="share-label">Compartilhar</span>
         </button>
+        </div>
+      </div>
+      <div class="install-hint" id="install-hint" role="status" hidden>
+        <span id="install-hint-text"></span>
+        <button type="button" class="install-hint-close" id="install-hint-close" aria-label="Fechar">×</button>
       </div>
       <p class="dateline">Caetité e região — terça-feira, 1º de dezembro de 2026</p>
       <div class="listen-bar" role="group" aria-label="Ouvir o boletim">
@@ -869,6 +917,65 @@
           if (hojeBtn) hojeBtn.hidden = (DIA === hoje);
         })
         .catch(function () {});
+    })();
+  </script>
+  <script>
+    (function () {
+      // Botão Instalar (PWA). Cores do pixelnexo.com.br, ao lado do Compartilhar.
+      var btn = document.getElementById("install-noticias");
+      var hint = document.getElementById("install-hint");
+      var hintText = document.getElementById("install-hint-text");
+      var hintClose = document.getElementById("install-hint-close");
+      if (!btn || !hint) return;
+      var deferred = null;
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      function installed() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) ||
+          window.navigator.standalone === true;
+      }
+      function hide() { btn.hidden = true; hint.hidden = true; }
+      if (installed()) { hide(); return; }
+      btn.hidden = false;
+      if (navigator.getInstalledRelatedApps) {
+        navigator.getInstalledRelatedApps().then(function (apps) { if (apps && apps.length) hide(); }).catch(function () {});
+      }
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferred = e;
+        btn.hidden = false;
+      });
+      window.addEventListener("appinstalled", function () { deferred = null; hide(); });
+      function showHint() {
+        if (isIOS) {
+          hintText.innerHTML = "No iPhone ou iPad: toque em <strong>Compartilhar</strong> (o quadrado com a seta) e depois em <strong>“Adicionar à Tela de Início”</strong>.";
+        } else {
+          hintText.innerHTML = "Use o menu do navegador (⋮ ou ☰) e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.";
+        }
+        hint.hidden = false;
+      }
+      btn.addEventListener("click", function () {
+        if (deferred) {
+          var ev = deferred;
+          deferred = null;
+          try {
+            var r = ev.prompt();
+            if (r && r.catch) r.catch(function () { deferred = ev; showHint(); });
+            if (ev.userChoice) {
+              ev.userChoice.then(function (c) { if (c && c.outcome === "accepted") hide(); }).catch(function () {});
+            }
+          } catch (err) {
+            deferred = ev;
+            showHint();
+          }
+        } else if (hint.hidden) {
+          showHint();
+        } else {
+          hint.hidden = true;
+        }
+      });
+      hintClose.addEventListener("click", function () { hint.hidden = true; });
     })();
   </script>
   <script>
