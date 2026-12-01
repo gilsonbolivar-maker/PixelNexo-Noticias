@@ -230,7 +230,7 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 
 ## Rotina automática (cron na Oracle) — criada em 1º de dezembro de 2026
 
-- **Quem roda:** Claude Code (`claude -p`, v2.1.332, login do Gilson) na VM, pelo `crontab` do usuário `ubuntu`. **Vale até a assinatura Claude dele acabar, em 2026-12-12.** Depois disso, só continua se o Gilson pedir e Codex ou a Erika assumirem (troque o comando do `claude -p` em `edicao.sh`; o resto serve igual).
+- **Quem roda:** Claude Code (`claude -p`, v2.1.332, login do Gilson) na VM, pelo `crontab` do usuário `ubuntu`. Em 1º/12/2026 o Gilson renovou a assinatura Claude: a rotina segue sem data de corte. Se um dia ele pedir para trocar de agente (Codex ou a Erika), basta mudar o comando do `claude -p` em `edicao.sh`; o resto serve igual.
 - **Horário:** a VM está em UTC. Bahia (UTC-3) 7h = **10:00 UTC**; Bahia 14h = **17:00 UTC**:
   - `0 10 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 07h`
   - `0 17 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 14h`
