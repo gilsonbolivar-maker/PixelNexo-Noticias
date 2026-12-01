@@ -63,7 +63,7 @@ Item de outro dia:
 6. **Mostre ao Gilson o texto das notícias novas antes de publicar**, a não ser que ele tenha pedido explicitamente para publicar.
 7. Com o ok dele: `git add index.html && git commit -m "Boletim DD de mês de AAAA" && git push origin main`
 8. Espere o Pages atualizar e confira https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/ (o texto novo tem que aparecer).
-9. A Cloudflare **não** atualiza sozinha com o `git push`. Depois do push, avise a Erika (ou o Gilson peça a ela) para publicar o mesmo `index.html` e as `fonts/` no projeto Cloudflare Pages `pixelnexo-noticias`. Não invente token nem rode wrangler se não houver credencial. Não publique na Cloudflare um texto que o Gilson ainda não aprovou.
+9. A Cloudflare **atualiza sozinha** com o `git push` em `main`. O projeto Pages `pixelnexo-noticias` está ligado ao GitHub. O build copia só `index.html` e `fonts/` para `dist/` (o `CLAUDE.md` e o `README.md` não vão pro ar). Não invente token nem rode wrangler. Espere o deploy da Cloudflare e confira https://noticias.pixelnexo.com.br/. Não publique um texto que o Gilson ainda não aprovou.
 10. Avise o Gilson com o link principal: https://noticias.pixelnexo.com.br/
 
 Não apague notícia, arquivo ou commit antigo sem o Gilson decidir. Se precisar tirar algo da página, comente com ele antes. Não use `rm` em coisa que não foi combinado apagar.
@@ -78,7 +78,7 @@ Não apague notícia, arquivo ou commit antigo sem o Gilson decidir. Se precisar
 ## Onde o boletim está no ar (1º de dezembro de 2026)
 
 - **Endereço principal, escolhido pelo Gilson:** https://noticias.pixelnexo.com.br/
-- Cloudflare Pages, projeto `pixelnexo-noticias` (conta Gbolivarf, mesmo jeito do Harmonize e da Anamnese): deploy avulso, não está ligado ao GitHub. Endereço técnico: https://pixelnexo-noticias.pages.dev/
+- Cloudflare Pages, projeto `pixelnexo-noticias` (conta Gbolivarf), ligado ao GitHub `gilsonbolivar-maker/PixelNexo-Noticias`, branch `main`. Cada push em `main` publica. Build: `mkdir -p dist && cp index.html dist/ && cp -r fonts dist/`, pasta de saída `dist`. Preview de outras branches está desligado. Endereço técnico: https://pixelnexo-noticias.pages.dev/
 - DNS: CNAME `noticias.pixelnexo.com.br` → `pixelnexo-noticias.pages.dev`, com proxy da Cloudflare. Não mexa em `aurora`, `radio`, `n8n` nem nos outros registros.
 - GitHub Pages continua no ar: https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/
 - No site vão só `index.html` e `fonts/`. Não publique `CLAUDE.md`, `README.md` nem imagens de prévia.
