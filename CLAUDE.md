@@ -62,7 +62,9 @@ Item de outro dia:
 5. Confira o HTML (tags fechadas) e que cada link abre (HTTP 200).
 6. **Mostre ao Gilson o texto das notícias novas antes de publicar**, a não ser que ele tenha pedido explicitamente para publicar.
 7. Com o ok dele: `git add index.html && git commit -m "Boletim DD de mês de AAAA" && git push origin main`
-8. Espere o Pages atualizar e confira https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/ (o texto novo tem que aparecer). Avise o Gilson com o link.
+8. Espere o Pages atualizar e confira https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/ (o texto novo tem que aparecer).
+9. A Cloudflare **não** atualiza sozinha com o `git push`. Depois do push, avise a Erika (ou o Gilson peça a ela) para publicar o mesmo `index.html` e as `fonts/` no projeto Cloudflare Pages `pixelnexo-noticias`. Não invente token nem rode wrangler se não houver credencial. Não publique na Cloudflare um texto que o Gilson ainda não aprovou.
+10. Avise o Gilson com o link principal: https://noticias.pixelnexo.com.br/
 
 Não apague notícia, arquivo ou commit antigo sem o Gilson decidir. Se precisar tirar algo da página, comente com ele antes. Não use `rm` em coisa que não foi combinado apagar.
 
@@ -71,6 +73,15 @@ Não apague notícia, arquivo ou commit antigo sem o Gilson decidir. Se precisar
 - Não é a rádio. A Rádio Aurora está fora do ar. Não ligue stream, icecast, liquidsoap, agendador, PWA da rádio nem rotas de rádio no túnel.
 - Nada sai em nome do Gilson (e-mail, WhatsApp, post) sem a autorização dele.
 - Não fale de assuntos pessoais do Gilson neste repositório.
+
+
+## Onde o boletim está no ar (1º de dezembro de 2026)
+
+- **Endereço principal, escolhido pelo Gilson:** https://noticias.pixelnexo.com.br/
+- Cloudflare Pages, projeto `pixelnexo-noticias` (conta Gbolivarf, mesmo jeito do Harmonize e da Anamnese): deploy avulso, não está ligado ao GitHub. Endereço técnico: https://pixelnexo-noticias.pages.dev/
+- DNS: CNAME `noticias.pixelnexo.com.br` → `pixelnexo-noticias.pages.dev`, com proxy da Cloudflare. Não mexa em `aurora`, `radio`, `n8n` nem nos outros registros.
+- GitHub Pages continua no ar: https://gilsonbolivar-maker.github.io/PixelNexo-Noticias/
+- No site vão só `index.html` e `fonts/`. Não publique `CLAUDE.md`, `README.md` nem imagens de prévia.
 
 ## Status em 1º de dezembro de 2026
 
