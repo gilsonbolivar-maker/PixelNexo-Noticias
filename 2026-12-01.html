@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16081F">
+  <meta name="description" content="Boletim de notícias de Caetité e região, com crédito e link de cada fonte.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PixelNexo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>PixelNexo Notícias — Caetité e região, 1º de dezembro de 2026</title>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url("fonts/montserrat-800.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Newsreader";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/newsreader-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/sourcesans3-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/sourcesans3-400i.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/sourcesans3-600.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #16081F;
+      --bg-2: #1A1020;
+      --gold: #F5C518;
+      --gold-dim: rgba(245, 197, 24, 0.28);
+      --ink: #FFFFFF;
+      --body: #F3EEE4;
+      --muted: #C9C0B3;
+      --rule: rgba(245, 197, 24, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -5%, rgba(245, 197, 24, 0.08), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 38%, var(--bg) 100%);
+    }
+
+    .page {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: 1.25rem 1.15rem 2.5rem;
+    }
+
+    header.masthead {
+      padding: 0.15rem 0 1.15rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.35rem;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .share-btn {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      margin: 0;
+      /* cores do pixelnexo.com.br: --color-primary oklch(88% .17 98) = #F6D732, --color-primary-foreground oklch(18% .04 80) = #1B0F00 */
+      color: #1B0F00;
+      background: #F6D732;
+      border: 1px solid #F6D732;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: 600 0.92rem "Source Sans 3", sans-serif;
+    }
+    .masthead-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .share-btn[hidden] { display: none; }
+    .install-hint {
+      position: relative;
+      margin-top: 0.85rem;
+      padding: 0.85rem 2.6rem 0.85rem 0.95rem;
+      border: 1px solid #F6D732;
+      border-radius: 10px;
+      background: #1A1020;
+      color: #F3EEE4;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .install-hint[hidden] { display: none; }
+    .install-hint strong { color: #F6D732; }
+    .install-hint-close {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.35rem;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #F6D732;
+      font: 600 1.2rem "Source Sans 3", sans-serif;
+      cursor: pointer;
+    }
+    .install-hint-close:focus-visible { outline: 2px solid #F0D862; outline-offset: 2px; }
+    .share-btn svg { width: 22px; height: 22px; display: block; }
+    .share-btn .share-label { display: none; }
+    .share-btn:hover { filter: brightness(1.06); }
+    .share-btn:focus-visible {
+      outline: 2px solid #F0D862;
+      outline-offset: 2px;
+    }
+
+    .mark {
+      flex: 0 0 auto;
+      width: 72px;
+      height: 44px;
+      display: block;
+    }
+
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.82;
+      letter-spacing: -0.04em;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 1.55rem;
+    }
+
+    .wordmark .pixel { color: var(--ink); }
+    .wordmark .nexo { color: var(--gold); }
+
+    .section-name {
+      margin-left: 0.15rem;
+      padding-left: 0.7rem;
+      border-left: 1px solid var(--rule);
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+    h2, .item p, .colophon { overflow-wrap: anywhere; word-break: normal; }
+    .page {
+      padding-left: max(1.15rem, env(safe-area-inset-left));
+      padding-right: max(1.15rem, env(safe-area-inset-right));
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+    }
+    @media (max-width: 359px) {
+      .section-name { border-left: 0; padding-left: 0; margin-left: 0; flex-basis: 100%; }
+      .wordmark { font-size: 1.35rem; }
+      h2 { font-size: 1.25rem; }
+    }
+
+    .dateline {
+      margin-top: 0.95rem;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    article.item {
+      padding: 1.2rem 0 1.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    article.item:last-of-type {
+      border-bottom: 0;
+    }
+
+    .item p.when {
+      display: inline-block;
+      margin-bottom: 0.4rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.38rem;
+      line-height: 1.22;
+      color: var(--ink);
+      text-wrap: balance;
+      margin-bottom: 0.55rem;
+    }
+
+    .item p {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--body);
+    }
+
+    .item p + p { margin-top: 0.55rem; }
+
+    .item p.source {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .source a {
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .source a:hover,
+    .source a:focus-visible {
+      color: #ffe36a;
+    }
+
+    footer.colophon {
+      margin-top: 0.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 720px) {
+      .page {
+        width: min(740px, 100%);
+        padding: 2.25rem max(1.75rem, env(safe-area-inset-right)) 3.25rem max(1.75rem, env(safe-area-inset-left));
+      }
+
+      .mark {
+        width: 88px;
+        height: 54px;
+      }
+
+      .wordmark { font-size: 2rem; }
+      .section-name { font-size: 1.7rem; padding-left: 0.9rem; }
+      .share-btn {
+        width: auto;
+        height: auto;
+        padding: 0.4rem 1rem;
+        gap: 0.4rem;
+      }
+      .share-btn .share-label { display: inline; }
+      .dateline { font-size: 1rem; margin-top: 1.15rem; }
+
+      article.item { padding: 1.45rem 0 1.5rem; }
+
+      h2 { font-size: 1.7rem; margin-bottom: 0.65rem; }
+      .item p { font-size: 1.08rem; line-height: 1.58; }
+    }
+    @media (max-width: 719px) {
+      .item p.source { font-size: 0.95rem; line-height: 1.9; }
+      .source a {
+        display: inline-block;
+        padding: 0.35rem 0.15rem;
+        min-height: 44px;
+        line-height: 1.9;
+      }
+    }
+    .listen-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.9rem; }
+    .listen-btn {
+      font: 600 0.92rem "Source Sans 3", sans-serif;
+      color: var(--gold); background: transparent;
+      border: 1px solid var(--rule); border-radius: 999px;
+      min-height: 44px; padding: 0.4rem 1rem; cursor: pointer;
+      display:inline-flex; align-items:center; gap:0.4rem;
+    }
+    .listen-btn:hover, .listen-btn:focus-visible { border-color: var(--gold); background: rgba(245,197,24,0.08); outline:none; }
+    .listen-btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .listen-btn[hidden] { display:none; }
+    .item .listen-btn { margin-top: 0.6rem; min-height: 44px; padding: 0.35rem 0.95rem; font-size: 0.88rem; }
+    .no-tts .listen-bar, .no-tts .item .listen-btn { display:none; }
+    article.item.listening h2 { color: var(--gold); }
+
+    /* Duas edições por dia + arquivo de dias */
+    section.edition { margin: 0; }
+    .edition-head {
+      margin: 0.1rem 0 0;
+      padding: 1.05rem 0 0.45rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--rule);
+    }
+    .archive-nav {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+    .archive-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: flex-end;
+    }
+    .voltar-btn, .hoje-btn {
+      /* cores do pixelnexo.com.br: #F6D732 e #1B0F00 */
+      font: 600 0.95rem "Source Sans 3", sans-serif;
+      color: #1B0F00;
+      background: #F6D732;
+      border: 1px solid #F6D732;
+      border-radius: 999px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.4rem 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .hoje-btn[hidden] { display: none; }
+    .voltar-btn:hover, .hoje-btn:hover { filter: brightness(1.06); }
+    .voltar-btn:focus-visible, .hoje-btn:focus-visible { outline: 2px solid #F0D862; outline-offset: 2px; }
+    .voltar-btn[aria-disabled="true"] {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--rule);
+      pointer-events: none;
+      cursor: default;
+    }
+    .date-picker { display: flex; flex-direction: column; gap: 0.35rem; flex: 1 1 14rem; min-width: 12rem; }
+    .date-picker label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .date-picker select {
+      min-height: 44px;
+      width: 100%;
+      background: #1A1020;
+      color: #F3EEE4;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font: 600 1rem "Source Sans 3", sans-serif;
+    }
+    .date-picker select:focus-visible { outline: 2px solid #F6D732; outline-offset: 2px; }
+    @media (min-width: 720px) {
+      .edition-head { font-size: 0.85rem; padding-top: 1.25rem; }
+    }
+  </style>
+</head>
+<body data-dia="2026-12-01">
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 88 54" role="img" aria-label="PixelNexo">
+          <g fill="none" stroke="#F5C518" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="27,6 40.2,13.6 40.2,28.8 27,36.4 13.8,28.8 13.8,13.6"/>
+            <line x1="27" y1="6" x2="27" y2="36.4"/>
+            <line x1="13.8" y1="13.6" x2="40.2" y2="28.8"/>
+            <line x1="40.2" y1="13.6" x2="13.8" y2="28.8"/>
+          </g>
+          <g fill="#F5C518">
+            <circle cx="27" cy="6" r="2.15"/>
+            <circle cx="40.2" cy="13.6" r="2.15"/>
+            <circle cx="40.2" cy="28.8" r="2.15"/>
+            <circle cx="27" cy="36.4" r="2.15"/>
+            <circle cx="13.8" cy="28.8" r="2.15"/>
+            <circle cx="13.8" cy="13.6" r="2.15"/>
+            <circle cx="27" cy="21.2" r="2.55"/>
+            <rect x="50" y="10" width="5" height="5"/>
+            <rect x="56.5" y="10" width="5" height="5"/>
+            <rect x="50" y="16.5" width="5" height="5"/>
+            <rect x="56.5" y="16.5" width="5" height="5"/>
+            <rect x="63" y="16.5" width="5" height="5"/>
+            <rect x="56.5" y="23" width="5" height="5"/>
+            <rect x="63" y="23" width="5" height="5"/>
+            <rect x="63" y="29.5" width="5" height="5"/>
+          </g>
+        </svg>
+        <div class="wordmark">
+          <span class="pixel">Pixel</span>
+          <span class="nexo">Nexo</span>
+        </div>
+        <span class="section-name">Notícias</span>
+      </div>
+        <div class="masthead-actions">
+        <button type="button" class="share-btn install-btn" id="install-noticias" aria-label="Instalar o app" title="Instalar o app" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v10.8"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.2 10.7 12 14.4l3.8-3.7"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 16.5v2a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-2"/>
+          </svg>
+          <span class="share-label">Instalar</span>
+        </button>
+        <button type="button" class="share-btn" id="share-noticias" aria-label="Compartilhar" title="Compartilhar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2v11.3"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.4 6.6 12 3.2l3.6 3.4"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.2 11.2v7.3A1.7 1.7 0 0 0 7.9 20.2h8.2a1.7 1.7 0 0 0 1.7-1.7v-7.3"/>
+          </svg>
+          <span class="share-label">Compartilhar</span>
+        </button>
+        </div>
+      </div>
+      <div class="install-hint" id="install-hint" role="status" hidden>
+        <span id="install-hint-text"></span>
+        <button type="button" class="install-hint-close" id="install-hint-close" aria-label="Fechar">×</button>
+      </div>
+      <p class="dateline">Caetité e região — terça-feira, 1º de dezembro de 2026</p>
+      <div class="listen-bar" role="group" aria-label="Ouvir o boletim">
+        <button type="button" class="listen-btn" id="listen-all" aria-pressed="false">▶ Ouvir o boletim</button>
+        <button type="button" class="listen-btn" id="listen-pause" hidden>❚❚ Pausar</button>
+        <button type="button" class="listen-btn" id="listen-stop" hidden>■ Parar</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="edition" id="edicao-14h" aria-labelledby="titulo-edicao-14h">
+        <h3 class="edition-head" id="titulo-edicao-14h">Edição das 14h</h3>
+      <article class="item">
+        <h2>Moradores de Rio de Contas reclamam de falta de água em três bairros</h2>
+        <p>Moradores dos bairros Sossego 2, Vermelhão e Sacavém, em Rio de Contas, relatam que a torneira está seca há dois dias e cobram uma solução da Embasa, com prazo para normalizar o abastecimento.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/rio-de-contas/moradores-de-bairros-de-rio-de-contas-reclamam-de-falta-de-agua-e-cobram-providencias-da-embasa">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Livramento de Nossa Senhora anuncia o Natal do Amor 2026</h2>
+        <p>A Prefeitura de Livramento de Nossa Senhora anunciou o Natal do Amor 2026, com decoração e iluminação especiais na cidade. A proposta é valorizar o amor, a união, a esperança e a solidariedade nas festas de fim de ano, para moradores e visitantes.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/livramentodenossasenhora/livramento-de-nossa-senhora-se-prepara-para-celebrar-o-natal-do-amor-2026">Agora Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <h2>UNEB apresenta em Brumado resultado de consulta sobre novo curso superior</h2>
+        <p>Na segunda-feira (30), o Departamento de Ciências Humanas e Tecnologias da UNEB, Campus XX, realizou audiência pública em Brumado para apresentar as áreas de formação mais indicadas pela população em consulta feita entre 10 e 27 de novembro. O levantamento integra a discussão sobre a criação de uma nova graduação no campus, que atende o Sertão Produtivo.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/brumado/uneb-realiza-audiencia-publica-em-brumado-para-apresentar-resultado-da-consulta-popular-sobre-novos-cursos-superiores">Agora Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Tanhaçu encerra Novembro Azul com ação voltada à saúde do homem</h2>
+        <p>A Prefeitura de Tanhaçu encerrou a campanha Novembro Azul com uma mobilização das equipes de saúde para orientar a população masculina sobre prevenção, acompanhamento médico regular e atenção a sinais de doenças.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/tanhacu/prefeitura-de-tanhacu-encerra-campanha-novembro-azul-com-mobilizacao-voltada-a-saude-do-homem">Agora Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Carlito Anacleto volta à presidência da Câmara de Candiba após 29 anos</h2>
+        <p>O vereador Carlito Anacleto Rodrigues (PSD) foi eleito presidente da Câmara Municipal de Candiba para o biênio 2027–2028, em sessão extraordinária na sexta-feira (27). Ele já tinha ocupado o cargo entre 1997 e 1998. A nova Mesa Diretora, com Aleci Moura Silva na vice-presidência, assume em janeiro; os vereadores Eliane Moreira e Ismael Andrade votaram contra.</p>
+        <p class="source">Fonte: <a href="https://www.iguanambi.com.br/noticias/2026/12/01/carlito-anacleto-e-eleito-presidente-da-camara-de-candiba-para-o-bienio-2027-2028-e-retorna-ao-cargo-apos-29-anos/">iGuanambi</a></p>
+      </article>
+      </section>
+
+      <section class="edition" id="edicao-7h" aria-labelledby="titulo-edicao-7h">
+        <h3 class="edition-head" id="titulo-edicao-7h">Edição das 7h</h3>
+      <article class="item">
+        <h2>Barragem Luiz Vieira passa de 50% com as chuvas</h2>
+        <p>O Açude Brumado, em Rio de Contas, chegou a 51,23% da capacidade na medição de segunda (30): 50,9 milhões de m³. Desde o começo das chuvas, o reservatório ganhou cerca de 1,5 milhão de m³. Com o nível maior e o solo úmido, a irrigação foi suspensa nesta semana. A barragem de Riacho do Paulo, entre Livramento e Dom Basílio, continua com o nível zerado. A próxima medição está prevista para quarta (2).</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/livramento/com-as-chuvas-recentes-barragem-luiz-vieira-ultrapassa-50-da-capacidade">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Jogos escolares do Sertão Produtivo começam hoje em Brumado</h2>
+        <p>A etapa do Território de Identidade do Sertão Produtivo, que tem sede em Caetité, acontece nesta semana em dois polos. Nesta terça-feira (1º), mais de 440 estudantes de 15 escolas — 14 estaduais e uma federal — competem em Brumado, em modalidades como futsal, vôlei, basquete e handebol. Na quinta-feira (3), Guanambi recebe mais de 350 alunos de 12 escolas estaduais.</p>
+        <p class="source">Fonte: <a href="https://www.ba.gov.br/comunicacao/noticias/2026-11/386080/jogos-escolares-da-bahia-movimentam-estudantes-em-diferentes-territorios-do">SECOM / Governo da Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 30 de novembro</p>
+        <h2>Parte do teto de colégio desaba em Tanhaçu</h2>
+        <p>Caiu parte do teto do pátio do Colégio Estadual de Tempo Integral Eva Rocha, no bairro Jurema. A escola tinha passado por uma reforma de R$ 9 milhões, entregue em maio de 2025. As aulas foram suspensas na segunda (30) e na terça (1º). Engenheiros vão vistoriar a estrutura, e a volta às aulas está prevista para quarta (2), se o prédio estiver seguro.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/regiao/parte-do-teto-de-colegio-estadual-desaba-em-tanhacu-aulas-sao-suspensas">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 30 de novembro</p>
+        <h2>Prefeituras do Sudoeste apertam o orçamento de 2027</h2>
+        <p>Com a arrecadação em queda, menos repasses e os primeiros efeitos da reforma tributária, prefeituras da região anunciam contenção de gastos. Em Brumado, a prefeitura diz que o gasto com pessoal chegou a cerca de 55% da receita corrente líquida, acima do teto de 54% da Lei de Responsabilidade Fiscal. Já limitou contratações e horas extras. Malhada de Pedras prevê ajuste principalmente em infraestrutura e transportes, e Itapetinga começou a reorganizar a administração.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/sudoeste-da-bahia/prefeitos-do-sudoeste-baiano-anunciam-ajustes-orcamentarios-para-2027-em-meio-a-restricoes-fiscais">Rádio 88 FM</a> (com informações do 97 News)</p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 30 de novembro</p>
+        <h2>Casa do Idoso de Livramento faz sorteio para fechar as contas</h2>
+        <p>A Casa do Idoso Dom Hélio Paschoal gasta mais de R$ 35 mil por mês e recebe menos de R$ 25 mil dos moradores. Para cobrir a diferença, está promovendo um sorteio beneficente com 14 prêmios.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/livramento/com-dificuldades-financeiras-para-despesas-casa-do-idoso-dom-helio-paschoal-em-livramento-realiza-sorteio-beneficente">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Incêndios em Candiba e Guanambi deixam prejuízo material, sem feridos</h2>
+        <p>Dois incêndios na segunda-feira (30) atingiram um galpão de borracharia e oficina de motos no distrito de Pilões, em Candiba, e um carro e parte de uma casa no bairro Aroeira, em Guanambi. Não houve feridos. Em Candiba, a suspeita inicial é de falha na rede elétrica; bombeiros, polícia e moradores controlaram o fogo. As duas ocorrências foram acompanhadas pelo 17º BPM.</p>
+        <p class="source">Fonte: <a href="https://www.bahianoticias.com.br/municipios/noticia/53627-incendios-destroem-motocicletas-em-galpao-e-atingem-carro-e-casa-no-sudoeste-da-bahia">Bahia Notícias</a> (com informações do Achei Sudoeste)</p>
+      </article>
+
+      <article class="item">
+        <h2>Guanambi quer marcar ainda este ano a inauguração de escola e UBS</h2>
+        <p>A prefeitura planeja anunciar até o fim de 2026 as datas de inauguração de duas obras já em fase de acabamento. A reconstrução e ampliação da Escola Municipal Emília Mila de Castro, no bairro Aeroporto Velho, teve investimento de R$ 2,037 milhões em recursos próprios e atende os anos iniciais e a educação de jovens e adultos. A nova UBS Porte II Dra. Jhade Fernandes Barbosa, de cerca de R$ 2 milhões, deve abrigar duas equipes da Saúde da Família e atender os bairros Sossego, Belo Horizonte e arredores.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/com-mais-de-r-4-milhoes-de-investimentos-prefeitura-de-guanambi-planeja-inauguracao-de-duas-importantes-obras/">HR Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 28 de novembro</p>
+        <h2>Após semana de chuva, Caetité trabalha em reparos nas ruas</h2>
+        <p>Depois de uma semana de chuvas no sudoeste da Bahia, Caetité chegou ao terceiro dia seguido sem chuva, e equipes da prefeitura passaram a reparar os estragos. Um poste na saída para Maniaçu foi recolocado, e muros entre o Centro Social Urbano, a Casa das Gestantes e o Buffet Farias também foram atingidos. O site informou, com base no INMET, previsão de mais uma semana de sol e retorno das chuvas no fim da primeira semana de dezembro.</p>
+        <p class="source">Fonte: <a href="https://www.nocaminhodanoticia.com.br/apos-uma-semana-seguida-de-muita-chuva-caetite-e-regiao-chegam-a-terceiro-dia-de-estiagem/">No Caminho da Notícia</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 25 de novembro</p>
+        <h2>Igaporã e Caetité entram no radar de novos data centers</h2>
+        <p>A Rádio 88 FM registrou projetos de data centers da Renova Energia e da CGN Brasil, apoiados na energia renovável da região. Em Igaporã, o Projeto Satoshi, da Renova, já opera com 90 megawatts e é descrito pela reportagem como o maior data center do país, dentro de um plano de cerca de R$ 900 milhões para uma “Cidade Data Center” nos dois municípios. A CGN Brasil pretende instalar uma unidade de 5 MW em Caetité, associada ao complexo eólico Tanque Novo.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/regiao/igapora-e-caetite-recebem-investimentos-para-implantacao-de-data-centers">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">22 e 23 de novembro</p>
+        <h2>Diocese de Caetité abre o Ano Diocesano das Juventudes</h2>
+        <p>O Congresso Diocesano da Família, no domingo (22), no Sopro de Vida, em Caetité, marcou a abertura do Ano Diocesano das Juventudes de 2027. O encontro reuniu representantes de várias paróquias; o bispo Dom José Roberto Silva Carvalho participou e presidiu a missa de encerramento. O tema do ano é “Senhor, que queres que eu faça?” e o lema, “Jovem, faça tudo com amor”.</p>
+        <p class="source">Fonte: <a href="https://diocesedecaetite.org.br/diocese-de-caetite-abre-ano-diocesano-das-juventudes/">Diocese de Caetité</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 6 de novembro · decreto de 29 de outubro</p>
+        <h2>Prefeitura de Caetité decretou contenção de gastos por 90 dias</h2>
+        <p>O prefeito Valtécio Neves Aguiar publicou o Decreto nº 302, com medidas de contingenciamento por 90 dias, justificadas por oscilações em repasses como FPM e ICMS e pelo teto de gastos com pessoal. As repartições da administração direta passaram a funcionar das 8h às 14h, de segunda a sexta, sem alterar escolas, saúde, coleta de lixo e outros serviços essenciais. O decreto também suspende novas contratações — salvo reposição urgente em saúde e educação —, festas e patrocínios com dinheiro público, além de viagens e licitações não prioritárias.</p>
+        <p class="source">Fonte: <a href="https://www.acheisudoeste.com.br/noticias/caetite/prefeitura-de-caetite-decreta-contingenciamento-trava-novas-contratacoes-e-suspende-festas">Achei Sudoeste</a></p>
+      </article>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      Os textos foram escritos com as nossas palavras, com o crédito e o link de cada fonte. As matérias originais não foram copiadas.
+    </footer>
+
+    <nav class="archive-nav" id="nav-arquivo" aria-label="Edições anteriores">
+      <div class="archive-nav-row">
+        <a class="voltar-btn" id="voltar" href="#" aria-disabled="true" tabindex="-1">Voltar</a>
+        <a class="hoje-btn" id="hoje-btn" href="./" hidden>Hoje</a>
+        <div class="date-picker">
+          <label for="seletor-datas">Ir para a data</label>
+          <select id="seletor-datas">
+            <option value="./" selected>1º de dezembro de 2026 (hoje)</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll("article.item"));
+      var allBtn = document.getElementById("listen-all");
+      var pauseBtn = document.getElementById("listen-pause");
+      var stopBtn = document.getElementById("listen-stop");
+      var synth = window.speechSynthesis;
+      var hasSynth = !!(synth && window.SpeechSynthesisUtterance);
+      var canAudio = typeof Audio !== "undefined";
+      if (!canAudio && !hasSynth) { document.documentElement.classList.add("no-tts"); return; }
+
+      var voice = null, queue = [], chunks = [], current = null, run = 0, mode = null, speakTimer = null;
+      var engine = null; // "mp3" | "tts"
+      var cues = [];
+      var mp3All = null;
+      var mp3Item = items.map(function () { return null; });
+      var DIA = document.body.getAttribute("data-dia");
+      // MP3 só no index (hoje) e só se o cues.json for deste dia e deste número de notícias; senão voz do aparelho.
+      var audioOK = /\/(index\.html)?$/.test(location.pathname);
+
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function itemSrc(i) { return "audio/item-" + pad(i + 1) + ".mp3"; }
+      var allSrc = "audio/boletim.mp3";
+
+      var audio = null;
+      if (canAudio) {
+        audio = new Audio();
+        audio.preload = "metadata";
+        audio.setAttribute("playsinline", "true");
+        audio.setAttribute("webkit-playsinline", "true");
+      }
+
+      if (canAudio) {
+        fetch("audio/cues.json", { credentials: "same-origin" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.items) cues = d.items;
+            if (d) audioOK = (!d.dia || d.dia === DIA) && (!d.itens || d.itens === items.length);
+          })
+          .catch(function () {});
+      }
+
+      function pickVoice() {
+        if (!hasSynth) return;
+        var v = synth.getVoices();
+        voice = v.filter(function (x) { return /^pt[-_]BR/i.test(x.lang); })[0]
+          || v.filter(function (x) { return /^pt/i.test(x.lang); })[0]
+          || null;
+      }
+      if (hasSynth) {
+        pickVoice();
+        if ("onvoiceschanged" in synth) synth.onvoiceschanged = pickVoice;
+      }
+
+      function textOf(a) {
+        var parts = [];
+        a.querySelectorAll("h2, p:not(.source):not(.when)").forEach(function (el) { parts.push(el.textContent.trim()); });
+        return parts.join(". ");
+      }
+      function splitText(t) {
+        var out = [], buf = "";
+        var bits = t.split(/(?<=[\.!?…])\s+|\n+/);
+        bits.forEach(function (b) {
+          b = b.trim();
+          if (!b) return;
+          if (buf && (buf + " " + b).length > 180) { out.push(buf); buf = b; }
+          else buf = buf ? buf + " " + b : b;
+        });
+        if (buf) out.push(buf);
+        return out;
+      }
+
+      items.forEach(function (a, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "listen-btn"; b.setAttribute("aria-pressed", "false");
+        b.textContent = "▶ Ouvir";
+        b.setAttribute("aria-label", "Ouvir: " + a.querySelector("h2").textContent);
+        b.addEventListener("click", function () {
+          if (mode === "item" && current === i && engine && !isPaused()) stop();
+          else startItem(i);
+        });
+        a.querySelector("p.source").after(b);
+        a._btn = b;
+      });
+
+      function isPaused() {
+        if (engine === "mp3" && audio) return audio.paused && mode !== null;
+        if (engine === "tts" && synth) return !!synth.paused;
+        return false;
+      }
+
+      function ui() {
+        var on = mode !== null;
+        pauseBtn.hidden = stopBtn.hidden = !on;
+        pauseBtn.textContent = isPaused() ? "▶ Continuar" : "❚❚ Pausar";
+        allBtn.setAttribute("aria-pressed", on && mode === "all" ? "true" : "false");
+        items.forEach(function (a, i) {
+          var here = current === i;
+          a.classList.toggle("listening", here);
+          a._btn.setAttribute("aria-pressed", here && mode === "item" ? "true" : "false");
+          a._btn.textContent = here && mode === "item" ? "■ Parar" : "▶ Ouvir";
+        });
+      }
+
+      function clearAudioHandlers() {
+        if (!audio) return;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.ontimeupdate = null;
+      }
+
+      function hushAudio() {
+        if (!audio) return;
+        clearAudioHandlers();
+        try { audio.pause(); } catch (e) {}
+        try { audio.currentTime = 0; } catch (e) {}
+      }
+
+      function hushTts() {
+        if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+        queue = []; chunks = [];
+        if (hasSynth) { try { synth.cancel(); } catch (e) {} }
+      }
+
+      function stop() {
+        run++;
+        hushTts();
+        hushAudio();
+        current = null; mode = null; engine = null;
+        ui();
+      }
+
+      function highlightFromTime() {
+        if (mode !== "all" || !cues.length || !audio) return;
+        var t = audio.currentTime;
+        var idx = null;
+        for (var i = 0; i < cues.length; i++) {
+          if (t >= cues[i].start && t < cues[i].end) { idx = cues[i].index; break; }
+        }
+        if (idx !== current) {
+          current = idx;
+          ui();
+          if (idx !== null) {
+            try { items[idx].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+          }
+        }
+      }
+
+      function playMp3(src, m, itemIndex) {
+        var my = ++run;
+        hushTts();
+        clearAudioHandlers();
+        try { audio.pause(); } catch (e) {}
+        engine = "mp3";
+        mode = m;
+        current = (m === "item") ? itemIndex : null;
+        audio.onended = function () { if (run === my) stop(); };
+        audio.onerror = function () { if (run === my) fallbackTts(m, itemIndex); };
+        audio.ontimeupdate = function () { if (run === my) highlightFromTime(); };
+        audio.src = src;
+        var p = audio.play();
+        if (p && p.catch) {
+          p.catch(function () { if (run === my) fallbackTts(m, itemIndex); });
+        }
+        if (m === "item") {
+          try { items[itemIndex].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+        }
+        ui();
+      }
+
+      function fallbackTts(m, itemIndex) {
+        hushAudio();
+        if (!hasSynth) { stop(); return; }
+        var list = (m === "all") ? items.map(function (_, i) { return i; }) : [itemIndex];
+        startTts(list, m);
+      }
+
+      function speakNext(r) {
+        if (r !== run) return;
+        if (!chunks.length) {
+          if (!queue.length) { current = null; mode = null; engine = null; ui(); return; }
+          current = queue.shift();
+          chunks = splitText(textOf(items[current]));
+          try { items[current].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+        }
+        var u = new SpeechSynthesisUtterance(chunks.shift());
+        u.lang = "pt-BR";
+        if (voice) u.voice = voice;
+        u.rate = 1;
+        u.onend = function () { if (r === run) speakNext(r); };
+        u.onerror = function () { if (r === run) stop(); };
+        synth.speak(u);
+        ui();
+      }
+
+      function startTts(list, m) {
+        run++;
+        hushAudio();
+        if (speakTimer) clearTimeout(speakTimer);
+        if (hasSynth) { try { synth.cancel(); } catch (e) {} }
+        engine = "tts";
+        mode = m;
+        queue = list.slice();
+        chunks = [];
+        current = null;
+        speakTimer = setTimeout(function () { speakNext(run); }, 80);
+        ui();
+      }
+
+      function startAll() {
+        if (mode === "all" && engine) { stop(); return; }
+        if (canAudio && audioOK && mp3All !== false) playMp3(allSrc, "all", 0);
+        else if (hasSynth) startTts(items.map(function (_, i) { return i; }), "all");
+      }
+
+      function startItem(i) {
+        if (canAudio && audioOK && mp3Item[i] !== false) playMp3(itemSrc(i), "item", i);
+        else if (hasSynth) startTts([i], "item");
+      }
+
+      allBtn.addEventListener("click", startAll);
+      pauseBtn.addEventListener("click", function () {
+        if (engine === "mp3" && audio) {
+          if (audio.paused) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            audio.pause();
+          }
+          ui();
+        } else if (engine === "tts" && hasSynth) {
+          if (synth.paused) synth.resume(); else synth.pause();
+          ui();
+        }
+      });
+      stopBtn.addEventListener("click", stop);
+      window.addEventListener("pagehide", stop);
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("share-noticias");
+      if (!btn) return;
+      var BASE_URL = "https://noticias.pixelnexo.com.br/";
+      var seg = location.pathname.split("/").pop();
+      var PAGE_URL = (!seg || seg === "index.html") ? BASE_URL : BASE_URL + seg;
+      var SHARE_TITLE = "PixelNexo Notícias";
+      var SHARE_TEXT = "Boletim de notícias de Caetité e região";
+      var WA_TEXT = SHARE_TITLE + " — " + SHARE_TEXT + "\n" + PAGE_URL;
+      function openWhatsApp() {
+        window.open("https://wa.me/?text=" + encodeURIComponent(WA_TEXT), "_blank", "noopener");
+      }
+      btn.addEventListener("click", function () {
+        if (navigator.share) {
+          navigator.share({
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: PAGE_URL
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            openWhatsApp();
+          });
+        } else {
+          openWhatsApp();
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var DIA = document.body.getAttribute("data-dia");
+      var voltar = document.getElementById("voltar");
+      var hojeBtn = document.getElementById("hoje-btn");
+      var sel = document.getElementById("seletor-datas");
+      if (!voltar || !sel) return;
+      voltar.addEventListener("click", function (e) {
+        if (voltar.getAttribute("aria-disabled") === "true") e.preventDefault();
+      });
+      sel.addEventListener("change", function () { if (sel.value) window.location.href = sel.value; });
+      fetch("edicoes.json", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.dias || !d.dias.length) return;
+          var dias = d.dias.slice().sort(function (a, b) { return a.id < b.id ? 1 : (a.id > b.id ? -1 : 0); });
+          var hoje = d.hoje;
+          function href(x) { return x.id === hoje ? "./" : x.url; }
+          sel.innerHTML = "";
+          dias.forEach(function (x) {
+            var o = document.createElement("option");
+            o.value = href(x);
+            o.textContent = x.rotulo + (x.id === hoje ? " (hoje)" : "");
+            if (x.id === DIA) o.selected = true;
+            sel.appendChild(o);
+          });
+          var prev = null;
+          for (var i = 0; i < dias.length; i++) { if (dias[i].id < DIA) { prev = dias[i]; break; } }
+          if (prev) {
+            voltar.setAttribute("href", href(prev));
+            voltar.removeAttribute("aria-disabled");
+            voltar.removeAttribute("tabindex");
+          } else {
+            voltar.setAttribute("href", "#");
+            voltar.setAttribute("aria-disabled", "true");
+            voltar.setAttribute("tabindex", "-1");
+          }
+          if (hojeBtn) hojeBtn.hidden = (DIA === hoje);
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <script>
+    (function () {
+      // Botão Instalar (PWA). Cores do pixelnexo.com.br, ao lado do Compartilhar.
+      var btn = document.getElementById("install-noticias");
+      var hint = document.getElementById("install-hint");
+      var hintText = document.getElementById("install-hint-text");
+      var hintClose = document.getElementById("install-hint-close");
+      if (!btn || !hint) return;
+      var deferred = null;
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      function installed() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) ||
+          window.navigator.standalone === true;
+      }
+      function hide() { btn.hidden = true; hint.hidden = true; }
+      if (installed()) { hide(); return; }
+      btn.hidden = false;
+      if (navigator.getInstalledRelatedApps) {
+        navigator.getInstalledRelatedApps().then(function (apps) { if (apps && apps.length) hide(); }).catch(function () {});
+      }
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferred = e;
+        btn.hidden = false;
+      });
+      window.addEventListener("appinstalled", function () { deferred = null; hide(); });
+      function showHint() {
+        if (isIOS) {
+          hintText.innerHTML = "No iPhone ou iPad: toque em <strong>Compartilhar</strong> (o quadrado com a seta) e depois em <strong>“Adicionar à Tela de Início”</strong>.";
+        } else {
+          hintText.innerHTML = "Use o menu do navegador (⋮ ou ☰) e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.";
+        }
+        hint.hidden = false;
+      }
+      btn.addEventListener("click", function () {
+        if (deferred) {
+          var ev = deferred;
+          deferred = null;
+          try {
+            var r = ev.prompt();
+            if (r && r.catch) r.catch(function () { deferred = ev; showHint(); });
+            if (ev.userChoice) {
+              ev.userChoice.then(function (c) { if (c && c.outcome === "accepted") hide(); }).catch(function () {});
+            }
+          } catch (err) {
+            deferred = ev;
+            showHint();
+          }
+        } else if (hint.hidden) {
+          showHint();
+        } else {
+          hint.hidden = true;
+        }
+      });
+      hintClose.addEventListener("click", function () { hint.hidden = true; });
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { scope: "./" }));
+    }
+  </script>
+</body>
+</html>
