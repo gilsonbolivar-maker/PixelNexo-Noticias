@@ -32,6 +32,19 @@ Página estática de notícias de **Caetité e região** (sudoeste da Bahia), co
 8. Não invente fato, número, nome ou link. Se não confirmou, não entra.
 9. Rodapé continua dizendo que os textos foram reescritos, com crédito e link, e que as matérias originais não foram copiadas.
 
+## Fontes para buscar (atualizado em 2 de dezembro de 2026)
+
+Em cada edição das 7h e das 14h, procure notícias de Caetité e região nestes sites (e em outros da região, se a matéria tiver link que abra):
+
+- Rádio 88 FM
+- Agora Sudoeste
+- Achei Sudoeste
+- iGuanambi
+- Bahia Notícias (só o que for da região)
+- **Caetité Acontece** (https://caetiteacontece.com.br/) — o Gilson pediu para incluir em 2/12/2026. O site mistura notícia de Caetité e do Sudoeste com matéria estadual e nacional. **Só entre o que for de Caetité e região.** Vale a regra de sempre: mortes, acidentes fatais, crimes, violência e notícia de outra região sem ligação com aqui ficam de fora. Não confie em `/feed/` nem em `/rss` (dão 404); abra a capa e a matéria original. O crédito é `Fonte: <a href="URL-DA-MATERIA">Caetité Acontece</a>`.
+
+**Sem fonte com link, a notícia não entra.** Não invente fonte nem URL. Confira que cada link abre (HTTP 200).
+
 ## Modelo de item
 
 ```html
