@@ -219,6 +219,30 @@ O Gilson pediu 👍 e 👎 abaixo de cada notícia, com a **contagem visível pa
 - Se o Supabase falhar, os botões continuam aparecendo sem números, e o voto volta ao estado anterior. A página não quebra.
 - O plano gratuito pausa projeto parado há uma semana. Se os números sumirem, confira se o projeto está pausado.
 
+## "Destaques do dia" = chamada para o WhatsApp (2 de dezembro de 2026)
+
+Quando o Gilson pedir **"destaques do dia"** (ou "chamada do boletim"), ele quer um texto pronto para copiar e mandar pelo WhatsApp. Não pergunte para onde é.
+
+1. `git pull` e leia o `index.html` de hoje (o que está no ar).
+2. Escolha de 3 a 5 destaques: o que é de Caetité primeiro, depois a região, e as notícias da Redação PixelNexo e as que o Gilson mandou. Use os títulos da página, encurtados se precisar, sem inventar nada.
+3. Entregue num bloco de código, para ele copiar fácil, neste formato (negrito do WhatsApp é `*texto*`):
+   ```
+   📰 *PixelNexo Notícias — <dia da semana>, <dia> de <mês>*
+
+   Hoje no boletim:
+   <emoji> <destaque 1>
+   <emoji> <destaque 2>
+   <emoji> <destaque 3>
+   📚 E mais notícias de Caetité e região
+
+   🔊 Leia ou *ouça* o boletim completo:
+   👉 https://noticias.pixelnexo.com.br/
+
+   Tem notícia ou sugestão? Fale com a gente: (77) 98110-2138
+   ```
+4. Um emoji por destaque, combinando com o assunto. Nada de mortes, crimes ou violência nos destaques.
+5. Só entregue o texto: **não envie nada** pelo WhatsApp nem por outro canal. Quem manda é o Gilson.
+
 ## Contato WhatsApp da PixelNexo (2 de dezembro de 2026)
 
 - O Gilson pediu o WhatsApp **da PixelNexo** como contato no fim da página: **(77) 98110-2138**, link `https://wa.me/5577981102138` com a mensagem "Olá! Vim pelo PixelNexo Notícias.". Fica em `<aside class="contato" id="contato">`, depois do `nav-arquivo`.
