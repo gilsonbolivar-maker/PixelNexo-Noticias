@@ -69,6 +69,15 @@ Item de outro dia:
 </article>
 ```
 
+## Notícia que o Gilson manda com link (2 de dezembro de 2026)
+
+Quando o Gilson manda uma matéria de outro site (link, às vezes com foto), ela entra mesmo que seja nacional ou de fora da região, porque foi ele que pediu. Antes de publicar:
+
+1. **Confira a veracidade.** Abra a matéria original e confira data, números, nomes, instituições e de onde a informação veio (por exemplo, a revista científica citada). O Gilson elogiou essa conferência: mantenha sempre. Se algo não bater ou o link não abrir, não publique e avise.
+2. Reescreva com as nossas palavras, sem exagerar o que a fonte diz. Estudo em animal ou fase experimental fica claro no título ou no texto.
+3. Use `.when` com a data da matéria se ela não for de hoje. O crédito é `Fonte: <a href="URL">Nome do site</a>`, mantendo a citação que a fonte fizer ("com informações de …").
+4. Para a foto, prefira a versão maior publicada pela própria fonte (`og:image`) e copie o crédito que a fonte deu (ex.: "Reprodução").
+
 ## Notícia da Redação PixelNexo (combinado em 2 de dezembro de 2026)
 
 O Gilson pode mandar notícia escrita por ele. **Como reconhecer:** o texto termina com "da redação" (ou "Da redação"). Nesse caso:
