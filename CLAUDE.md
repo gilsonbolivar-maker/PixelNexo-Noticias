@@ -68,6 +68,27 @@ Item de outro dia:
 </article>
 ```
 
+## Notícia da Redação PixelNexo (combinado em 2 de dezembro de 2026)
+
+O Gilson pode mandar notícia escrita por ele. **Como reconhecer:** o texto termina com "da redação" (ou "Da redação"). Nesse caso:
+
+1. Melhore a redação: título claro, texto curto em português do Brasil, sem mudar fato, nome, número nem sentido. Não acrescente nada que ele não disse. Tire o "da redação" do corpo do texto.
+2. O crédito é `<p class="source">Fonte: <a href="https://noticias.pixelnexo.com.br/">Redação PixelNexo</a></p>`. Isto é a exceção à regra "sem fonte com link, não entra": vale só para o que o Gilson mandar com "da redação". Notícia que a gente pesquisa continua precisando da fonte original com link.
+3. Entra no topo do `<main>` da página de hoje, numa faixa nova `<section class="edition" id="edicao-extra-HHMM">` com o título "Atualização das HH:MM" (horário da Bahia). Siga as regras da atualização extra: não apague, não reescreva e não reordene faixas já publicadas.
+4. **Se vier com imagem**, ponha a imagem no item. Converta para WebP (largura máxima de 1200 px, qualidade de cerca de 80) e salve em `imagens/AAAA-MM-DD-palavra-chave.webp`, com nome único (não sobrescreva). Use este modelo, entre o `<h2>` e o texto:
+   ```html
+   <figure class="foto">
+     <img src="imagens/AAAA-MM-DD-nome.webp" alt="Descrição curta do que aparece na foto" width="1200" height="800" loading="lazy" decoding="async">
+     <figcaption>Foto: Redação PixelNexo</figcaption>
+   </figure>
+   ```
+   Ponha `width` e `height` reais. O `figcaption` diz quem fez a foto; se o Gilson disser que a foto é de outra pessoa, use o nome dela. O `alt` descreve a imagem, sem repetir o título. A voz não lê a foto nem a legenda.
+5. Gere de novo o áudio de **todos** os itens e o boletim (passo a passo do Piper). Suba o `VERSION` do `sw.js` para `pn-vN-AAAA-MM-DD-extra-HHMM`. Faça o commit incluindo `imagens/` e publique.
+6. As edições automáticas (7h, 14h, extra) **mantêm** as notícias da Redação e as imagens como estão. Na virada do dia, elas vão junto para o `AAAA-MM-DD.html`. Os caminhos `imagens/…` continuam funcionando, porque as páginas datadas ficam na raiz. Nunca apague imagem.
+7. As regras de sempre continuam valendo: mortes, crimes e violência só entram se o Gilson pedir.
+
+**Cloudflare e imagens:** o build precisa copiar `imagens/` para `dist/`. Comando de build com imagens: `mkdir -p dist imagens && cp index.html 404.html sw.js manifest.webmanifest favicon.svg favicon-32.png apple-touch-icon.png edicoes.json dist/ && cp -r fonts icons audio imagens dist/ && (cp 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].html dist/ 2>/dev/null || true)`. Enquanto o Gilson não trocar esse comando no painel da Cloudflare, a imagem aparece no GitHub Pages, mas não em noticias.pixelnexo.com.br. Depois de publicar, confira que `https://noticias.pixelnexo.com.br/imagens/<arquivo>.webp` abre (HTTP 200).
+
 ## Rotina para atualizar
 
 1. `cd ~/PixelNexo-Noticias && git pull`

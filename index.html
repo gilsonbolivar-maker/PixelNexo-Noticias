@@ -262,6 +262,23 @@
 
     .item p + p { margin-top: 0.55rem; }
 
+    /* Foto de notícia da Redação PixelNexo (imagens/AAAA-MM-DD-nome.webp) */
+    .item figure.foto { margin: 0.2rem 0 0.8rem; }
+    .item figure.foto img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--rule);
+    }
+    .item figure.foto figcaption {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     .item p.source {
       margin-top: 0.7rem;
       font-size: 0.9rem;
