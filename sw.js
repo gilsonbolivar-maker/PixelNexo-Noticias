@@ -2,7 +2,7 @@
 // Páginas do boletim (index, AAAA-MM-DD.html) e edicoes.json: rede primeiro, cache só se estiver offline.
 // atualizar.js e clima.json (botão Atualizar e previsão do tempo): rede primeiro.
 // Fontes e ícones: cache primeiro. Áudio: rede primeiro.
-const VERSION = "pn-v12-2026-12-02-botao";
+const VERSION = "pn-v13-2026-12-02-audio-carimbo";
 const STATIC = [
   "./",
   "./index.html",
@@ -67,8 +67,8 @@ self.addEventListener("fetch", (event) => {
   // Não entra no addAll do install (os MP3 são pesados). Se a rede falhar, usa cópia opcional.
   if (/\/audio\//.test(url.pathname)) {
     event.respondWith(
-      fetch(req).then((res) => {
-        if (res.ok) {
+      fetch(req, { cache: "no-cache" }).then((res) => {
+        if (res.status === 200) {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copy));
         }

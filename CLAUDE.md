@@ -133,6 +133,7 @@ O Gilson gostou da voz da Oracle e pediu áudio em cada notícia. É de graça: 
 - Os botões são criados pelo script; não coloque botão dentro do `<article>` na mão.
 - Se um MP3 faltar ou der erro, aquele item/boletim cai na voz do aparelho.
 - Um áudio por vez; Pausar/Continuar/Parar; `preload="metadata"`.
+- **Carimbo nos MP3 (2/12/2026):** a página toca `audio/item-NN.mp3?v=<versao>` e `audio/boletim.mp3?v=<versao>`, com a `versao` do `cues.json` (gravada pelo `gerar-mp3.sh`). Motivo: os nomes dos MP3 se repetem a cada edição e a Cloudflare manda o navegador guardar MP3 por 4 horas (`max-age=14400`). Sem o carimbo, quem ouviu a edição anterior ouvia o áudio velho, com as notícias trocadas. Ao reescrever o `index.html`, **mantenha o script do Ouvir como está** (`audioVer`, `withVer`, `itemSrc`, `allSrc()`). Não tire o `cues.json` nem o campo `versao`.
 
 ### Passo a passo quando o boletim mudar
 1. `cd ~/PixelNexo-Noticias && git pull`
