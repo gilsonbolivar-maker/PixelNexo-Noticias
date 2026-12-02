@@ -213,13 +213,22 @@ O Gilson pediu duas buscas por dia, no horário da Bahia (UTC-3): **7h** e **14h
 
 ### Edição das 14h
 
-1. Pesquise de novo. Só entra o que **não** está na página de hoje. Coloque a nova `<section id="edicao-14h">` **acima** da das 7h, no mesmo `index.html`, e não mexa nas notícias das 7h.
+1. Pesquise de novo. Só entra o que **não** está na página de hoje. Coloque a nova `<section id="edicao-14h">` no **topo** do `<main>` (acima de atualizações extras e da das 7h), no mesmo `index.html`. Não apague, não reescreva e não reordene faixas já publicadas hoje (7h ou "Atualização").
 2. Se o `data-dia` do index não for o de hoje (a das 7h não rodou), faça primeiro a abertura do dia como na das 7h; a página terá só a faixa das 14h.
-3. Áudio de **todos** os itens da página (14h primeiro, depois 7h), `VERSION` `pn-vN-AAAA-MM-DD-14h`, commit, push, conferir no ar.
+3. Áudio de **todos** os itens da página (faixa mais nova no topo), `VERSION` `pn-vN-AAAA-MM-DD-14h`, commit, push, conferir no ar.
+
+### Atualização extra (comando /atualizar do Jarvis)
+
+O Gilson pode pedir uma busca fora das 7h e das 14h: no Telegram, `/atualizar` ou por voz uma frase clara como "atualizar notícias", "atualiza as notícias" ou "buscar notícias agora". O Jarvis chama `edicao.sh extra`. Vale as mesmas regras de sempre (fonte com link, região, o que fica de fora).
+
+1. Só entra o que **ainda não** está na página de hoje. Não apague, não reescreva, não reordene e não junte faixas que já saíram (7h, 14h ou atualização anterior).
+2. Se o `data-dia` do index já for o de hoje: acrescente no **topo** do `<main>` uma faixa nova `<section class="edition" id="edicao-extra-HHMM">` com o título "Atualização das HH:MM" (horário da Bahia). Se já houver outra atualização extra no dia, mantenha-a e coloque esta acima.
+3. Se o index ainda não for o de hoje, abra o dia novo como na das 7h; a faixa será só esta atualização (título "Atualização das HH:MM", não "Edição das 7h").
+4. Áudio de **todos** os itens da página, `VERSION` `pn-vN-AAAA-MM-DD-extra-HHMM`, commit, push, conferir no ar.
 
 ### Se não houver notícia que valha a pena
 
-Deixe o site como está, não crie commit e escreva no log "SEM-PUBLICACAO" com o motivo. Isso vale para as duas edições. Se a edição das 7h não tiver nada, o index continua o do dia anterior até a de 14h (ou a das 7h do dia seguinte) abrir o dia novo.
+Deixe o site como está, não crie commit e escreva no log "SEM-PUBLICACAO" com o motivo. Isso vale para as edições das 7h, das 14h e para as atualizações extras. Se a edição das 7h não tiver nada, o index continua o do dia anterior até a de 14h, uma atualização extra, ou a das 7h do dia seguinte, abrir o dia novo.
 
 ### Fonte, sempre
 
@@ -231,15 +240,15 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 
 ### Áudio (Piper) com duas edições
 
-- A ordem dos `<article class="item">` na página manda no arquivo: o primeiro item da página é `item-01.mp3`. Depois das 14h, as notícias da tarde vêm primeiro.
-- "Ouvir o boletim" toca um único `audio/boletim.mp3` com **o que está no index hoje** (às 7h, só a manhã; depois das 14h, a tarde e em seguida a manhã). Abertura falada: "Pícsel Nécsso Notícias. Caetité, e região, …" com a data. Na página o texto continua "PixelNexo" e "Caetité e região".
+- A ordem dos `<article class="item">` na página manda no arquivo: o primeiro item da página é `item-01.mp3`. A faixa mais nova fica no topo (atualização extra, depois 14h, depois 7h, conforme o que já tiver saído).
+- "Ouvir o boletim" toca um único `audio/boletim.mp3` com **o que está no index hoje**. Abertura falada: "Pícsel Nécsso Notícias. Caetité, e região, …" com a data. Na página o texto continua "PixelNexo" e "Caetité e região".
 - Às 14h regenere **todos** os itens e o boletim do dia (nunca só os novos), seguindo o "Passo a passo". Rode `DIA=AAAA-MM-DD bash scripts/gerar-mp3.sh`.
 - `audio/` no site guarda **só o boletim atual** (o do `index.html`). A página só toca o MP3 se `cues.json` tiver o `dia` igual ao `data-dia` e `itens` igual ao número de notícias; em página de dia antigo ou se não bater, cai na voz do aparelho. O áudio velho fica em `~/PixelNexo-Noticias-voz/arquivo/`; nada se apaga.
 - Na página a linha "Fonte:" nunca pode faltar, mesmo que a voz não a leia.
 
 ### Service worker
 
-- A cada publicação suba o `VERSION` em `sw.js`: `pn-vN-AAAA-MM-DD-07h` ou `pn-vN-AAAA-MM-DD-14h` (hoje: `pn-v6-2026-12-01-07h`).
+- A cada publicação suba o `VERSION` em `sw.js`: `pn-vN-AAAA-MM-DD-07h`, `pn-vN-AAAA-MM-DD-14h` ou, numa atualização extra, `pn-vN-AAAA-MM-DD-extra-HHMM`.
 - Páginas do boletim (index e `AAAA-MM-DD.html`) e `edicoes.json`: rede primeiro; fontes e ícones em cache; áudio na rede primeiro, sem MP3 no `addAll`. Não coloque os `AAAA-MM-DD.html` no `STATIC`.
 
 ### Compartilhar e PWA
@@ -254,10 +263,10 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
   - `0 10 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 07h`
   - `0 17 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 14h`
   - A linha antiga do AA232 (`*/10 * * * * … atualiza-auto.sh`) não é desta rotina: não mexa.
-- **Script:** `~/PixelNexo-Noticias-voz/scripts/edicao.sh 07h|14h` (também `teste` e `teste-perm`, que não publicam). Usa `flock` (`/tmp/pn-edicao.lock`), confere que o git está limpo, `git pull --ff-only`, copia o estado atual para `~/PixelNexo-Noticias-voz/arquivo/pre-edicao-…` e chama `claude -p` com `--permission-mode dontAsk`, ferramentas liberadas (Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash) e **proibidos** `rm`, `unlink`, `find -delete`, `git clean`, `git reset --hard`, `git push --force`, `sudo`, `crontab`, `systemctl`, `ssh`, `wrangler`. No fim confere o git e o site no ar.
+- **Script:** `~/PixelNexo-Noticias-voz/scripts/edicao.sh 07h|14h|extra` (também `teste` e `teste-perm`, que não publicam). O modo `extra` é disparado pelo Jarvis (`/atualizar` ou voz), só pelo chat do Gilson, com o mesmo `flock` do cron (`/tmp/pn-edicao.lock`): se já houver uma edição em andamento, o Jarvis avisa e não começa outra. Usa `flock`, confere que o git está limpo, `git pull --ff-only`, copia o estado atual para `~/PixelNexo-Noticias-voz/arquivo/pre-edicao-…` e chama `claude -p` com `--permission-mode dontAsk`, ferramentas liberadas (Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash) e **proibidos** `rm`, `unlink`, `find -delete`, `git clean`, `git reset --hard`, `git push --force`, `sudo`, `crontab`, `systemctl`, `ssh`, `wrangler`. No fim confere o git e o site no ar.
 - **Log:** `~/PixelNexo-Noticias-voz/logs/edicao.log`. Cada execução termina com `RESULTADO: PUBLICADO <hash>`, `SEM-PUBLICACAO <motivo>` ou `FALHOU <motivo>`.
 - Para pausar: o Gilson ou a Erika comentam as duas linhas no `crontab -e`. Não ligue outro agendador para o Notícias.
-- Quando você (Claude) for chamado por esse cron, não pergunte nada: siga este arquivo, publique ou deixe como está, e feche com a linha `RESULTADO:`.
+- Quando você (Claude) for chamado por esse cron ou por uma atualização extra do Jarvis, não pergunte nada: siga este arquivo, publique ou deixe como está, e feche com a linha `RESULTADO:`.
 
 ## Regras que não mudam
 
