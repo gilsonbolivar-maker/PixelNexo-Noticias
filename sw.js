@@ -1,7 +1,7 @@
 // PixelNexo Notícias — service worker
 // Páginas do boletim (index, AAAA-MM-DD.html) e edicoes.json: rede primeiro, cache só se estiver offline.
 // Fontes e ícones: cache primeiro. Áudio: rede primeiro.
-const VERSION = "pn-v9-2026-12-01-14h";
+const VERSION = "pn-v10-2026-12-02-07h";
 const STATIC = [
   "./",
   "./index.html",
