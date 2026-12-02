@@ -41,7 +41,7 @@ Em cada edição das 7h e das 14h, procure notícias de Caetité e região neste
 - Achei Sudoeste
 - iGuanambi
 - Bahia Notícias (só o que for da região)
-- **Caetité Acontece** (https://caetiteacontece.com.br/) — o Gilson pediu para incluir em 2/12/2026. O site mistura notícia de Caetité e do Sudoeste com matéria estadual e nacional. **Só entre o que for de Caetité e região.** Vale a regra de sempre: mortes, acidentes fatais, crimes, violência e notícia de outra região sem ligação com aqui ficam de fora. Não confie em `/feed/` nem em `/rss` (dão 404); abra a capa e a matéria original. O crédito é `Fonte: <a href="URL-DA-MATERIA">Caetité Acontece</a>`.
+- **Caetité Acontece** (https://caetiteacontece.com.br/) — o Gilson pediu para incluir em 2/12/2026 e, no mesmo dia, para filtrar: **deste site, só entra matéria que seja sobre Caetité (a cidade/o município) ou que fale de Caetité de forma central.** Ignore notícia estadual, nacional e de outros municípios, mesmo da região (por exemplo Palmas de Monte Alto ou Guanambi), quando a fonte for este site. As outras fontes da lista continuam valendo para a região inteira. Vale a regra de sempre: mortes, acidentes fatais, crimes e violência ficam de fora. Não confie em `/feed/` nem em `/rss` (dão 404); abra a capa e a matéria original. O crédito é `Fonte: <a href="URL-DA-MATERIA">Caetité Acontece</a>`.
 
 **Sem fonte com link, a notícia não entra.** Não invente fonte nem URL. Confira que cada link abre (HTTP 200).
 
