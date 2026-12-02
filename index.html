@@ -577,9 +577,14 @@
       // MP3 só no index (hoje) e só se o cues.json for deste dia e deste número de notícias; senão voz do aparelho.
       var audioOK = /\/(index\.html)?$/.test(location.pathname);
 
+      // Carimbo de versão nos endereços dos MP3: os nomes se repetem a cada edição e o navegador
+      // guarda MP3 por horas; sem o carimbo tocaria o áudio da edição anterior (notícia trocada).
+      // Vem do cues.json (sempre buscado novo); até ele chegar, usa a hora em que a página abriu.
+      var audioVer = "t" + Date.now();
       function pad(n) { return (n < 10 ? "0" : "") + n; }
-      function itemSrc(i) { return "audio/item-" + pad(i + 1) + ".mp3"; }
-      var allSrc = "audio/boletim.mp3";
+      function withVer(src) { return src + "?v=" + encodeURIComponent(audioVer); }
+      function itemSrc(i) { return withVer("audio/item-" + pad(i + 1) + ".mp3"); }
+      function allSrc() { return withVer("audio/boletim.mp3"); }
 
       var audio = null;
       if (canAudio) {
@@ -590,11 +595,12 @@
       }
 
       if (canAudio) {
-        fetch("audio/cues.json", { credentials: "same-origin" })
+        fetch("audio/cues.json", { credentials: "same-origin", cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
             if (d && d.items) cues = d.items;
             if (d) audioOK = (!d.dia || d.dia === DIA) && (!d.itens || d.itens === items.length);
+            if (d) audioVer = d.versao || [d.dia, d.itens, d.total].join("-");
           })
           .catch(function () {});
       }
@@ -768,7 +774,7 @@
 
       function startAll() {
         if (mode === "all" && engine) { stop(); return; }
-        if (canAudio && audioOK && mp3All !== false) playMp3(allSrc, "all", 0);
+        if (canAudio && audioOK && mp3All !== false) playMp3(allSrc(), "all", 0);
         else if (hasSynth) startTts(items.map(function (_, i) { return i; }), "all");
       }
 
