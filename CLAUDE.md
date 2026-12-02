@@ -196,6 +196,25 @@ O Piper erra números com vírgula, ordinais, siglas e palavras em inglês ("dat
 
 O Gilson pediu um botão **Instalar** no Notícias. Fica no topo, à direita, **ao lado do Compartilhar**, dentro de `<div class="masthead-actions">`: `#install-noticias` (mesmas cores #F6D732 / #1B0F00; redondo só com ícone no celular, com a palavra "Instalar" a partir de 720px), e logo abaixo do cabeçalho o aviso `#install-hint`. O script usa `beforeinstallprompt` (Chrome/Android/Edge) e chama `prompt()`; no iPhone/iPad e no Firefox mostra a explicação de como adicionar à tela inicial; some se o app já estiver instalado. Em toda edição (7h, 14h, dia novo), **mantenha esse botão, o aviso e o script** como estão; não remova nem mude sem o Gilson pedir.
 
+## Curtiu / não curtiu (2 de dezembro de 2026)
+
+O Gilson pediu 👍 e 👎 abaixo de cada notícia, com a **contagem visível para todos**.
+
+- Os botões são criados por um `<script>` no fim do `index.html`, logo antes do registro do service worker. Ficam ao lado do "Ouvir" e não vão à mão dentro do `<article>`. **Ao reescrever o index (7h, 14h, extra), mantenha esse script e o CSS `.votos` / `.voto-btn`.**
+- Os votos ficam no Supabase, num projeto **só do Notícias**: `pixelnexo-noticias` (ref `rgrdanwveyruexzsbbuz`, São Paulo, plano gratuito). **Não use o outro projeto do Gilson**, que tem dados de clínica.
+- Tabela `public.pn_votos` (dia, item, aparelho, voto 1/-1). O público não lê nem grava a tabela direto: só pelas funções `pn_votar(p_dia, p_item, p_aparelho, p_voto)` e `pn_contagem(p_dia)`. A chave da página é a publicável (`sb_publishable_…`), que pode ser pública. Nunca ponha a chave `service_role` no site.
+- A notícia é identificada pelo dia (`data-dia`) e por um código feito a partir do título (`h2`), com até 40 letras sem acento. **Se o título mudar, os votos daquela notícia recomeçam do zero.** Evite mexer em título já publicado.
+- O "aparelho" é um código aleatório no `localStorage` do navegador. Não há nome, e-mail nem telefone. Cada aparelho tem um voto por notícia; clicar de novo no mesmo botão tira o voto.
+- Para ver os votos quando o Gilson pedir: `select dia, item, count(*) filter (where voto=1) as curtiu, count(*) filter (where voto=-1) as nao_curtiu from pn_votos group by 1,2 order by 1 desc, 3 desc;` no projeto `pixelnexo-noticias`.
+- Se o Supabase falhar, os botões continuam aparecendo sem números, e o voto volta ao estado anterior. A página não quebra.
+- O plano gratuito pausa projeto parado há uma semana. Se os números sumirem, confira se o projeto está pausado.
+
+## Contato WhatsApp da PixelNexo (2 de dezembro de 2026)
+
+- O Gilson pediu o WhatsApp **da PixelNexo** como contato no fim da página: **(77) 98110-2138**, link `https://wa.me/5577981102138` com a mensagem "Olá! Vim pelo PixelNexo Notícias.". Fica em `<aside class="contato" id="contato">`, depois do `nav-arquivo`.
+- É o número comercial da PixelNexo, autorizado por ele para o site. A regra de não publicar telefone ou dado particular do Gilson continua valendo para qualquer outro dado.
+- **Ao reescrever o index, mantenha esse bloco.**
+
 ## Botão Compartilhar (1º de dezembro de 2026)
 
 - No topo, à direita, `#share-noticias` com as cores do pixelnexo.com.br (fundo #F6D732, ícone #1B0F00). Usa `navigator.share`; se não tiver, abre `https://wa.me/?text=` com o link https://noticias.pixelnexo.com.br/. Não mude sem o Gilson pedir.

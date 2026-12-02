@@ -369,6 +369,40 @@
     .no-tts .listen-bar, .no-tts .item .listen-btn { display:none; }
     article.item.listening h2 { color: var(--gold); }
 
+    /* Curtiu / não curtiu (votos no Supabase, projeto pixelnexo-noticias) */
+    .votos { display:inline-flex; gap:0.4rem; margin:0.6rem 0 0; vertical-align:middle; }
+    .item .listen-btn + .votos { margin-left:0.4rem; }
+    .voto-btn {
+      font: 600 0.88rem "Source Sans 3", sans-serif;
+      color: var(--body); background: transparent;
+      border: 1px solid var(--rule); border-radius: 999px;
+      min-height: 44px; min-width: 44px; padding: 0.35rem 0.8rem; cursor: pointer;
+      display:inline-flex; align-items:center; gap:0.35rem;
+    }
+    .voto-btn:hover, .voto-btn:focus-visible { border-color: var(--gold); background: rgba(245,197,24,0.08); outline:none; }
+    .voto-btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .voto-btn .n:empty { display:none; }
+
+    /* Contato WhatsApp da PixelNexo no fim da página */
+    .contato {
+      margin-top: 1.5rem;
+      padding: 1.25rem 0 0.5rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .contato p { margin-bottom: 0.7rem; }
+    .zap-btn {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      min-height: 48px; padding: 0.5rem 1.25rem;
+      font: 700 1rem "Source Sans 3", sans-serif;
+      color: #1B0F00; background: #F6D732; border-radius: 999px;
+      text-decoration: none;
+    }
+    .zap-btn:hover, .zap-btn:focus-visible { filter: brightness(1.06); outline: 2px solid #F6D732; outline-offset: 3px; }
+    .zap-btn svg { width: 22px; height: 22px; flex: none; }
+
     /* Duas edições por dia + arquivo de dias */
     section.edition { margin: 0; }
     .edition-head {
@@ -634,6 +668,14 @@
         </div>
       </div>
     </nav>
+
+    <aside class="contato" id="contato" aria-label="Contato">
+      <p>Tem uma notícia, sugestão ou correção? Fale com a PixelNexo.</p>
+      <a class="zap-btn" href="https://wa.me/5577981102138?text=Ol%C3%A1!%20Vim%20pelo%20PixelNexo%20Not%C3%ADcias." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1.9.4 1.8 1 2.6 1.1 1.6 2.5 2.9 4.2 3.7 1.6.6 2.2.7 2.9.6.6-.1 1.4-.6 1.6-1.2.2-.5.2-1 .1-1.1l-.6-.2z"/></svg>
+        WhatsApp (77) 98110-2138
+      </a>
+    </aside>
   </div>
   <script>
     (function () {
@@ -1017,6 +1059,98 @@
         }
       });
       hintClose.addEventListener("click", function () { hint.hidden = true; });
+    })();
+  </script>
+  <script>
+    // Curtiu / não curtiu: contagem visível para todos. Votos no Supabase (projeto pixelnexo-noticias,
+    // funções pn_votar e pn_contagem). Sem dado pessoal: o aparelho é um código aleatório guardado no navegador.
+    (function () {
+      var API = "https://rgrdanwveyruexzsbbuz.supabase.co/rest/v1/rpc/";
+      var KEY = "sb_publishable_eig_La5yFbsHEzKYZzQN2w_v849TpzP";
+      var DIA = document.body.getAttribute("data-dia");
+      var arts = Array.prototype.slice.call(document.querySelectorAll("article.item"));
+      if (!DIA || !arts.length || !window.fetch) return;
+
+      function store(k, v) {
+        try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+        return null;
+      }
+      function novoId() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
+        });
+      }
+      var aparelho = store("pn-aparelho");
+      if (!/^[0-9a-f-]{36}$/.test(aparelho || "")) { aparelho = novoId(); store("pn-aparelho", aparelho); }
+
+      function slug(t) {
+        return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "") || "item";
+      }
+      function rpc(fn, body) {
+        return fetch(API + fn, {
+          method: "POST",
+          headers: { "apikey": KEY, "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+
+      var porItem = {};
+      arts.forEach(function (a) {
+        var h = a.querySelector("h2");
+        if (!h) return;
+        var id = slug(h.textContent);
+        var box = document.createElement("div");
+        box.className = "votos";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", "Você curtiu esta notícia?");
+        box.innerHTML =
+          '<button type="button" class="voto-btn" data-v="1" aria-pressed="false" aria-label="Curtiu">👍 <span class="n"></span></button>' +
+          '<button type="button" class="voto-btn" data-v="-1" aria-pressed="false" aria-label="Não curtiu">👎 <span class="n"></span></button>';
+        var anchor = a.querySelector(".listen-btn") || a.querySelector("p.source");
+        anchor.after(box);
+        var st = { id: id, up: 0, down: 0, meu: parseInt(store("pn-voto:" + DIA + ":" + id) || "0", 10) || 0, box: box, busy: false };
+        porItem[id] = st;
+        box.addEventListener("click", function (ev) {
+          var b = ev.target.closest(".voto-btn");
+          if (!b || st.busy) return;
+          var v = parseInt(b.getAttribute("data-v"), 10);
+          var novo = (st.meu === v) ? 0 : v;
+          var antes = { up: st.up, down: st.down, meu: st.meu };
+          // mostra na hora; confirma com o servidor
+          if (st.meu === 1) st.up--; if (st.meu === -1) st.down--;
+          if (novo === 1) st.up++; if (novo === -1) st.down++;
+          st.meu = novo; pinta(st);
+          st.busy = true;
+          rpc("pn_votar", { p_dia: DIA, p_item: id, p_aparelho: aparelho, p_voto: novo })
+            .then(function (d) {
+              var r = d && d[0];
+              if (r) { st.up = +r.up; st.down = +r.down; }
+              store("pn-voto:" + DIA + ":" + id, novo ? String(novo) : null);
+            })
+            .catch(function () { st.up = antes.up; st.down = antes.down; st.meu = antes.meu; })
+            .then(function () { st.busy = false; pinta(st); });
+        });
+        pinta(st);
+      });
+
+      function pinta(st) {
+        var bs = st.box.querySelectorAll(".voto-btn");
+        bs[0].setAttribute("aria-pressed", st.meu === 1 ? "true" : "false");
+        bs[1].setAttribute("aria-pressed", st.meu === -1 ? "true" : "false");
+        bs[0].querySelector(".n").textContent = st.up > 0 ? st.up : "";
+        bs[1].querySelector(".n").textContent = st.down > 0 ? st.down : "";
+        bs[0].setAttribute("aria-label", "Curtiu" + (st.up ? " (" + st.up + ")" : ""));
+        bs[1].setAttribute("aria-label", "Não curtiu" + (st.down ? " (" + st.down + ")" : ""));
+      }
+
+      rpc("pn_contagem", { p_dia: DIA }).then(function (rows) {
+        (rows || []).forEach(function (r) {
+          var st = porItem[r.item];
+          if (st) { st.up = +r.up; st.down = +r.down; pinta(st); }
+        });
+      }).catch(function () {});
     })();
   </script>
   <script>
