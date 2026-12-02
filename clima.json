@@ -1,13 +1,13 @@
 {
  "local": "Caetité, BA",
- "atualizado_utc": "2026-12-02T13:49:20Z",
- "atualizado_hhmm": "10:49",
+ "atualizado_utc": "2026-12-02T14:53:52Z",
+ "atualizado_hhmm": "11:53",
  "fonte": {
   "nome": "Open-Meteo",
   "url": "https://open-meteo.com/"
  },
  "agora": {
-  "temp": 28,
+  "temp": 29,
   "codigo": 1
  },
  "dias": [
