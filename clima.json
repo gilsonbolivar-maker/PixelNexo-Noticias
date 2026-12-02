@@ -1,21 +1,21 @@
 {
  "local": "Caetité, BA",
- "atualizado_utc": "2026-12-02T18:32:58Z",
- "atualizado_hhmm": "15:32",
+ "atualizado_utc": "2026-12-02T20:10:01Z",
+ "atualizado_hhmm": "17:10",
  "fonte": {
   "nome": "Open-Meteo",
   "url": "https://open-meteo.com/"
  },
  "agora": {
-  "temp": 30,
-  "codigo": 2
+  "temp": 28,
+  "codigo": 0
  },
  "dias": [
   {
    "data": "2026-12-02",
    "codigo": 3,
    "min": 17,
-   "max": 31,
+   "max": 30,
    "chuva": 0
   },
   {
@@ -27,14 +27,14 @@
   },
   {
    "data": "2026-12-04",
-   "codigo": 3,
-   "min": 19,
-   "max": 33,
+   "codigo": 51,
+   "min": 18,
+   "max": 32,
    "chuva": 20
   },
   {
    "data": "2026-12-05",
-   "codigo": 3,
+   "codigo": 51,
    "min": 19,
    "max": 31,
    "chuva": 2
