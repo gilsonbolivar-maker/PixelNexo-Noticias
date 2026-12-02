@@ -63,6 +63,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Vídeo (icons/videos/): o service worker não intercepta. O navegador pede pedaços (Range)
+  // e o iPhone só toca vídeo com resposta parcial (206), que o cache não guarda.
+  if (/\.(mp4|m4v|webm)$/i.test(url.pathname)) return;
+
   // Áudio: rede primeiro, para o boletim novo não ficar preso no cache.
   // Não entra no addAll do install (os MP3 são pesados). Se a rede falhar, usa cópia opcional.
   if (/\/audio\//.test(url.pathname)) {
