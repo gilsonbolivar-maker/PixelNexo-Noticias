@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Teste de vídeo</title>
+  <style>
+    :root {
+      --bg: #16081F; --gold: #F5C518; --ink: #FFFFFF; --body: #F3EEE4;
+      --muted: #C9C0B3; --rule: rgba(245, 197, 24, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--body); font-family: "Source Sans 3", "Segoe UI", sans-serif; }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 1.5rem 16px 3rem; }
+    .aviso { border: 1px dashed var(--gold); border-radius: 10px; padding: 0.8rem 1rem; color: var(--gold); font-size: 0.95rem; margin-bottom: 1.2rem; }
+    article.item { padding: 1.2rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
+    h2 { font-family: Georgia, serif; font-weight: 600; font-size: 1.38rem; line-height: 1.22; color: var(--ink); margin-bottom: 0.55rem; }
+    .item p { font-size: 1.02rem; line-height: 1.55; }
+    .item p.source { margin-top: 0.7rem; font-size: 0.9rem; color: var(--muted); }
+    .source a { color: var(--gold); font-weight: 600; }
+    /* igual ao index.html */
+    .item figure.foto { margin: 0.2rem 0 0.8rem; }
+    .item figure.foto img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: cover; border-radius: 10px; }
+    .item figure.foto video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 70vh; object-fit: contain; border-radius: 10px; background: #000; }
+    .item figure.foto figcaption { margin-top: 0.35rem; font-size: 0.82rem; color: var(--muted); }
+    .comparar { margin-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="aviso">Página de teste do vídeo nas notícias. Não faz parte do boletim.</p>
+
+    <article class="item">
+      <h2>Avenida Dácio Oliveira concentra o trânsito mais pesado de Caetité</h2>
+      <figure class="foto">
+        <video controls playsinline webkit-playsinline preload="metadata" disablepictureinpicture
+               controlslist="nodownload noremoteplayback"
+               poster="2026-12-02-teste-avenida-dacio-oliveira.webp" width="1200" height="800">
+          <source src="2026-12-02-teste-avenida-dacio-oliveira.mp4" type="video/mp4">
+          Seu navegador não toca este vídeo.
+        </video>
+        <figcaption>Vídeo: Redação PixelNexo</figcaption>
+      </figure>
+      <p>A Avenida Dácio Oliveira é hoje a via mais movimentada de Caetité e convive com engarrafamentos frequentes. Boa parte do congestionamento se explica porque a avenida faz parte do trajeto da BR-030. A expectativa de alívio está no Anel Viário, que ainda não tem projeto nem data para sair do papel.</p>
+      <p class="source">Fonte: <a href="https://noticias.pixelnexo.com.br/">Redação PixelNexo</a></p>
+    </article>
+
+    <article class="item">
+      <h2>Para comparar: a mesma notícia com foto</h2>
+      <figure class="foto">
+        <img src="../fotos/2026-12-02-avenida-dacio-oliveira.webp" alt="Carros, uma caminhonete e uma moto na Avenida Dácio Oliveira, vista de uma praça com palmeiras" width="1200" height="800">
+        <figcaption>Foto: Redação PixelNexo</figcaption>
+      </figure>
+      <p class="comparar">O vídeo acima deve ocupar exatamente o mesmo espaço desta foto e tocar aqui mesmo, sem abrir outra janela.</p>
+    </article>
+  </div>
+</body>
+</html>
