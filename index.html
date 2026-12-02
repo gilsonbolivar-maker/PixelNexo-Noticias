@@ -273,6 +273,17 @@
       border-radius: 10px;
       background: var(--rule);
     }
+    /* Vídeo da Redação: mesmo espaço da foto (3:2), toca dentro da página */
+    .item figure.foto video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #000;
+    }
     .item figure.foto figcaption {
       margin-top: 0.35rem;
       font-size: 0.82rem;
@@ -778,8 +789,16 @@
         }
       }
 
+      // Vídeo da Redação e Ouvir não tocam juntos: um pausa o outro.
+      var videos = Array.prototype.slice.call(document.querySelectorAll("article.item video"));
+      function pauseVideos() { videos.forEach(function (v) { try { v.pause(); } catch (e) {} }); }
+      videos.forEach(function (v) {
+        v.addEventListener("play", function () { if (mode !== null) stop(); });
+      });
+
       function playMp3(src, m, itemIndex) {
         var my = ++run;
+        pauseVideos();
         hushTts();
         clearAudioHandlers();
         try { audio.pause(); } catch (e) {}
@@ -827,6 +846,7 @@
 
       function startTts(list, m) {
         run++;
+        pauseVideos();
         hushAudio();
         if (speakTimer) clearTimeout(speakTimer);
         if (hasSynth) { try { synth.cancel(); } catch (e) {} }
