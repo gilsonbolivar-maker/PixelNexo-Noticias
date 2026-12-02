@@ -277,3 +277,11 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 - Isto não é a rádio. A Rádio Aurora está fora do ar. Não ligue stream, icecast, liquidsoap, agendador da rádio, PWA da rádio nem rotas de rádio no túnel.
 - Nada sai em nome do Gilson (e-mail, WhatsApp, post) sem a autorização dele. Não fale de assuntos pessoais dele neste repositório. Não coloque no site nem no repositório endereço, telefone ou dado particular dele.
 - Não mexa em `aurora`, `radio`, `n8n` nem nos outros registros de DNS.
+
+
+## Botão "Atualizar notícias" e quadro da previsão do tempo (2 de dezembro de 2026)
+
+- O botão (com "Última atualização…") e o quadro do tempo no topo da página são desenhados por `atualizar.js`, carregado pela tag `<script src="atualizar.js" defer></script>` no fim do `<body>` do `index.html`. **Ao reescrever o index (edição 7h, 14h ou extra), mantenha essa tag.** Não crie nem edite o botão nem o quadro do tempo no HTML. Se a tag sumir, o `edicao.sh` religa sozinho.
+- A previsão (Open-Meteo, Caetité-BA) vem de `clima.json`, que o `edicao.sh` busca e publica sozinho no fim de cada edição. Não edite `clima.json` nem inclua ele no seu commit; se a busca falhar, fica a previsão anterior.
+- O clique no botão só dispara a busca depois de login no Cloudflare Access (e-mail + código, só os dois e-mails do Gilson). A Function `/api/atualizar` (em `functions/`) chama o gatilho da VM (`pn-gatilho`, só em 127.0.0.1, via túnel, com segredo). Não mexa em `functions/`, no túnel nem no Access.
+- A hora e a origem ("por você" ou "automática") vêm de `~/PixelNexo-Noticias-voz/status/ultima.json`, gravado pelo `edicao.sh` no fim de cada rodada. Não edite.

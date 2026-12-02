@@ -1,11 +1,13 @@
 // PixelNexo Notícias — service worker
 // Páginas do boletim (index, AAAA-MM-DD.html) e edicoes.json: rede primeiro, cache só se estiver offline.
+// atualizar.js e clima.json (botão Atualizar e previsão do tempo): rede primeiro.
 // Fontes e ícones: cache primeiro. Áudio: rede primeiro.
-const VERSION = "pn-v11-2026-12-02-extra-1039";
+const VERSION = "pn-v12-2026-12-02-botao";
 const STATIC = [
   "./",
   "./index.html",
   "./edicoes.json",
+  "./atualizar.js",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./favicon-32.png",
@@ -38,8 +40,9 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // links externos passam direto
+  if (url.pathname.startsWith("/api/")) return; // status e gatilho do botão Atualizar: sempre rede, nunca cache
 
-  const isPage = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/edicoes.json");
+  const isPage = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/edicoes.json") || url.pathname.endsWith("/atualizar.js") || url.pathname.endsWith("/clima.json");
   if (isPage) {
     event.respondWith(
       fetch(req)
