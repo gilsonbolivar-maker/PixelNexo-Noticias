@@ -219,6 +219,19 @@ O Gilson pediu 👍 e 👎 abaixo de cada notícia, com a **contagem visível pa
 - Se o Supabase falhar, os botões continuam aparecendo sem números, e o voto volta ao estado anterior. A página não quebra.
 - O plano gratuito pausa projeto parado há uma semana. Se os números sumirem, confira se o projeto está pausado.
 
+## Avisos no celular (Web Push), desde 3 de dezembro de 2026
+
+O Gilson escolheu a **opção A**: avisar **só nas edições das 7h e das 14h**, no máximo 2 avisos por dia. Atualização extra, notícia da Redação e notícia que ele manda **não** geram aviso.
+
+- **Na página:** o botão "🔔 Receber avisos" (`#avisos-bar`, `#avisos-btn`, `#avisos-msg`) fica logo abaixo do "Ouvir o boletim". O `<script>` dos avisos fica no fim do `index.html`, antes do registro do service worker. **Ao reescrever o index, mantenha o botão, o CSS `.avisos-*` e esse script.**
+- No iPhone, os avisos só funcionam com o app instalado na tela inicial (iOS 16.4 ou mais novo); o botão explica isso. No Android e no computador, funcionam direto.
+- **`sw.js`:** os eventos `push` (mostra o aviso) e `notificationclick` (abre o boletim) ficam no fim do arquivo. Mantenha.
+- **Inscrições:** ficam no Supabase `pixelnexo-noticias`, tabela `pn_push`, com o endereço técnico do navegador e nenhum dado pessoal. O público só chama `pn_push_inscrever` e `pn_push_sair`. A lista só sai por `pn_push_listar`, com a senha.
+- **Envio:** `~/PixelNexo-Noticias-voz/push/enviar.js 07h|14h|teste [--seco]` (Node + `web-push`). As chaves VAPID e a senha ficam em `~/.config/pixelnexo/push.env` (fora do git, chmod 600); nunca copie esse arquivo para o repositório nem para o site. A chave pública VAPID fica no `index.html` (é pública mesmo).
+- O `edicao.sh` chama `enviar.js` sozinho no fim das edições 07h/14h, **só se a linha `RESULTADO:` for `PUBLICADO`**. Cada edição é avisada uma vez só (`push/enviados.log`). O texto do aviso é "📰 PixelNexo Notícias · Edição das 7h", com o título da primeira notícia da faixa e "e mais N notícias".
+- Quando você (Claude) roda pelo cron, **não chame `enviar.js`**: quem chama é o `edicao.sh`.
+- Teste manual, quando o Gilson pedir: `node ~/PixelNexo-Noticias-voz/push/enviar.js teste`. Isso manda "Aviso de teste" para todos os inscritos, então use com cuidado depois que houver leitores inscritos.
+
 ## "Destaques do dia" = chamada para o WhatsApp (2 de dezembro de 2026)
 
 Quando o Gilson pedir **"destaques do dia"** (ou "chamada do boletim"), ele quer um texto pronto para copiar e mandar pelo WhatsApp. Não pergunte para onde é.
