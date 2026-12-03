@@ -369,6 +369,12 @@
     .no-tts .listen-bar, .no-tts .item .listen-btn { display:none; }
     article.item.listening h2 { color: var(--gold); }
 
+    /* Avisos no celular (Web Push) das edições das 7h e das 14h */
+    .avisos-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem; }
+    .avisos-bar[hidden], .avisos-msg[hidden] { display:none; }
+    .avisos-msg { flex-basis:100%; font-size:0.9rem; line-height:1.45; color: var(--muted); }
+    .avisos-msg strong { color: var(--gold); }
+
     /* Curtiu / não curtiu (votos no Supabase, projeto pixelnexo-noticias) */
     .votos { display:inline-flex; gap:0.4rem; margin:0.6rem 0 0; vertical-align:middle; }
     .item .listen-btn + .votos { margin-left:0.4rem; }
@@ -540,6 +546,10 @@
         <button type="button" class="listen-btn" id="listen-all" aria-pressed="false">▶ Ouvir o boletim</button>
         <button type="button" class="listen-btn" id="listen-pause" hidden>❚❚ Pausar</button>
         <button type="button" class="listen-btn" id="listen-stop" hidden>■ Parar</button>
+      </div>
+      <div class="avisos-bar" id="avisos-bar" hidden>
+        <button type="button" class="listen-btn" id="avisos-btn" aria-pressed="false">🔔 Receber avisos</button>
+        <p class="avisos-msg" id="avisos-msg" role="status" hidden></p>
       </div>
     </header>
 
@@ -1071,6 +1081,94 @@
           if (st) { st.up = +r.up; st.down = +r.down; pinta(st); }
         });
       }).catch(function () {});
+    })();
+  </script>
+  <script>
+    // Avisos no celular (Web Push): só nas edições das 7h e das 14h. Inscrições no Supabase (pn_push_inscrever / pn_push_sair).
+    (function () {
+      var bar = document.getElementById("avisos-bar");
+      var btn = document.getElementById("avisos-btn");
+      var msg = document.getElementById("avisos-msg");
+      if (!bar || !btn) return;
+      var API = "https://rgrdanwveyruexzsbbuz.supabase.co/rest/v1/rpc/";
+      var KEY = "sb_publishable_eig_La5yFbsHEzKYZzQN2w_v849TpzP";
+      var VAPID = "BDh4Ja9HM5freM77cPOcBCyrOg7J6Amxn2jGr9Bwi5z1i50cHhnLeXkk666L8QV9QvXhcD5wcyqbW684LmTCizk";
+
+      var ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var instalado = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      var suporta = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+
+      function dizer(html) { msg.innerHTML = html; msg.hidden = !html; }
+      function estado(ligado) {
+        btn.setAttribute("aria-pressed", ligado ? "true" : "false");
+        btn.textContent = ligado ? "🔔 Avisos ligados" : "🔔 Receber avisos";
+      }
+      function rpc(fn, body) {
+        return fetch(API + fn, { method: "POST", headers: { "apikey": KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+      function chave(b64) {
+        var p = "=".repeat((4 - b64.length % 4) % 4);
+        var raw = atob((b64 + p).replace(/-/g, "+").replace(/_/g, "/"));
+        var out = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+      function salvar(sub) {
+        var j = sub.toJSON();
+        return rpc("pn_push_inscrever", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+      }
+
+      if (ios && !instalado) {
+        bar.hidden = false;
+        btn.addEventListener("click", function () {
+          dizer("No iPhone, os avisos funcionam no app instalado: toque em <strong>Compartilhar</strong> e em <strong>Adicionar à Tela de Início</strong>. Depois abra o PixelNexo pelo ícone e toque em Receber avisos.");
+        });
+        return;
+      }
+      if (!suporta) return;
+      bar.hidden = false;
+
+      var reg = null, sub = null, ocupado = false;
+      navigator.serviceWorker.ready.then(function (r) {
+        reg = r;
+        return r.pushManager.getSubscription();
+      }).then(function (s) {
+        sub = s;
+        estado(!!s);
+        if (s) salvar(s).catch(function () {}); // mantém a inscrição em dia no servidor
+      }).catch(function () {});
+
+      btn.addEventListener("click", function () {
+        if (ocupado) return;
+        if (Notification.permission === "denied") {
+          dizer("Os avisos estão <strong>bloqueados</strong> neste aparelho. Para liberar, abra as configurações do navegador ou do celular, procure Notificações e permita noticias.pixelnexo.com.br.");
+          return;
+        }
+        if (!reg) { dizer("Aguarde um instante e toque de novo."); return; }
+        ocupado = true;
+        if (sub) {
+          var ep = sub.endpoint;
+          sub.unsubscribe().then(function () {
+            sub = null; estado(false);
+            dizer("Avisos desligados. Você pode ligar de novo quando quiser.");
+            return rpc("pn_push_sair", { p_endpoint: ep });
+          }).catch(function () {}).then(function () { ocupado = false; });
+          return;
+        }
+        Notification.requestPermission().then(function (p) {
+          if (p !== "granted") { dizer("Sem permissão, não dá para mandar avisos. Se mudar de ideia, toque de novo."); return; }
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave(VAPID) }).then(function (s) {
+            sub = s; estado(true);
+            return salvar(s).then(function () {
+              dizer("Pronto! Você vai receber um aviso quando sair a <strong>edição das 7h</strong> e a <strong>das 14h</strong>.");
+            });
+          });
+        }).catch(function () {
+          dizer("Não consegui ligar os avisos agora. Tente de novo daqui a pouco.");
+        }).then(function () { ocupado = false; });
+      });
     })();
   </script>
   <script>

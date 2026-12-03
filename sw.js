@@ -2,7 +2,7 @@
 // Páginas do boletim (index, AAAA-MM-DD.html) e edicoes.json: rede primeiro, cache só se estiver offline.
 // atualizar.js e clima.json (botão Atualizar e previsão do tempo): rede primeiro.
 // Fontes e ícones: cache primeiro. Áudio: rede primeiro.
-const VERSION = "pn-v23-2026-12-03-07h";
+const VERSION = "pn-v24-2026-12-03-avisos";
 const STATIC = [
   "./",
   "./index.html",
@@ -87,5 +87,35 @@ self.addEventListener("fetch", (event) => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
       return res;
     }))
+  );
+});
+
+// Avisos (Web Push) das edições das 7h e das 14h. Quem envia é a VM (PixelNexo-Noticias-voz/push/enviar.js).
+self.addEventListener("push", (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : "" }; }
+  const title = d.title || "PixelNexo Notícias";
+  event.waitUntil(self.registration.showNotification(title, {
+    body: d.body || "Tem boletim novo de Caetité e região.",
+    icon: "icons/icon-192.png",
+    badge: "icons/icon-192.png",
+    tag: d.tag || "pn-aviso",
+    renotify: false,
+    data: { url: d.url || "./" },
+  }));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const alvo = new URL((event.notification.data && event.notification.data.url) || "./", self.registration.scope).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((lista) => {
+      for (const c of lista) {
+        if (c.url.startsWith(self.registration.scope) && "focus" in c) {
+          return c.navigate(alvo).then((w) => (w || c).focus()).catch(() => c.focus());
+        }
+      }
+      return self.clients.openWindow(alvo);
+    })
   );
 });
