@@ -1,120 +1,155 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 6.830023,
-    "duration": 6.830023
+    "end": 6.679093,
+    "duration": 6.679093
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 7.33,
-      "end": 53.755,
-      "duration": 46.425
+      "start": 7.179,
+      "end": 48.031,
+      "duration": 40.852
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 54.405,
-      "end": 82.994,
-      "duration": 28.589
+      "start": 48.681,
+      "end": 78.247,
+      "duration": 29.566
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 83.644,
-      "end": 125.191,
-      "duration": 41.547
+      "start": 78.897,
+      "end": 107.418,
+      "duration": 28.521
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 125.841,
-      "end": 184.606,
-      "duration": 58.765
+      "start": 108.068,
+      "end": 151.322,
+      "duration": 43.254
     },
     {
       "index": 4,
       "file": "item-05",
-      "start": 185.256,
-      "end": 211.093,
-      "duration": 25.837
+      "start": 151.972,
+      "end": 181.027,
+      "duration": 29.055
     },
     {
       "index": 5,
       "file": "item-06",
-      "start": 211.743,
-      "end": 255.45,
-      "duration": 43.707
+      "start": 181.677,
+      "end": 227.939,
+      "duration": 46.263
     },
     {
       "index": 6,
       "file": "item-07",
-      "start": 256.1,
-      "end": 308.562,
-      "duration": 52.462
+      "start": 228.589,
+      "end": 257.201,
+      "duration": 28.612
     },
     {
       "index": 7,
       "file": "item-08",
-      "start": 309.212,
-      "end": 368.141,
-      "duration": 58.929
+      "start": 257.851,
+      "end": 299.05,
+      "duration": 41.199
     },
     {
       "index": 8,
       "file": "item-09",
-      "start": 368.791,
-      "end": 442.685,
-      "duration": 73.894
+      "start": 299.7,
+      "end": 358.546,
+      "duration": 58.846
     },
     {
       "index": 9,
       "file": "item-10",
-      "start": 443.335,
-      "end": 498.121,
-      "duration": 54.786
+      "start": 359.196,
+      "end": 385.289,
+      "duration": 26.093
     },
     {
       "index": 10,
       "file": "item-11",
-      "start": 498.771,
-      "end": 558.362,
-      "duration": 59.591
+      "start": 385.939,
+      "end": 429.367,
+      "duration": 43.428
     },
     {
       "index": 11,
       "file": "item-12",
-      "start": 559.012,
-      "end": 595.776,
-      "duration": 36.764
+      "start": 430.017,
+      "end": 482.201,
+      "duration": 52.184
     },
     {
       "index": 12,
       "file": "item-13",
-      "start": 596.426,
-      "end": 637.263,
-      "duration": 40.837
+      "start": 482.851,
+      "end": 541.42,
+      "duration": 58.569
     },
     {
       "index": 13,
       "file": "item-14",
-      "start": 637.913,
-      "end": 681.26,
-      "duration": 43.347
+      "start": 542.07,
+      "end": 616.103,
+      "duration": 74.034
     },
     {
       "index": 14,
       "file": "item-15",
-      "start": 681.91,
-      "end": 716.037,
-      "duration": 34.127
+      "start": 616.753,
+      "end": 671.075,
+      "duration": 54.322
+    },
+    {
+      "index": 15,
+      "file": "item-16",
+      "start": 671.725,
+      "end": 730.851,
+      "duration": 59.126
+    },
+    {
+      "index": 16,
+      "file": "item-17",
+      "start": 731.501,
+      "end": 768.613,
+      "duration": 37.112
+    },
+    {
+      "index": 17,
+      "file": "item-18",
+      "start": 769.263,
+      "end": 810.066,
+      "duration": 40.802
+    },
+    {
+      "index": 18,
+      "file": "item-19",
+      "start": 810.716,
+      "end": 854.376,
+      "duration": 43.66
+    },
+    {
+      "index": 19,
+      "file": "item-20",
+      "start": 855.026,
+      "end": 889.292,
+      "duration": 34.266
     }
   ],
-  "total": 716.387,
+  "total": 889.643,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-03",
-  "itens": 15,
-  "versao": "20261203-170919"
+  "itens": 20,
+  "versao": "20261203-204635"
 }
