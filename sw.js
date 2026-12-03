@@ -2,7 +2,7 @@
 // Páginas do boletim (index, AAAA-MM-DD.html) e edicoes.json: rede primeiro, cache só se estiver offline.
 // atualizar.js e clima.json (botão Atualizar e previsão do tempo): rede primeiro.
 // Fontes e ícones: cache primeiro. Áudio: rede primeiro.
-const VERSION = "pn-v24-2026-12-03-avisos";
+const VERSION = "pn-v25-2026-12-03-extra-1130";
 const STATIC = [
   "./",
   "./index.html",
