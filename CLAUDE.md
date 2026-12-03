@@ -26,11 +26,21 @@ Página estática de notícias de **Caetité e região** (sudoeste da Bahia), co
 2. **Reescreva com as nossas palavras.** Não copie o texto da fonte.
 3. **Nunca esqueça a fonte.** Sempre coloque o crédito e o link da matéria original em cada item. Se a fonte citou outra (ex.: “com informações do 97 News”), mantenha essa citação. **Sem fonte com link, a notícia não entra.** Não invente fonte nem URL.
 4. Priorize o que é da região: Caetité, Igaporã, Guanambi, Brumado, Livramento, Rio de Contas, Tanhaçu, Malhada de Pedras, Candiba, Sertão Produtivo, Sudoeste da Bahia.
-5. **Deixe de fora**, salvo se o Gilson pedir: mortes, acidentes fatais, crimes, afogamentos, violência, e notícia nacional ou de outra região sem ligação com aqui. Em 28/11 houve um afogamento em Caetité que ficou de fora de propósito.
+5. **Casos de polícia e crime entram**, desde 3 de dezembro de 2026 (o Gilson pediu: “Vamos por casos de polícia sim”). Escreva em tom neutro e factual, só com o que a polícia ou a fonte oficial afirma, sem especulação. Não cite nome nem qualquer dado que identifique menor ou vítima. Sem detalhe gráfico e sem tom sensacionalista. **Sem fonte com link, a notícia não entra.** Notícia nacional ou de outra região, sem ligação com aqui, continua de fora, salvo se o Gilson pedir. Acidentes fatais e afogamentos só entram quando forem caso de polícia ou fato oficial da região, no mesmo tom. (Até 3/12 esses temas ficavam de fora; um afogamento em Caetité, em 28/11, ficou de fora de propósito, sob a regra antiga.)
 6. Textos curtos, claros, em português do Brasil. Um parágrafo por notícia, em geral.
 7. Ordem: o mais novo em cima. Hoje sem `.when`; dias anteriores com `.when`.
 8. Não invente fato, número, nome ou link. Se não confirmou, não entra.
 9. Rodapé continua dizendo que os textos foram reescritos, com crédito e link, e que as matérias originais não foram copiadas.
+
+## Casos de polícia (3 de dezembro de 2026)
+
+O Gilson pediu, em 3/12/2026: “Vamos por casos de polícia sim”. A regra 5 passou a **permitir** essas matérias nas edições das 7h, das 14h e nas atualizações extras, e também quando ele manda um link.
+
+- Só entra o que tiver **fonte com link** que abra, e que seja da região (ou que o Gilson tenha pedido).
+- Tom **neutro e factual**. Use apenas o que a polícia ou a fonte oficial afirma. Não especule, não antecipe culpa e não acrescente detalhe que a fonte não deu.
+- **Nunca** cite nome, apelido, endereço, escola, parentesco ou qualquer dado que identifique menor ou vítima.
+- Sem detalhe gráfico (descrição de ferimento, cena ou violência) e sem tom sensacionalista.
+- Os filtros locais continuam: do Caetité Acontece, do G1 Bahia Caetité e do TCM-BA Caetité, só entra o que for de Caetité.
 
 ## Fontes para buscar (atualizado em 2 de dezembro de 2026)
 
@@ -41,10 +51,10 @@ Em cada edição das 7h e das 14h, procure notícias de Caetité e região neste
 - Achei Sudoeste
 - iGuanambi
 - Bahia Notícias (só o que for da região)
-- **HR Bahia** (https://hrba.com.br/), "Notícias de Caetité e Região". O Gilson pediu para incluir em 2/12/2026. É um WordPress, e o feed https://hrba.com.br/feed/ funciona (HTTP 200) com as matérias mais novas. Mesmo assim, abra a matéria original antes de escrever. Vale para Caetité e a região toda. Ignore o que for só estadual (por exemplo SEFAZ e GovBa), nacional ou de outra região, as transmissões "AO VIVO" e as notícias de polícia e crime. Reescreva com as nossas palavras; não copie o texto. O crédito é `Fonte: <a href="URL-DA-MATERIA">HR Bahia</a>`.
-- **Caetité Acontece** (https://caetiteacontece.com.br/) — o Gilson pediu para incluir em 2/12/2026 e, no mesmo dia, para filtrar: **deste site, só entra matéria que seja sobre Caetité (a cidade/o município) ou que fale de Caetité de forma central.** Ignore notícia estadual, nacional e de outros municípios, mesmo da região (por exemplo Palmas de Monte Alto ou Guanambi), quando a fonte for este site. As outras fontes da lista continuam valendo para a região inteira. Vale a regra de sempre: mortes, acidentes fatais, crimes e violência ficam de fora. Não confie em `/feed/` nem em `/rss` (dão 404); abra a capa e a matéria original. O crédito é `Fonte: <a href="URL-DA-MATERIA">Caetité Acontece</a>`.
-- **G1 Bahia – Caetité** (https://g1.globo.com/ba/bahia/cidade/caetite/) — o Gilson pediu para incluir em 2/12/2026. A página abre (HTTP 200, HTML legível, não depende só de JavaScript; não há RSS nessa URL). A lista mistura notícia da Bahia com o que cita Caetité. **Deste endereço, só entra matéria que faça referência a Caetité (a cidade/o município).** Ignore estadual, nacional e outros municípios, mesmo que apareçam nessa página (por exemplo Guanambi). Vale a regra de sempre: mortes, acidentes fatais, crimes e violência ficam de fora. O crédito é `Fonte: <a href="URL-DA-MATERIA">G1 Bahia</a>`.
-- **TCM-BA – Caetité** (https://www.tcm.ba.gov.br/municipio-post/caetite/) — o Gilson pediu para incluir em 2/12/2026. Página oficial do Tribunal de Contas dos Municípios da Bahia sobre Caetité (HTTP 200, HTML legível). Tem dados do município, decisões de contas e uma lista “Notícias do Município” que também traz matéria de outras cidades. **Deste endereço, só entra o que fizer referência a Caetité (a cidade/o município).** Ignore Brumado, Urandi e demais municípios, mesmo da inspetoria. Os itens são decisões e contas oficiais: escreva com neutralidade e só o que a fonte afirma, sem acusação além do que o TCM publicou. Vale a regra de sempre (mortes, crimes e violência ficam de fora). O crédito é `Fonte: <a href="URL-DA-MATERIA">TCM-BA</a>`.
+- **HR Bahia** (https://hrba.com.br/), "Notícias de Caetité e Região". O Gilson pediu para incluir em 2/12/2026. É um WordPress, e o feed https://hrba.com.br/feed/ funciona (HTTP 200) com as matérias mais novas. Mesmo assim, abra a matéria original antes de escrever. Vale para Caetité e a região toda. Ignore o que for só estadual (por exemplo SEFAZ e GovBa), nacional ou de outra região, as transmissões "AO VIVO". Casos de polícia e crime deste site entram, no tom neutro da regra 5. Reescreva com as nossas palavras; não copie o texto. O crédito é `Fonte: <a href="URL-DA-MATERIA">HR Bahia</a>`.
+- **Caetité Acontece** (https://caetiteacontece.com.br/) — o Gilson pediu para incluir em 2/12/2026 e, no mesmo dia, para filtrar: **deste site, só entra matéria que seja sobre Caetité (a cidade/o município) ou que fale de Caetité de forma central.** Ignore notícia estadual, nacional e de outros municípios, mesmo da região (por exemplo Palmas de Monte Alto ou Guanambi), quando a fonte for este site. As outras fontes da lista continuam valendo para a região inteira. Vale a regra 5: casos de polícia e crime entram, em tom neutro, sem identificar menor ou vítima. Não confie em `/feed/` nem em `/rss` (dão 404); abra a capa e a matéria original. O crédito é `Fonte: <a href="URL-DA-MATERIA">Caetité Acontece</a>`.
+- **G1 Bahia – Caetité** (https://g1.globo.com/ba/bahia/cidade/caetite/) — o Gilson pediu para incluir em 2/12/2026. A página abre (HTTP 200, HTML legível, não depende só de JavaScript; não há RSS nessa URL). A lista mistura notícia da Bahia com o que cita Caetité. **Deste endereço, só entra matéria que faça referência a Caetité (a cidade/o município).** Ignore estadual, nacional e outros municípios, mesmo que apareçam nessa página (por exemplo Guanambi). Vale a regra 5: casos de polícia e crime entram, em tom neutro, sem identificar menor ou vítima. O crédito é `Fonte: <a href="URL-DA-MATERIA">G1 Bahia</a>`.
+- **TCM-BA – Caetité** (https://www.tcm.ba.gov.br/municipio-post/caetite/) — o Gilson pediu para incluir em 2/12/2026. Página oficial do Tribunal de Contas dos Municípios da Bahia sobre Caetité (HTTP 200, HTML legível). Tem dados do município, decisões de contas e uma lista “Notícias do Município” que também traz matéria de outras cidades. **Deste endereço, só entra o que fizer referência a Caetité (a cidade/o município).** Ignore Brumado, Urandi e demais municípios, mesmo da inspetoria. Os itens são decisões e contas oficiais: escreva com neutralidade e só o que a fonte afirma, sem acusação além do que o TCM publicou. Vale a regra 5: casos de polícia e crime entram, em tom neutro, sem identificar menor ou vítima. O crédito é `Fonte: <a href="URL-DA-MATERIA">TCM-BA</a>`.
 
 **Sem fonte com link, a notícia não entra.** Não invente fonte nem URL. Confira que cada link abre (HTTP 200).
 
@@ -95,14 +105,14 @@ O Gilson pode mandar notícia escrita por ele. **Como reconhecer:** o texto term
    Ponha `width` e `height` reais. O `figcaption` diz quem fez a foto; se o Gilson disser que a foto é de outra pessoa, use o nome dela. O `alt` descreve a imagem, sem repetir o título. A voz não lê a foto nem a legenda.
 5. Gere de novo o áudio de **todos** os itens e o boletim (passo a passo do Piper). Suba o `VERSION` do `sw.js` para `pn-vN-AAAA-MM-DD-extra-HHMM`. Faça o commit incluindo `icons/fotos/` e publique.
 6. As edições automáticas (7h, 14h, extra) **mantêm** as notícias da Redação e as imagens como estão. Na virada do dia, elas vão junto para o `AAAA-MM-DD.html`. Os caminhos `icons/fotos/…` continuam funcionando, porque as páginas datadas ficam na raiz. Nunca apague imagem.
-7. As regras de sempre continuam valendo: mortes, crimes e violência só entram se o Gilson pedir.
+7. Casos de polícia e crime entram (regra 5, desde 3/12/2026): tom neutro, só fato oficial, sem identificar menor ou vítima.
 
 **Onde ficam as fotos (2/12/2026):** em `icons/fotos/`, porque o build da Cloudflare já copia `icons/` inteira (com subpastas) para `dist/`. Assim a foto vai para o ar sem mexer no painel da Cloudflare. O Gilson não tem como criar token nem trocar o build, então não peça isso a ele. Não crie pasta `imagens/` na raiz: ela não iria para noticias.pixelnexo.com.br. Depois de publicar, confira que `https://noticias.pixelnexo.com.br/icons/fotos/<arquivo>.webp` abre (HTTP 200).
 
 ## Rotina para atualizar
 
 1. `cd ~/PixelNexo-Noticias && git pull`
-2. Escolha as notícias (região, sem o que a regra 5 manda deixar de fora).
+2. Escolha as notícias (região; casos de polícia entram na regra 5).
 3. Reescreva e coloque os `<article>` no `<main>`, na ordem certa: no mesmo dia, edição das 14h em cima, edição das 7h embaixo. Cada item com fonte e link. Sem fonte, não entra.
 4. Atualize `.dateline` e `<title>` se for um boletim de outro dia. Às 7h, o index é página nova do dia; o dia anterior vai para `AAAA-MM-DD.html` (veja a seção "Duas edições por dia").
 5. Confira o HTML (tags fechadas) e que cada link de fonte abre (HTTP 200).
@@ -253,7 +263,7 @@ Quando o Gilson pedir **"destaques do dia"** (ou "chamada do boletim"), ele quer
 
    Tem notícia ou sugestão? Fale com a gente: (77) 98110-2138
    ```
-4. Um emoji por destaque, combinando com o assunto. Nada de mortes, crimes ou violência nos destaques.
+4. Um emoji por destaque, combinando com o assunto. Caso de polícia só entra no destaque numa linha curta e neutra, sem nome de menor ou vítima e sem detalhe gráfico.
 5. Só entregue o texto: **não envie nada** pelo WhatsApp nem por outro canal. Quem manda é o Gilson.
 
 ## Contato WhatsApp da PixelNexo (2 de dezembro de 2026)
@@ -359,7 +369,7 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 ## Regras que não mudam
 
 - Região: Caetité, Igaporã, Guanambi, Brumado, Livramento, Rio de Contas, Tanhaçu, Malhada de Pedras, Candiba, Sertão Produtivo, Sudoeste da Bahia.
-- Deixe de fora, salvo se o Gilson pedir: mortes, acidentes fatais, crimes, afogamentos, violência, e notícia nacional ou de outra região sem ligação com aqui.
+- Casos de polícia e crime entram (desde 3/12/2026): tom neutro e factual, só o que a polícia ou a fonte oficial afirma, sem especulação; não identifique menor ou vítima; sem detalhe gráfico nem tom sensacionalista; com fonte e link. Notícia nacional ou de outra região, sem ligação com aqui, continua de fora, salvo se o Gilson pedir.
 - Reescreva com as nossas palavras. Não copie a matéria.
 - Arquive áudio e página antiga com `mv` ou `cp`. **Nunca use `rm`** em boletim, áudio ou página que não tenha sido combinado apagar.
 - Isto não é a rádio. A Rádio Aurora está fora do ar. Não ligue stream, icecast, liquidsoap, agendador da rádio, PWA da rádio nem rotas de rádio no túnel.
