@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16081F">
+  <meta name="referrer" content="no-referrer">
+  <title>Painel de Entrevistas</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Montserrat"; font-weight: 800; font-display: swap; src: url("../../fonts/montserrat-800.woff2") format("woff2"); }
+    @font-face { font-family: "Newsreader"; font-weight: 600; font-display: swap; src: url("../../fonts/newsreader-600.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../fonts/sourcesans3-400.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("../../fonts/sourcesans3-600.woff2") format("woff2"); }
+    :root {
+      --bg: #16081F; --bg-2: #1A1020; --card: #221530; --gold: #F5C518; --ink: #FFFFFF;
+      --body: #F3EEE4; --muted: #C9C0B3; --rule: rgba(245, 197, 24, 0.35); --erro: #FF8A80; --ok: #7BE39A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--body); font-family: "Source Sans 3", "Segoe UI", sans-serif; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 1.25rem 16px 3rem; }
+    .marca { display: flex; align-items: baseline; gap: 0.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); }
+    .marca b { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--ink); }
+    .marca b span { color: var(--gold); }
+    .marca small { color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
+    h1 { font-family: "Newsreader", Georgia, serif; color: var(--ink); font-size: 1.5rem; margin: 1.1rem 0 0.8rem; }
+    h2 { font-family: "Newsreader", Georgia, serif; color: var(--ink); font-size: 1.25rem; margin: 1.6rem 0 0.7rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .bloco { background: var(--bg-2); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem; display: grid; gap: 0.9rem; }
+    label { display: block; font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
+    .dica { color: var(--muted); font-weight: 400; font-size: 0.88rem; }
+    input[type=text], input[type=tel], input[type=password], textarea {
+      width: 100%; font: 400 1.02rem/1.45 "Source Sans 3", sans-serif; color: var(--ink);
+      background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 0.65rem 0.8rem;
+    }
+    textarea { min-height: 3.2rem; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .pergunta { display: flex; gap: 0.5rem; align-items: flex-start; }
+    .pergunta .n { color: var(--gold); font-weight: 600; padding-top: 0.7rem; min-width: 1.4rem; }
+    .btn {
+      min-height: 44px; border-radius: 999px; padding: 0.45rem 1.05rem; cursor: pointer;
+      font: 600 0.95rem "Source Sans 3", sans-serif; display: inline-flex; align-items: center; gap: 0.4rem;
+      background: transparent; color: var(--gold); border: 1px solid var(--rule); text-decoration: none;
+    }
+    .btn:hover, .btn:focus-visible { border-color: var(--gold); background: rgba(245,197,24,0.08); outline: none; }
+    .btn.forte { background: #F6D732; color: #1B0F00; border-color: #F6D732; }
+    .btn.zap { background: #25D366; color: #06210F; border-color: #25D366; }
+    .btn.mini { min-height: 40px; padding: 0.3rem 0.8rem; font-size: 0.88rem; }
+    .btn.x { min-width: 44px; justify-content: center; padding: 0; color: var(--muted); }
+    .linha { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .aviso { font-size: 0.95rem; min-height: 1.2em; }
+    .aviso.erro { color: var(--erro); }
+    .aviso.ok { color: var(--ok); }
+    .pronto { border: 1px solid var(--gold); border-radius: 12px; padding: 1rem; background: rgba(245,197,24,0.06); display: grid; gap: 0.7rem; }
+    .pronto code { word-break: break-all; color: var(--ink); font-size: 0.9rem; }
+    .lista { display: grid; gap: 0.8rem; }
+    .ent { background: var(--bg-2); border: 1px solid var(--rule); border-radius: 12px; padding: 0.9rem 1rem; display: grid; gap: 0.55rem; }
+    .ent-top { display: flex; justify-content: space-between; gap: 0.6rem; align-items: flex-start; }
+    .ent-nome { font-weight: 600; color: var(--ink); font-size: 1.05rem; }
+    .ent-assunto { color: var(--muted); font-size: 0.95rem; }
+    .chip { font-size: 0.78rem; font-weight: 600; border-radius: 999px; padding: 0.15rem 0.6rem; white-space: nowrap; border: 1px solid var(--rule); color: var(--muted); }
+    .chip.respondida { background: var(--gold); color: #1B0F00; border-color: var(--gold); }
+    .chip.publicada { color: var(--ok); border-color: var(--ok); }
+    .chip.cancelada { opacity: 0.6; }
+    .respostas { display: grid; gap: 0.7rem; padding: 0.8rem; background: var(--card); border-radius: 10px; }
+    .respostas .p { color: var(--gold); font-weight: 600; }
+    .respostas .r { white-space: pre-wrap; line-height: 1.5; color: var(--body); }
+    .respostas .quem { color: var(--muted); font-size: 0.92rem; }
+    .vazio { color: var(--muted); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="marca"><b>PIXEL<span>NEXO</span></b><small>Painel de entrevistas</small></div>
+
+    <section id="entrar" hidden>
+      <h1>Entrar no painel</h1>
+      <div class="bloco">
+        <div>
+          <label for="chave">Chave do painel</label>
+          <input type="password" id="chave" autocomplete="off" placeholder="Cole aqui a chave que o Claude passou">
+        </div>
+        <div class="linha"><button class="btn forte" id="entrar-btn" type="button">Entrar</button></div>
+        <p class="aviso" id="entrar-aviso"></p>
+      </div>
+    </section>
+
+    <section id="painel" hidden>
+      <h1>Nova entrevista</h1>
+      <form class="bloco" id="nova" novalidate>
+        <div>
+          <label for="quem">Nome de quem vai ser entrevistado</label>
+          <input type="text" id="quem" maxlength="120" placeholder="Ex.: Maria da Silva">
+        </div>
+        <div>
+          <label for="tel">WhatsApp da pessoa <span class="dica">(opcional; não fica guardado, só abre a conversa)</span></label>
+          <input type="tel" id="tel" inputmode="tel" placeholder="Ex.: 77 99999-0000">
+        </div>
+        <div>
+          <label for="assunto">Assunto</label>
+          <input type="text" id="assunto" maxlength="200" placeholder="Ex.: o trânsito na Avenida Dácio Oliveira">
+        </div>
+        <div>
+          <label>Perguntas</label>
+          <div id="perguntas" style="display:grid;gap:0.5rem"></div>
+          <div class="linha" style="margin-top:0.5rem"><button class="btn mini" type="button" id="mais">+ Adicionar pergunta</button></div>
+        </div>
+        <div class="linha"><button class="btn forte" type="submit" id="criar">Criar entrevista</button></div>
+        <p class="aviso" id="nova-aviso" role="status"></p>
+      </form>
+
+      <div class="pronto" id="pronto" hidden>
+        <strong style="color:var(--ink)">Entrevista criada! Agora mande o link para <span id="pronto-nome"></span>:</strong>
+        <code id="pronto-link"></code>
+        <div class="linha">
+          <a class="btn zap" id="pronto-zap" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+          <button class="btn" type="button" id="pronto-copiar">Copiar mensagem</button>
+        </div>
+      </div>
+
+      <h2>Entrevistas <button class="btn mini" type="button" id="atualizar">↻ Atualizar</button></h2>
+      <p class="aviso" id="lista-aviso"></p>
+      <div class="lista" id="lista"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var API = "https://rgrdanwveyruexzsbbuz.supabase.co/rest/v1/rpc/";
+      var KEY = "sb_publishable_eig_La5yFbsHEzKYZzQN2w_v849TpzP";
+      var BASE = "https://noticias.pixelnexo.com.br/icons/entrevista/?c=";
+      var $ = function (id) { return document.getElementById(id); };
+      var CH = "pn-ent-chave";
+      function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function gravar(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+
+      // a chave pode chegar no link (#k=...): guarda e tira da barra de endereço
+      var m = location.hash.match(/k=([A-Za-z0-9_-]{20,})/);
+      if (m) { gravar(CH, m[1]); history.replaceState(null, "", location.pathname); }
+      var chave = ler(CH);
+
+      function rpc(fn, body) {
+        return fetch(API + fn, { method: "POST", headers: { "apikey": KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (r) {
+            return r.json().catch(function () { return null; }).then(function (d) {
+              if (!r.ok) throw new Error((d && d.message) || ("erro " + r.status));
+              return d;
+            });
+          });
+      }
+      function aviso(id, txt, tipo) { var a = $(id); a.textContent = txt || ""; a.className = "aviso" + (tipo ? " " + tipo : ""); }
+      function telefone(t) {
+        var d = (t || "").replace(/\D/g, "");
+        if (d.length === 10 || d.length === 11) d = "55" + d;
+        return (d.length >= 12 && d.length <= 13) ? d : "";
+      }
+      function mensagem(nome, assunto, link) {
+        return "Olá, " + nome + "! Aqui é da Redação do *PixelNexo Notícias*. " +
+          "Queremos ouvir você sobre: *" + assunto + "*.\n\n" +
+          "Responda por escrito, quando puder, neste link:\n" + link + "\n\nMuito obrigado!";
+      }
+      function zap(tel, txt) { return "https://wa.me/" + (tel || "") + "?text=" + encodeURIComponent(txt); }
+      function copiar(txt, btn) {
+        var ok = function () { var t = btn.textContent; btn.textContent = "Copiado ✓"; setTimeout(function () { btn.textContent = t; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () { prompt("Copie:", txt); });
+        else prompt("Copie:", txt);
+      }
+
+      // ---- entrar ----
+      function iniciar() {
+        if (!chave) { $("entrar").hidden = false; $("painel").hidden = true; return; }
+        carregar(true);
+      }
+      $("entrar-btn").addEventListener("click", function () {
+        var v = $("chave").value.trim();
+        if (!v) return;
+        chave = v; gravar(CH, v); aviso("entrar-aviso", "Conferindo…");
+        carregar(true);
+      });
+
+      // ---- perguntas ----
+      function addPergunta(txt) {
+        var box = $("perguntas");
+        var d = document.createElement("div"); d.className = "pergunta";
+        var n = document.createElement("span"); n.className = "n";
+        var t = document.createElement("textarea"); t.maxLength = 500; t.rows = 2; t.placeholder = "Escreva a pergunta"; t.value = txt || "";
+        var x = document.createElement("button"); x.type = "button"; x.className = "btn x"; x.setAttribute("aria-label", "Tirar esta pergunta"); x.textContent = "×";
+        x.addEventListener("click", function () { if (box.children.length > 1) { d.remove(); numerar(); } else t.value = ""; });
+        d.appendChild(n); d.appendChild(t); d.appendChild(x); box.appendChild(d); numerar();
+        return t;
+      }
+      function numerar() { Array.prototype.forEach.call($("perguntas").children, function (d, i) { d.querySelector(".n").textContent = (i + 1) + "."; }); }
+      $("mais").addEventListener("click", function () { if ($("perguntas").children.length < 20) addPergunta().focus(); });
+      addPergunta(); addPergunta(); addPergunta();
+
+      // ---- criar ----
+      $("nova").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var nome = $("quem").value.trim(), assunto = $("assunto").value.trim();
+        var ps = Array.prototype.map.call($("perguntas").querySelectorAll("textarea"), function (t) { return t.value.trim(); }).filter(Boolean);
+        if (!nome) { aviso("nova-aviso", "Escreva o nome da pessoa.", "erro"); return; }
+        if (!assunto) { aviso("nova-aviso", "Escreva o assunto.", "erro"); return; }
+        if (!ps.length) { aviso("nova-aviso", "Escreva pelo menos uma pergunta.", "erro"); return; }
+        $("criar").disabled = true; aviso("nova-aviso", "Criando…");
+        rpc("pn_ent_criar", { p_segredo: chave, p_entrevistado: nome, p_assunto: assunto, p_perguntas: ps }).then(function (token) {
+          var link = BASE + token;
+          var txt = mensagem(nome, assunto, link);
+          $("pronto-nome").textContent = nome;
+          $("pronto-link").textContent = link;
+          $("pronto-zap").href = zap(telefone($("tel").value), txt);
+          $("pronto-copiar").onclick = function () { copiar(txt, $("pronto-copiar")); };
+          $("pronto").hidden = false;
+          aviso("nova-aviso", "");
+          $("nova").reset(); $("perguntas").innerHTML = ""; addPergunta(); addPergunta(); addPergunta();
+          $("pronto").scrollIntoView({ behavior: "smooth", block: "center" });
+          carregar(false);
+        }).catch(function (e) {
+          aviso("nova-aviso", "Não deu para criar: " + e.message, "erro");
+        }).then(function () { $("criar").disabled = false; });
+      });
+
+      // ---- lista ----
+      var ROT = { aberta: "Aguardando resposta", respondida: "Respondida", publicada: "Publicada", cancelada: "Cancelada" };
+      function dataBR(s) { try { return new Date(s).toLocaleString("pt-BR", { timeZone: "America/Bahia", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+      function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+      function carregar(primeira) {
+        aviso("lista-aviso", primeira ? "" : "Atualizando…");
+        rpc("pn_ent_listar", { p_segredo: chave }).then(function (rows) {
+          $("entrar").hidden = true; $("painel").hidden = false;
+          aviso("lista-aviso", "");
+          desenhar(rows || []);
+        }).catch(function (e) {
+          if (/não autorizado/.test(e.message)) {
+            gravar(CH, null); chave = null;
+            $("painel").hidden = true; $("entrar").hidden = false;
+            aviso("entrar-aviso", "Chave errada. Confira e cole de novo.", "erro");
+          } else {
+            if (!$("painel").hidden) aviso("lista-aviso", "Sem conexão agora: " + e.message, "erro");
+            else { $("entrar").hidden = false; aviso("entrar-aviso", "Sem conexão agora. Tente de novo.", "erro"); }
+          }
+        });
+      }
+      $("atualizar").addEventListener("click", function () { carregar(false); });
+
+      function desenhar(rows) {
+        var L = $("lista"); L.innerHTML = "";
+        if (!rows.length) { L.appendChild(el("p", "vazio", "Nenhuma entrevista ainda. Crie a primeira acima.")); return; }
+        rows.forEach(function (e) {
+          var c = el("div", "ent");
+          var top = el("div", "ent-top");
+          var info = el("div");
+          info.appendChild(el("div", "ent-nome", e.entrevistado));
+          info.appendChild(el("div", "ent-assunto", e.assunto + " · criada " + dataBR(e.criada)));
+          top.appendChild(info);
+          top.appendChild(el("span", "chip " + e.status, ROT[e.status] || e.status));
+          c.appendChild(top);
+
+          var acoes = el("div", "linha");
+          var link = BASE + e.token;
+          if (e.status === "aberta") {
+            var z = el("a", "btn mini zap", "Reenviar pelo WhatsApp"); z.target = "_blank"; z.rel = "noopener";
+            z.href = zap("", mensagem(e.entrevistado, e.assunto, link));
+            acoes.appendChild(z);
+            var cp = el("button", "btn mini", "Copiar link"); cp.type = "button";
+            cp.onclick = function () { copiar(link, cp); };
+            acoes.appendChild(cp);
+          }
+          if (e.respostas) {
+            var ver = el("button", "btn mini forte", "Ver respostas"); ver.type = "button";
+            var box = el("div", "respostas"); box.hidden = true;
+            var quem = [e.resp_nome, e.resp_funcao, e.resp_local].filter(Boolean).join(" · ");
+            box.appendChild(el("div", "quem", "Respondeu: " + quem + " · " + dataBR(e.respondida_em) + (e.autorizou ? " · autorizou publicar" : "")));
+            (e.perguntas || []).forEach(function (p, i) {
+              var d = el("div");
+              d.appendChild(el("div", "p", (i + 1) + ". " + p));
+              d.appendChild(el("div", "r", (e.respostas[i] || "").trim() || "(sem resposta)"));
+              box.appendChild(d);
+            });
+            ver.onclick = function () { box.hidden = !box.hidden; ver.textContent = box.hidden ? "Ver respostas" : "Esconder respostas"; };
+            acoes.appendChild(ver);
+            var tudo = el("button", "btn mini", "Copiar respostas"); tudo.type = "button";
+            tudo.onclick = function () {
+              var t = "Entrevista: " + e.entrevistado + " — " + e.assunto + "\n" + quem + "\n\n" +
+                (e.perguntas || []).map(function (p, i) { return (i + 1) + ". " + p + "\n" + ((e.respostas[i] || "").trim() || "(sem resposta)"); }).join("\n\n");
+              copiar(t, tudo);
+            };
+            acoes.appendChild(tudo);
+            c.appendChild(acoes);
+            c.appendChild(box);
+          } else {
+            c.appendChild(acoes);
+          }
+          var st = el("div", "linha");
+          if (e.status === "respondida") st.appendChild(botaoStatus(e, "publicada", "Marcar como publicada"));
+          if (e.status === "aberta") st.appendChild(botaoStatus(e, "cancelada", "Cancelar"));
+          if (e.status === "cancelada" && !e.respostas) st.appendChild(botaoStatus(e, "aberta", "Reabrir"));
+          if (st.children.length) c.appendChild(st);
+          L.appendChild(c);
+        });
+      }
+      function botaoStatus(e, novo, rot) {
+        var b = el("button", "btn mini", rot); b.type = "button";
+        b.onclick = function () {
+          if (novo === "cancelada" && !confirm("Cancelar a entrevista com " + e.entrevistado + "? O link deixa de aceitar respostas.")) return;
+          b.disabled = true;
+          rpc("pn_ent_status", { p_segredo: chave, p_id: e.id, p_status: novo }).then(function () { carregar(false); })
+            .catch(function (x) { aviso("lista-aviso", "Não deu: " + x.message, "erro"); b.disabled = false; });
+        };
+        return b;
+      }
+
+      iniciar();
+    })();
+  </script>
+</body>
+</html>
