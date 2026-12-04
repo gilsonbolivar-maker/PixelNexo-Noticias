@@ -284,6 +284,47 @@
       border-radius: 10px;
       background: #000;
     }
+    /* Vídeo com quadro pequeno de localização por cima (4/12/2026) */
+    .item figure.foto .video-wrap {
+      position: relative;
+      display: block;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+    }
+    .item figure.foto .video-wrap video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 0;
+      background: #000;
+    }
+    .item figure.foto .mapa-inset {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      width: 28%;
+      height: auto;
+      max-height: none;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      z-index: 2;
+      background: #fff;
+    }
+    @media (max-width: 719px) {
+      .item figure.foto .mapa-inset {
+        width: 30%;
+        top: 0.4rem;
+        right: 0.4rem;
+        border-width: 1.5px;
+      }
+    }
     .item figure.foto figcaption {
       margin-top: 0.35rem;
       font-size: 0.82rem;
@@ -559,8 +600,14 @@
       <article class="item">
         <h2>Fiação em chamas em poste na Avenida Olimar Oliveira, em Caetité</h2>
         <figure class="foto">
-          <img src="icons/fotos/2026-12-04-mapa-avenida-olimar-oliveira.webp" alt="Mapa da Avenida Olimar Oliveira, em Caetité, com o traçado da avenida em destaque" width="1200" height="800" loading="lazy" decoding="async">
-          <figcaption>Localização: Avenida Olimar Oliveira, em Caetité. Mapa: OpenStreetMap</figcaption>
+          <div class="video-wrap">
+            <video controls playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback" poster="icons/videos/2026-12-04-fiacao-olimar-oliveira.jpg" width="1280" height="720">
+              <source src="icons/videos/2026-12-04-fiacao-olimar-oliveira.mp4" type="video/mp4">
+              Seu navegador não toca este vídeo.
+            </video>
+            <img class="mapa-inset" src="icons/fotos/2026-12-04-mapa-inset-olimar-oliveira.webp" alt="Localização: Avenida Olimar Oliveira, em Caetité" width="720" height="720" decoding="async">
+          </div>
+          <figcaption>Vídeo: Redação PixelNexo. Localização: Avenida Olimar Oliveira, em Caetité. Mapa: OpenStreetMap</figcaption>
         </figure>
         <p>Por volta das 7h desta sexta-feira (4), a fiação de um poste na Avenida Olimar Oliveira, em Caetité, foi vista em chamas.</p>
         <p>Um morador disse que a situação já durava mais de uma hora. A redação comunicou as autoridades.</p>
