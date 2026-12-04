@@ -399,6 +399,7 @@ O Gilson pediu um aplicativo de entrevista: ele manda perguntas, a pessoa respon
   - fala entre aspas é **exatamente** o que a pessoa escreveu, sem corrigir nem cortar dentro das aspas (o que estiver fora das aspas pode ser resumido);
   - a pessoa é identificada como ela pediu (nome, ocupação, cidade);
   - o crédito é `Fonte: <a href="https://noticias.pixelnexo.com.br/">Redação PixelNexo</a>`, com "Entrevista por escrito à Redação PixelNexo" no texto.
+- **Nada de entrevista é publicado de imediato (o Gilson reforçou em 4/12/2026: "preciso conferir").** As edições automáticas (7h, 14h, extra) **nunca** usam entrevistas. Só escreva a notícia quando o Gilson pedir, mostre o rascunho completo (título, texto, falas entre aspas) e publique **só depois que ele aprovar** expressamente. Se ele pedir mudança, mude e mostre de novo.
 - **Mostre o texto ao Gilson e espere a aprovação antes de publicar.** Isso é exceção à inclusão automática. Depois de publicar, marque a entrevista como `publicada` (`pn_ent_status`).
 - Só entra entrevista com `autorizou = true`.
 - A entrevista "Teste Claude" (cancelada, 4/12) foi o teste do sistema e ficou travada no banco; ignore.
