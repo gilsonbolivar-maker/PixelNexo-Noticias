@@ -14,6 +14,9 @@ Página estática de notícias de **Caetité e região** (sudoeste da Bahia), co
 
 ## Identidade visual (não mude sem o Gilson pedir)
 
+**Marca e “Boletim de Notícias” (4 de dezembro de 2026, pedido do Gilson):** a marca no topo permanece **PixelNexo Notícias**, exatamente como está: o wordmark Pixel/Nexo e o `<span class="section-name">Notícias</span>`. Não troque esse texto, o `<title>`, o `manifest` nem o `SHARE_TITLE`. O botão do áudio no `.listen-bar` (`#listen-all`) e o `aria-label` do grupo passam a ser **“Ouvir o Boletim de Notícias”**. O “▶ Ouvir” de cada notícia não muda. **Ao reescrever o `index.html` (edições das 7h, das 14h ou extra), mantenha a marca e esse rótulo do botão.** Não altere o rótulo nas páginas de arquivo (`AAAA-MM-DD.html` de dias anteriores). A abertura falada continua “Pícsel Nécsso Notícias”.
+
+
 - Fundo `#16081F` / `#1A1020`, texto branco, dourado `#F5C518`.
 - Marca: hexágono em rede + PIXEL em branco sobre NEXO em dourado.
 - Cada notícia é um `<article class="item">` com `<h2>`, um ou dois `<p>` e `<p class="source">`.
@@ -131,7 +134,7 @@ O Gilson pediu o site instalável, responsivo, e o botão **Ouvir**.
 
 - App instalável: `manifest.webmanifest` (nome PixelNexo Notícias, ícone PixelNexo), `sw.js` (página sempre busca a rede primeiro; fontes e ícones ficam em cache; se estiver offline, mostra a última página), ícones em `icons/`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
 - Layout responsivo, sem barra de lado, de celular estreito a computador. Coluna até ~740px. Links de Fonte com área de toque maior no celular.
-- **Ouvir** toca os áudios gravados com o Piper (ver seção abaixo). Se um MP3 faltar, cai na voz do aparelho (`speechSynthesis`, pt-BR). **Não é a rádio**. Tem "Ouvir o boletim" no topo (Pausar / Continuar / Parar) e "Ouvir" em cada notícia. Lê título e texto; não lê data, fonte nem rodapé. Os botões são criados pelo script; não coloque botão dentro do `<article>` na mão. Se o aparelho não tiver voz, os botões ficam escondidos.
+- **Ouvir** toca os áudios gravados com o Piper (ver seção abaixo). Se um MP3 faltar, cai na voz do aparelho (`speechSynthesis`, pt-BR). **Não é a rádio**. Tem "Ouvir o Boletim de Notícias" no topo (Pausar / Continuar / Parar) e "Ouvir" em cada notícia. Lê título e texto; não lê data, fonte nem rodapé. Os botões são criados pelo script; não coloque botão dentro do `<article>` na mão. Se o aparelho não tiver voz, os botões ficam escondidos.
 - O rodapé de crédito continua em toda página do boletim.
 
 ## O que este boletim não é
@@ -169,7 +172,7 @@ O Gilson gostou da voz da Oracle e pediu áudio em cada notícia. É de graça: 
 - O `gerar-mp3.sh` agora **conta** os `scripts/textos/item-NN.txt` (01..N, sem buracos, sem sobra) e gera N itens. Rode com `DIA=AAAA-MM-DD`: o dia e N vão para `cues.json` (`dia`, `itens`), e a página só toca o MP3 se o dia e o número de itens baterem com a página; senão cai na voz do aparelho. Ele também move (`mv`) o `site-audio/` anterior para `arquivo/site-audio-<data-hora>/`. Cópia do script antigo: `scripts/gerar-mp3.sh.antes-2026-12-01-11fixos`.
 
 ### Como a página usa
-- "Ouvir o boletim" toca `audio/boletim.mp3`; o destaque da notícia em andamento vem de `audio/cues.json` (início/fim de cada item no boletim).
+- "Ouvir o Boletim de Notícias" toca `audio/boletim.mp3`; o destaque da notícia em andamento vem de `audio/cues.json` (início/fim de cada item no boletim).
 - O "Ouvir" da N-ésima notícia na página toca `audio/item-NN.mp3` (NN = posição, 01 em cima). **A ordem dos `<article>` define o arquivo.**
 - Os botões são criados pelo script; não coloque botão dentro do `<article>` na mão.
 - Se um MP3 faltar ou der erro, aquele item/boletim cai na voz do aparelho.
@@ -233,7 +236,7 @@ O Gilson pediu 👍 e 👎 abaixo de cada notícia, com a **contagem visível pa
 
 O Gilson escolheu a **opção A**: avisar **só nas edições das 7h e das 14h**, no máximo 2 avisos por dia. Atualização extra, notícia da Redação e notícia que ele manda **não** geram aviso.
 
-- **Na página:** o botão "🔔 Receber avisos" (`#avisos-bar`, `#avisos-btn`, `#avisos-msg`) fica logo abaixo do "Ouvir o boletim". O `<script>` dos avisos fica no fim do `index.html`, antes do registro do service worker. **Ao reescrever o index, mantenha o botão, o CSS `.avisos-*` e esse script.**
+- **Na página:** o botão "🔔 Receber avisos" (`#avisos-bar`, `#avisos-btn`, `#avisos-msg`) fica logo abaixo do "Ouvir o Boletim de Notícias". O `<script>` dos avisos fica no fim do `index.html`, antes do registro do service worker. **Ao reescrever o index, mantenha o botão, o CSS `.avisos-*` e esse script.**
 - No iPhone, os avisos só funcionam com o app instalado na tela inicial (iOS 16.4 ou mais novo); o botão explica isso. No Android e no computador, funcionam direto.
 - **`sw.js`:** os eventos `push` (mostra o aviso) e `notificationclick` (abre o boletim) ficam no fim do arquivo. Mantenha.
 - **Inscrições:** ficam no Supabase `pixelnexo-noticias`, tabela `pn_push`, com o endereço técnico do navegador e nenhum dado pessoal. O público só chama `pn_push_inscrever` e `pn_push_sair`. A lista só sai por `pn_push_listar`, com a senha.
@@ -339,7 +342,7 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 ### Áudio (Piper) com duas edições
 
 - A ordem dos `<article class="item">` na página manda no arquivo: o primeiro item da página é `item-01.mp3`. A faixa mais nova fica no topo (atualização extra, depois 14h, depois 7h, conforme o que já tiver saído).
-- "Ouvir o boletim" toca um único `audio/boletim.mp3` com **o que está no index hoje**. Abertura falada: "Pícsel Nécsso Notícias. Caetité, e região, …" com a data. Na página o texto continua "PixelNexo" e "Caetité e região".
+- "Ouvir o Boletim de Notícias" toca um único `audio/boletim.mp3` com **o que está no index hoje**. Abertura falada: "Pícsel Nécsso Notícias. Caetité, e região, …" com a data. Na página o texto continua "PixelNexo" e "Caetité e região".
 - Às 14h regenere **todos** os itens e o boletim do dia (nunca só os novos), seguindo o "Passo a passo". Rode `DIA=AAAA-MM-DD bash scripts/gerar-mp3.sh`.
 - `audio/` no site guarda **só o boletim atual** (o do `index.html`). A página só toca o MP3 se `cues.json` tiver o `dia` igual ao `data-dia` e `itens` igual ao número de notícias; em página de dia antigo ou se não bater, cai na voz do aparelho. O áudio velho fica em `~/PixelNexo-Noticias-voz/arquivo/`; nada se apaga.
 - Na página a linha "Fonte:" nunca pode faltar, mesmo que a voz não a leia.
