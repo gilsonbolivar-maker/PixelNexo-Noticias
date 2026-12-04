@@ -46,7 +46,7 @@
       ".pn-clima-cond{font-size:.72rem;color:var(--muted,#C9C0B3);min-height:2em;line-height:1.15}" +
       ".pn-clima-chuva{font-size:.78rem;color:#9fd0ff}" +
       ".pn-clima-fonte{margin:.5rem 0 0;font-size:.74rem;color:var(--muted,#C9C0B3)}" +
-      ".pn-clima-fonte a{color:var(--gold,#F5C518)}";
+      ".pn-clima-fonte a{color:var(--gold,#F5C518)}"+ ".pn-novas{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:center;padding:.45rem .7rem;background:var(--gold,#F5C518);box-shadow:0 2px 10px rgba(0,0,0,.28)}"+ ".pn-novas-btn{font:700 1rem 'Source Sans 3',sans-serif;color:var(--bg,#16081F);background:transparent;border:0;min-height:44px;padding:.2rem .8rem;cursor:pointer}";
     document.head.appendChild(s);
   }
 
@@ -224,6 +224,85 @@
       history.replaceState(null, "", location.pathname + location.hash);
     }
     buscarStatus().then(function () { if (auto) clicar(true); });
+    iniciarChecagemPagina();
+  }
+
+  /* A página/PWA aberta não recarregava sozinha quando saía edição nova.
+     O puxar para baixo atualizava; agora também checa ao voltar o foco,
+     a cada 3 minutos, e na troca do service worker. */
+  var stampAtual = "";
+  var checandoPagina = false;
+  var ultimaChecagem = 0;
+  var timerPagina = null;
+  var INTERVALO_PAGINA = 180000;
+
+  function stampDaPagina(html) {
+    var dia = (html.match(/data-dia="([^"]+)"/) || [])[1] || "";
+    var eds = [];
+    var re = /id="(edicao-[^"]+)"/g, m;
+    while ((m = re.exec(html))) eds.push(m[1]);
+    var n = (html.match(/<article\b/g) || []).length;
+    return dia + "|" + eds.join(",") + "|" + n;
+  }
+
+  function audioTocando() {
+    var a = document.querySelectorAll("audio");
+    for (var i = 0; i < a.length; i++) {
+      if (!a[i].paused && !a[i].ended) return true;
+    }
+    return false;
+  }
+
+  function mostrarFaixaNovas() {
+    if (document.getElementById("pn-novas")) return;
+    var b = document.createElement("div");
+    b.id = "pn-novas";
+    b.className = "pn-novas";
+    b.setAttribute("role", "status");
+    b.innerHTML = '<button type="button" class="pn-novas-btn" id="pn-novas-btn">Novas notícias</button>';
+    document.body.appendChild(b);
+    document.getElementById("pn-novas-btn").addEventListener("click", function () { location.reload(); });
+  }
+
+  function aplicarNovas() {
+    if (audioTocando()) { mostrarFaixaNovas(); return; }
+    if (elMsg) msg("Novas notícias. Atualizando a página…");
+    setTimeout(function () { location.reload(); }, 700);
+  }
+
+  function checarPagina() {
+    if (checandoPagina) return;
+    if (document.visibilityState && document.visibilityState !== "visible") return;
+    if (Date.now() - ultimaChecagem < 12000) return;
+    ultimaChecagem = Date.now();
+    checandoPagina = true;
+    fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store", credentials: "same-origin" })
+      .then(function (r) { if (!r.ok) throw new Error("pagina"); return r.text(); })
+      .then(function (html) {
+        var novo = stampDaPagina(html);
+        if (!stampAtual) stampAtual = stampDaPagina(document.documentElement.outerHTML);
+        if (novo && stampAtual && novo !== stampAtual) aplicarNovas();
+      })
+      .catch(function () {})
+      .then(function () { checandoPagina = false; });
+  }
+
+  function agendarPagina() {
+    clearTimeout(timerPagina);
+    timerPagina = setTimeout(function () { checarPagina(); agendarPagina(); }, INTERVALO_PAGINA);
+  }
+
+  function iniciarChecagemPagina() {
+    stampAtual = stampDaPagina(document.documentElement.outerHTML);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") checarPagina();
+    });
+    window.addEventListener("focus", function () { checarPagina(); });
+    setTimeout(checarPagina, 4000);
+    agendarPagina();
+    if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.addEventListener("controllerchange", function () { aplicarNovas(); });
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
