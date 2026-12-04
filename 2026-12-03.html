@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16081F">
+  <meta name="description" content="Boletim de notícias de Caetité e região, com crédito e link de cada fonte.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PixelNexo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>PixelNexo Notícias — Caetité e região, 3 de dezembro de 2026</title>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url("fonts/montserrat-800.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Newsreader";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/newsreader-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/sourcesans3-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/sourcesans3-400i.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/sourcesans3-600.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #16081F;
+      --bg-2: #1A1020;
+      --gold: #F5C518;
+      --gold-dim: rgba(245, 197, 24, 0.28);
+      --ink: #FFFFFF;
+      --body: #F3EEE4;
+      --muted: #C9C0B3;
+      --rule: rgba(245, 197, 24, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -5%, rgba(245, 197, 24, 0.08), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 38%, var(--bg) 100%);
+    }
+
+    .page {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: 1.25rem 1.15rem 2.5rem;
+    }
+
+    header.masthead {
+      padding: 0.15rem 0 1.15rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.35rem;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .share-btn {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      margin: 0;
+      /* cores do pixelnexo.com.br: --color-primary oklch(88% .17 98) = #F6D732, --color-primary-foreground oklch(18% .04 80) = #1B0F00 */
+      color: #1B0F00;
+      background: #F6D732;
+      border: 1px solid #F6D732;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: 600 0.92rem "Source Sans 3", sans-serif;
+    }
+    .masthead-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .share-btn[hidden] { display: none; }
+    .install-hint {
+      position: relative;
+      margin-top: 0.85rem;
+      padding: 0.85rem 2.6rem 0.85rem 0.95rem;
+      border: 1px solid #F6D732;
+      border-radius: 10px;
+      background: #1A1020;
+      color: #F3EEE4;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .install-hint[hidden] { display: none; }
+    .install-hint strong { color: #F6D732; }
+    .install-hint-close {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.35rem;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #F6D732;
+      font: 600 1.2rem "Source Sans 3", sans-serif;
+      cursor: pointer;
+    }
+    .install-hint-close:focus-visible { outline: 2px solid #F0D862; outline-offset: 2px; }
+    .share-btn svg { width: 22px; height: 22px; display: block; }
+    .share-btn .share-label { display: none; }
+    .share-btn:hover { filter: brightness(1.06); }
+    .share-btn:focus-visible {
+      outline: 2px solid #F0D862;
+      outline-offset: 2px;
+    }
+
+    .mark {
+      flex: 0 0 auto;
+      width: 72px;
+      height: 44px;
+      display: block;
+    }
+
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.82;
+      letter-spacing: -0.04em;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 1.55rem;
+    }
+
+    .wordmark .pixel { color: var(--ink); }
+    .wordmark .nexo { color: var(--gold); }
+
+    .section-name {
+      margin-left: 0.15rem;
+      padding-left: 0.7rem;
+      border-left: 1px solid var(--rule);
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+    h2, .item p, .colophon { overflow-wrap: anywhere; word-break: normal; }
+    .page {
+      padding-left: max(1.15rem, env(safe-area-inset-left));
+      padding-right: max(1.15rem, env(safe-area-inset-right));
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+    }
+    @media (max-width: 359px) {
+      .section-name { border-left: 0; padding-left: 0; margin-left: 0; flex-basis: 100%; }
+      .wordmark { font-size: 1.35rem; }
+      h2 { font-size: 1.25rem; }
+    }
+
+    .dateline {
+      margin-top: 0.95rem;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    article.item {
+      padding: 1.2rem 0 1.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    article.item:last-of-type {
+      border-bottom: 0;
+    }
+
+    .item p.when {
+      display: inline-block;
+      margin-bottom: 0.4rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.38rem;
+      line-height: 1.22;
+      color: var(--ink);
+      text-wrap: balance;
+      margin-bottom: 0.55rem;
+    }
+
+    .item p {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--body);
+    }
+
+    .item p + p { margin-top: 0.55rem; }
+
+    /* Foto de notícia da Redação PixelNexo (icons/fotos/AAAA-MM-DD-nome.webp) */
+    .item figure.foto { margin: 0.2rem 0 0.8rem; }
+    .item figure.foto img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--rule);
+    }
+    /* Vídeo da Redação: mesmo espaço da foto (3:2), toca dentro da página */
+    .item figure.foto video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #000;
+    }
+    .item figure.foto figcaption {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .item p.source {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .source a {
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .source a:hover,
+    .source a:focus-visible {
+      color: #ffe36a;
+    }
+
+    footer.colophon {
+      margin-top: 0.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 720px) {
+      .page {
+        width: min(740px, 100%);
+        padding: 2.25rem max(1.75rem, env(safe-area-inset-right)) 3.25rem max(1.75rem, env(safe-area-inset-left));
+      }
+
+      .mark {
+        width: 88px;
+        height: 54px;
+      }
+
+      .wordmark { font-size: 2rem; }
+      .section-name { font-size: 1.7rem; padding-left: 0.9rem; }
+      .share-btn {
+        width: auto;
+        height: auto;
+        padding: 0.4rem 1rem;
+        gap: 0.4rem;
+      }
+      .share-btn .share-label { display: inline; }
+      .dateline { font-size: 1rem; margin-top: 1.15rem; }
+
+      article.item { padding: 1.45rem 0 1.5rem; }
+
+      h2 { font-size: 1.7rem; margin-bottom: 0.65rem; }
+      .item p { font-size: 1.08rem; line-height: 1.58; }
+    }
+    @media (max-width: 719px) {
+      .item p.source { font-size: 0.95rem; line-height: 1.9; }
+      .source a {
+        display: inline-block;
+        padding: 0.35rem 0.15rem;
+        min-height: 44px;
+        line-height: 1.9;
+      }
+    }
+    .listen-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.9rem; }
+    .listen-btn {
+      font: 600 0.92rem "Source Sans 3", sans-serif;
+      color: var(--gold); background: transparent;
+      border: 1px solid var(--rule); border-radius: 999px;
+      min-height: 44px; padding: 0.4rem 1rem; cursor: pointer;
+      display:inline-flex; align-items:center; gap:0.4rem;
+    }
+    .listen-btn:hover, .listen-btn:focus-visible { border-color: var(--gold); background: rgba(245,197,24,0.08); outline:none; }
+    .listen-btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .listen-btn[hidden] { display:none; }
+    .item .listen-btn { margin-top: 0.6rem; min-height: 44px; padding: 0.35rem 0.95rem; font-size: 0.88rem; }
+    .no-tts .listen-bar, .no-tts .item .listen-btn { display:none; }
+    article.item.listening h2 { color: var(--gold); }
+
+    /* Avisos no celular (Web Push) das edições das 7h e das 14h */
+    .avisos-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem; }
+    .avisos-bar[hidden], .avisos-msg[hidden] { display:none; }
+    .avisos-msg { flex-basis:100%; font-size:0.9rem; line-height:1.45; color: var(--muted); }
+    .avisos-msg strong { color: var(--gold); }
+
+    /* Curtiu / não curtiu (votos no Supabase, projeto pixelnexo-noticias) */
+    .votos { display:inline-flex; gap:0.4rem; margin:0.6rem 0 0; vertical-align:middle; }
+    .item .listen-btn + .votos { margin-left:0.4rem; }
+    .voto-btn {
+      font: 600 0.88rem "Source Sans 3", sans-serif;
+      color: var(--body); background: transparent;
+      border: 1px solid var(--rule); border-radius: 999px;
+      min-height: 44px; min-width: 44px; padding: 0.35rem 0.8rem; cursor: pointer;
+      display:inline-flex; align-items:center; gap:0.35rem;
+    }
+    .voto-btn:hover, .voto-btn:focus-visible { border-color: var(--gold); background: rgba(245,197,24,0.08); outline:none; }
+    .voto-btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .voto-btn .n:empty { display:none; }
+
+    /* Contato WhatsApp da PixelNexo no fim da página */
+    .contato {
+      margin-top: 1.5rem;
+      padding: 1.25rem 0 0.5rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .contato p { margin-bottom: 0.7rem; }
+    .zap-btn {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      min-height: 48px; padding: 0.5rem 1.25rem;
+      font: 700 1rem "Source Sans 3", sans-serif;
+      color: #1B0F00; background: #F6D732; border-radius: 999px;
+      text-decoration: none;
+    }
+    .zap-btn:hover, .zap-btn:focus-visible { filter: brightness(1.06); outline: 2px solid #F6D732; outline-offset: 3px; }
+    .zap-btn svg { width: 22px; height: 22px; flex: none; }
+
+    /* Duas edições por dia + arquivo de dias */
+    section.edition { margin: 0; }
+    .edition-head {
+      margin: 0.1rem 0 0;
+      padding: 1.05rem 0 0.45rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--rule);
+    }
+    .archive-nav {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+    .archive-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: flex-end;
+    }
+    .voltar-btn, .hoje-btn {
+      /* cores do pixelnexo.com.br: #F6D732 e #1B0F00 */
+      font: 600 0.95rem "Source Sans 3", sans-serif;
+      color: #1B0F00;
+      background: #F6D732;
+      border: 1px solid #F6D732;
+      border-radius: 999px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.4rem 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .hoje-btn[hidden] { display: none; }
+    .voltar-btn:hover, .hoje-btn:hover { filter: brightness(1.06); }
+    .voltar-btn:focus-visible, .hoje-btn:focus-visible { outline: 2px solid #F0D862; outline-offset: 2px; }
+    .voltar-btn[aria-disabled="true"] {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--rule);
+      pointer-events: none;
+      cursor: default;
+    }
+    .date-picker { display: flex; flex-direction: column; gap: 0.35rem; flex: 1 1 14rem; min-width: 12rem; }
+    .date-picker label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .date-picker select {
+      min-height: 44px;
+      width: 100%;
+      background: #1A1020;
+      color: #F3EEE4;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font: 600 1rem "Source Sans 3", sans-serif;
+    }
+    .date-picker select:focus-visible { outline: 2px solid #F6D732; outline-offset: 2px; }
+    @media (min-width: 720px) {
+      .edition-head { font-size: 0.85rem; padding-top: 1.25rem; }
+    }
+  </style>
+</head>
+<body data-dia="2026-12-03">
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 88 54" role="img" aria-label="PixelNexo">
+          <g fill="none" stroke="#F5C518" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="27,6 40.2,13.6 40.2,28.8 27,36.4 13.8,28.8 13.8,13.6"/>
+            <line x1="27" y1="6" x2="27" y2="36.4"/>
+            <line x1="13.8" y1="13.6" x2="40.2" y2="28.8"/>
+            <line x1="40.2" y1="13.6" x2="13.8" y2="28.8"/>
+          </g>
+          <g fill="#F5C518">
+            <circle cx="27" cy="6" r="2.15"/>
+            <circle cx="40.2" cy="13.6" r="2.15"/>
+            <circle cx="40.2" cy="28.8" r="2.15"/>
+            <circle cx="27" cy="36.4" r="2.15"/>
+            <circle cx="13.8" cy="28.8" r="2.15"/>
+            <circle cx="13.8" cy="13.6" r="2.15"/>
+            <circle cx="27" cy="21.2" r="2.55"/>
+            <rect x="50" y="10" width="5" height="5"/>
+            <rect x="56.5" y="10" width="5" height="5"/>
+            <rect x="50" y="16.5" width="5" height="5"/>
+            <rect x="56.5" y="16.5" width="5" height="5"/>
+            <rect x="63" y="16.5" width="5" height="5"/>
+            <rect x="56.5" y="23" width="5" height="5"/>
+            <rect x="63" y="23" width="5" height="5"/>
+            <rect x="63" y="29.5" width="5" height="5"/>
+          </g>
+        </svg>
+        <div class="wordmark">
+          <span class="pixel">Pixel</span>
+          <span class="nexo">Nexo</span>
+        </div>
+        <span class="section-name">Notícias</span>
+      </div>
+        <div class="masthead-actions">
+        <button type="button" class="share-btn install-btn" id="install-noticias" aria-label="Instalar o app" title="Instalar o app" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v10.8"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.2 10.7 12 14.4l3.8-3.7"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 16.5v2a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-2"/>
+          </svg>
+          <span class="share-label">Instalar</span>
+        </button>
+        <button type="button" class="share-btn" id="share-noticias" aria-label="Compartilhar" title="Compartilhar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2v11.3"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.4 6.6 12 3.2l3.6 3.4"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.2 11.2v7.3A1.7 1.7 0 0 0 7.9 20.2h8.2a1.7 1.7 0 0 0 1.7-1.7v-7.3"/>
+          </svg>
+          <span class="share-label">Compartilhar</span>
+        </button>
+        </div>
+      </div>
+      <div class="install-hint" id="install-hint" role="status" hidden>
+        <span id="install-hint-text"></span>
+        <button type="button" class="install-hint-close" id="install-hint-close" aria-label="Fechar">×</button>
+      </div>
+      <p class="dateline">Caetité e região — quinta-feira, 3 de dezembro de 2026</p>
+      <div class="listen-bar" role="group" aria-label="Ouvir o boletim">
+        <button type="button" class="listen-btn" id="listen-all" aria-pressed="false">▶ Ouvir o boletim</button>
+        <button type="button" class="listen-btn" id="listen-pause" hidden>❚❚ Pausar</button>
+        <button type="button" class="listen-btn" id="listen-stop" hidden>■ Parar</button>
+      </div>
+      <div class="avisos-bar" id="avisos-bar" hidden>
+        <button type="button" class="listen-btn" id="avisos-btn" aria-pressed="false">🔔 Receber avisos</button>
+        <p class="avisos-msg" id="avisos-msg" role="status" hidden></p>
+      </div>
+    </header>
+
+    <main>
+      <section class="edition" id="edicao-extra-2109" aria-labelledby="titulo-edicao-extra-2109">
+        <h3 class="edition-head" id="titulo-edicao-extra-2109">Atualização das 21:09</h3>
+      <article class="item">
+        <h2>Polícia prende dois homens em Livramento durante investigação de estelionato</h2>
+        <p>A Polícia Civil prendeu dois homens em Livramento de Nossa Senhora nesta quinta-feira (3), durante o cumprimento de mandados de busca e apreensão de uma investigação sobre estelionato, apropriação indébita e falsificação de documento público, com fatos apurados em Paramirim. Segundo a polícia, foram apreendidos R$ 18,8 mil em espécie, uma pistola calibre 9 milímetros, dois carregadores e 34 munições, além de cheques e uma máquina de cartão. A ação foi feita pela Delegacia Territorial de Paramirim, com apoio da de Livramento de Nossa Senhora, ambas ligadas à 20ª Coorpin, de Brumado. Os dois homens foram levados à delegacia e permanecem à disposição da Justiça.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/livramentodenossasenhora/policia-civil-prende-dois-homens-em-livramento-durante-investigacao-de-estelionato-apreende-r-18-8-mil-pistola-9-mm-e-34-municoes">Agora Sudoeste</a></p>
+      </article>
+      <article class="item">
+        <h2>Coletor de lixo se fere com seringa descartada de forma incorreta em Livramento</h2>
+        <p>Um trabalhador de uma empresa de coleta de lixo que atua em Livramento de Nossa Senhora se feriu na perna com a agulha de uma seringa descartada de forma incorreta, enquanto manuseava um saco de lixo nas imediações da Rua Hildebrando Xavier da Silva, no Centro. Segundo a Rádio 88 FM, o trabalhador foi levado à UPA 24h, onde aguardava exames no momento da publicação da matéria. O caso reforça a orientação para que agulhas e outros perfurocortantes sejam descartados em recipientes rígidos e entregues em UBS ou farmácias.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/livramento/seringa-descartada-de-forma-incorreta-fere-trabalhador-de-empresa-de-coleta-em-livramento">Rádio 88 FM</a></p>
+      </article>
+      <article class="item">
+        <h2>Homem é preso dentro de escola em Lagoa Real por descumprir medidas protetivas</h2>
+        <p>A Polícia Civil prendeu um homem de 45 anos dentro de uma escola municipal em Lagoa Real, onde ele trabalhava, na manhã de quarta-feira (2), em cumprimento a mandado de prisão preventiva expedido pela Vara Criminal da Comarca de Caetité. Segundo a investigação, ele é suspeito de descumprir repetidamente medidas protetivas de urgência que o afastavam da ex-companheira, situação prevista na Lei Maria da Penha. Ele foi levado à Delegacia Territorial de Guanambi e permanece à disposição da Justiça.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/regiao/homem-e-preso-dentro-de-escola-em-lagoa-real-por-descumprir-medidas-protetivas">Rádio 88 FM</a></p>
+      </article>
+      <article class="item">
+        <h2>Investigado por roubo em Caetité é preso em São Paulo</h2>
+        <p>Um homem de 30 anos, foragido da Justiça baiana, foi preso em São José do Rio Preto (SP), na segunda-feira (30 de novembro), em cumprimento a mandado de prisão preventiva. Segundo a Polícia Civil, ele é investigado por participar de um roubo ocorrido em janeiro de 2020, no centro de Caetité, quando uma pessoa teve uma corrente de ouro roubada mediante violência e grave ameaça. Ele havia sido preso em flagrante na época, mas passou a responder ao processo em liberdade e não foi mais localizado. A prisão aconteceu após troca de informações entre as polícias civis da Bahia e de São Paulo, e integra as operações Sem Refúgio e Malhas da Lei, da 22ª Coorpin, de Guanambi. Ele está à disposição da Justiça.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/regiao/investigado-por-roubo-em-caetite-e-preso-em-sao-paulo">Rádio 88 FM</a></p>
+      </article>
+      </section>
+      <section class="edition" id="edicao-extra-1803" aria-labelledby="titulo-edicao-extra-1803">
+        <h3 class="edition-head" id="titulo-edicao-extra-1803">Atualização das 18:03</h3>
+      <article class="item">
+        <h2>Polícia identifica adolescentes após pichações em banheiro da Feira Velha, em Caetité</h2>
+        <p>Três adolescentes foram identificados pela Polícia Militar depois de pichações nas paredes de um banheiro público da Praça Rodrigues Lima, conhecida como Feira Velha, em Caetité. Segundo a corporação, as inscrições, feitas com tinta spray vermelha, tinham referências a grupos criminosos, e o caso ganhou repercussão nas redes sociais. Os jovens foram localizados com o apoio do sistema de videomonitoramento da região e disseram à polícia que não têm ligação com organizações criminosas. Os responsáveis foram acionados.</p>
+        <p class="source">Fonte: <a href="https://www.sudoestebahia.com/noticias/caetite/adolescentes-sao-identificados-apos-pichacoes-em-banheiro-publico-de-caetite">Sudoeste Bahia</a></p>
+      </article>
+      </section>
+      <section class="edition" id="edicao-extra-1735" aria-labelledby="titulo-edicao-extra-1735">
+        <h3 class="edition-head" id="titulo-edicao-extra-1735">Atualização das 17:35</h3>
+      <article class="item">
+        <h2>TCM recomenda aprovação das contas da prefeita de Livramento de Nossa Senhora</h2>
+        <p>O Tribunal de Contas dos Municípios da Bahia recomendou à Câmara de Vereadores de Livramento de Nossa Senhora a aprovação, com ressalvas, das contas de 2025 da prefeita Joanina Sampaio. O relator, conselheiro Nelson Pellegrino, não aplicou multa, por considerar as ressalvas de pouca relevância. Segundo o parecer, os gastos com pessoal ficaram em 45,87% da receita corrente líquida, dentro do limite de 54%, e os investimentos em educação, saúde e Fundeb superaram os mínimos exigidos por lei. Da decisão ainda cabe recurso.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/livramentodenossasenhora/tcm-recomenda-aprovacao-das-contas-da-prefeita-joanina-sampaio-em-livramento-de-nossa-senhora">Agora Sudoeste</a></p>
+      </article>
+      <article class="item">
+        <h2>Brumado vai reformar a Praça Coronel Zeca Leite com R$ 10 milhões</h2>
+        <p>O prefeito de Brumado, Fabrício Abrantes, anunciou uma reforma ampla da Praça Coronel Zeca Leite, conhecida como Praça da Prefeitura, que não recebe uma revitalização de grande porte há anos. A obra será paga com uma emenda parlamentar de R$ 10 milhões do deputado federal eleito Manuel Rocha, com liberação prevista para 2027. O projeto ainda deve ser apresentado à população antes do início das obras.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/brumado/prefeito-fabricio-abrantes-anuncia-reforma-da-praca-coronel-zeca-leite-com-investimento-de-r-10-milhoes-em-brumado">Agora Sudoeste</a></p>
+      </article>
+      <article class="item">
+        <h2>Gincana cultural de colégio em Livramento arrecada três toneladas e meia de alimentos</h2>
+        <p>A 11ª Gincana Cultural do Colégio de Tempo Integral João Vilas Boas, em Livramento de Nossa Senhora, superou a meta e reuniu cerca de três toneladas e meia de alimentos não perecíveis. As doações serão destinadas a famílias em situação de vulnerabilidade social da cidade e da região. A direção do colégio agradeceu a participação de alunos, professores, famílias e da comunidade.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/livramento/11a-gincana-cultural-do-colegio-de-tempo-integral-joao-vilas-boas-arrecada-tres-toneladas-e-meia-de-alimentos">Rádio 88 FM</a></p>
+      </article>
+      <article class="item">
+        <h2>Eleição de 1996 decidida por 143 votos em Guanambi vira documentário 30 anos depois</h2>
+        <p>A produtora Casa di Taipa está preparando um documentário sobre a eleição municipal de 1996 em Guanambi, decidida por apenas 143 votos entre os grupos políticos conhecidos como Jacus e Carcarás. A direção é de Léo Dias, com codireção de Pepe Donato, e o filme reúne depoimentos de ex-candidatos, coordenadores de campanha e jornalistas da época, além de imagens de arquivo e recortes de jornais. O lançamento está previsto para uma sessão aberta à comunidade, ainda sem data marcada, com distribuição posterior em plataformas digitais.</p>
+        <p class="source">Fonte: <a href="https://www.acheisudoeste.com.br/noticias/guanambi/eleicao-decidida-por-143-votos-em-guanambi-vira-documentario-apos-30-anos">Achei Sudoeste</a></p>
+      </article>
+      <article class="item">
+        <h2>Câmara de Brumado convoca sessão extra para votar orçamento de 2027 e plano de mobilidade</h2>
+        <p>O presidente da Câmara de Vereadores de Brumado, Rubens Araújo, convocou uma sessão extraordinária para votar o orçamento do município para 2027, que prevê mais de R$ 500 milhões, e o novo Plano de Mobilidade Urbana. Segundo ele, a liberação de emendas parlamentares para o município depende da aprovação dos dois projetos. A data da sessão ainda não foi divulgada.</p>
+        <p class="source">Fonte: <a href="https://www.acheisudoeste.com.br/noticias/brumado/sessao-extraordinaria-vai-votar-orcamento-de-2027-e-plano-urbanistico-em-brumado">Achei Sudoeste</a></p>
+      </article>
+      </section>
+      <section class="edition" id="edicao-14h" aria-labelledby="titulo-edicao-14h">
+        <h3 class="edition-head" id="titulo-edicao-14h">Edição das 14h</h3>
+      <article class="item">
+        <h2>Guanambi vai construir mais 50 casas populares para famílias de baixa renda</h2>
+        <p>O prefeito de Guanambi, Nal Azevedo, anunciou a construção de mais 50 casas populares na cidade, em parceria com o Governo do Estado. O projeto, que soma mais de R$ 6 milhões e já tem R$ 1,2 milhão disponível em conta, está na fase de licitação e deve começar em breve. As moradias, térreas, ficarão perto do residencial do Minha Casa, Minha Vida já concluído, entre os bairros Floresta e Morada Nova. Segundo o prefeito, o convênio foi viabilizado a partir de pedidos da vereadora Lília e da deputada estadual Ivana Bastos, e a Secretaria de Assistência Social já tem um cadastro de famílias que não foram atendidas no último residencial e podem ser beneficiadas.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/prefeito-de-guanambi-anuncia-construcao-de-mais-50-residencias-populares-para-familias-do-municipio/">HR Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Brumado reinaugura UBS de Itaquaraí no sábado</h2>
+        <p>A Prefeitura de Brumado reinaugura neste sábado (5), às 9h, a Unidade Básica de Saúde Juvêncio Souza Lima, na comunidade de Itaquaraí, depois de obras de melhoria no prédio. A gestão do prefeito Fabrício Abrantes diz que a unidade volta a funcionar em espaço renovado, com mais conforto e melhores condições de atendimento, e convida moradores de Itaquaraí e da região para conhecer as novas instalações.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/brumado/prefeitura-de-brumado-reinaugura-ubs-juvencio-souza-lima-neste-sabado-em-itaquarai">Agora Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Equipe de pickleball de Brumado conquista ouro, prata e bronze em campeonato nacional</h2>
+        <p>Atletas de Brumado conquistaram medalhas de ouro, prata e bronze no Bahia Open de pickleball, disputado de 27 a 29 de novembro em Porto Seguro. Lúcio Cruz foi campeão de duplas mistas, com um parceiro de Minas Gerais; Paulo Esdras e Artur Carvalho ficaram com a prata em duplas masculinas intermediárias e na categoria 40+; e o juvenil Guilherme Carvalho venceu a categoria simples iniciante. O esporte chegou a Brumado em 2022 e hoje tem aulas introdutórias gratuitas nas quadras do Fadesb e do Cetib, abertas a jovens, adultos e pessoas com mais de 50 anos.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/brumado/equipe-brumadense-de-pickleball-se-destaca-no-campeonato-nacional-em-porto-seguro-no-ultimo-fim-de-semana">Agora Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 1º de dezembro</p>
+        <h2>Câmara de Guanambi aprova requerimento para cobrar explicações da Coelba sobre falta de energia</h2>
+        <p>A Câmara de Vereadores de Guanambi aprovou, em sessão de terça-feira (1º), o Requerimento nº 020/2026, dos vereadores Fabrício Lopes, Paulo Costa e Eponina Gomes, que pede a presença de um representante da Neoenergia Coelba para explicar as oscilações e interrupções de energia que atingem moradores, comerciantes e prestadores de serviços no município. Na mesma sessão, os vereadores cobraram da Embasa mais rapidez nas novas ligações de água, pediram manutenção de estradas vicinais e da Avenida Antonieta Pimentel, solicitaram a construção do Parque da Queijada e reforço do DNIT na via que liga a BR-030 ao distrito de Morrinhos. O presidente da Liga Desportiva de Guanambi também usou a Tribuna Livre para anunciar a 4ª Copa Regional de Base, marcada para 13 a 17 de janeiro de 2027, no Estádio Dois de Julho.</p>
+        <p class="source">Fonte: <a href="https://www.iguanambi.com.br/noticias/2026/12/01/camara-de-guanambi-aprova-requerimento-para-cobrar-esclarecimentos-da-coelba/">iGuanambi</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 1º de dezembro</p>
+        <h2>Moradores de Rio de Contas reclamam de falta de água e cobram a Embasa</h2>
+        <p>Moradores dos bairros Sossego 2, Vermelhão e Sacavém, em Rio de Contas, relataram à Rádio 88 FM que ficaram até dois dias sem água nas torneiras. As reclamações chegaram durante o Jornal da 88 de terça-feira (1º), e os moradores cobram da Embasa uma solução e um prazo para a normalização do abastecimento nesses bairros.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/rio-de-contas/moradores-de-bairros-de-rio-de-contas-reclamam-de-falta-de-agua-e-cobram-providencias-da-embasa">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 1º de dezembro</p>
+        <h2>Urandi realiza 8ª Conferência Municipal de Saúde e destaca avanços no atendimento</h2>
+        <p>A Secretaria Municipal de Saúde de Urandi realizou, em 27 de novembro, a 8ª Conferência Municipal de Saúde, na Câmara de Vereadores, com o tema "Saúde, Democracia, Soberania e SUS: cuidar do povo é cuidar do Brasil". A prefeitura destacou que o município oferece 28 especialidades médicas e oito tipos de procedimentos cirúrgicos, e que, segundo indicadores do segundo quadrimestre de 2026, Urandi ficou em primeiro lugar no ranking regional de saúde e em segundo lugar no Sudoeste da Bahia. A conferência também ouviu usuários do SUS sobre necessidades e propostas de melhoria.</p>
+        <p class="source">Fonte: <a href="https://www.iguanambi.com.br/noticias/2026/12/01/prefeitura-de-urandi-realiza-conferencia-municipal-de-saude-e-destaca-avancos-nos-atendimentos-a-populacao/">iGuanambi</a></p>
+      </article>
+      </section>
+
+      <section class="edition" id="edicao-extra-1130" aria-labelledby="titulo-edicao-extra-1130">
+        <h3 class="edition-head" id="titulo-edicao-extra-1130">Atualização das 11:30</h3>
+      <article class="item">
+        <h2>Falta de energia interrompe abastecimento de água em Caetité, Lagoa Real e distritos da região</h2>
+        <p>A Embasa informou que o fornecimento de água está interrompido em Caetité, Lagoa Real e nos distritos de Maniaçu, Ibitira (Rio do Antônio) e Morrinhos (Guanambi). Segundo comunicado da empresa, a causa foi uma falha no fornecimento de energia elétrica nas estações elevatórias que mantêm o sistema funcionando, e a Neoenergia Coelba já foi acionada. A Embasa diz que a retomada será gradual, porque as tubulações precisam ser enchidas e pressurizadas de novo até chegar a todas as localidades, e orienta que os moradores usem com economia a água já armazenada em caixas e reservatórios. Dúvidas podem ser tiradas pelo telefone 0800 0555 195, do atendimento da empresa.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/embasa-informa-interrupcao-no-abastecimento-de-agua-em-caetite-lagoa-real-e-distritos-da-regiao/">HR Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Projeto Renascente, de Caetité, ganha reconhecimento nacional da Agência Nacional de Águas</h2>
+        <p>O Projeto Renascente, da Secretaria Municipal de Meio Ambiente e Limpeza Pública de Caetité, foi reconhecido pelo Programa Produtor de Água da Agência Nacional de Águas e Saneamento Básico (ANA) e passa a integrar as iniciativas de destaque nacional em conservação de recursos hídricos. Criado em 2023, o projeto atua na zona rural do município para proteger e recuperar nascentes, preservar áreas ambientalmente estratégicas e incentivar práticas sustentáveis de conservação do solo e da água, com a participação de produtores rurais. Até agora já diagnosticou mais de 89 nascentes, construiu mais de 800 barraginhas e fez ações de cercamento, recuperação de áreas de preservação permanente e construção de paliçadas. O reconhecimento deve ampliar a visibilidade do trabalho e abrir espaço para capacitação e novas parcerias institucionais.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/projeto-renascente-de-caetite-recebe-reconhecimento-nacional-da-agencia-nacional-de-aguas/">HR Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Guanambi investe R$ 7 milhões em duas creches novas, com 376 vagas</h2>
+        <p>A Prefeitura de Guanambi, pela Secretaria Municipal de Educação, está construindo duas creches novas para ampliar a oferta de educação infantil na cidade. No bairro Alto Caiçara, a Creche Municipal Professor Joaquim Alves Brito está na fase final da obra, com investimento de R$ 3,56 milhões em parceria com o Governo Federal; a unidade, padrão do MEC, terá 1.514 m², dez salas de aula em dois blocos e capacidade para 188 crianças em período integral. No distrito de Ceraíma, no Núcleo, a segunda creche está em fase final de licitação, com R$ 3,48 milhões de recursos do Novo PAC e contrapartida municipal de R$ 35,5 mil; a unidade, padrão do FNDE, terá 1.575 m² e vai atender crianças de 0 a 5 anos e 11 meses, com até 188 vagas em período integral ou em dois turnos. Juntas, as duas obras somam cerca de R$ 7 milhões e 376 vagas.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/investimento-de-r-7-milhoes-em-duas-novas-creches-ampliarao-a-oferta-de-376-vagas-em-guanambi/">HR Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Carlito Anacleto é eleito presidente da Câmara de Candiba após 29 anos</h2>
+        <p>O vereador Carlito Anacleto Rodrigues (PSD) foi eleito presidente da Câmara Municipal de Candiba para o biênio 2027-2028, em reunião extraordinária na sexta-feira (27). Ele já tinha presidido a Casa no biênio 1997-1998 e volta ao cargo quase três décadas depois. A chapa foi eleita com votos contrários da vereadora Eliane Moreira e do vereador Ismael Andrade; o vereador Noélio Bebé não compareceu à sessão. A nova Mesa Diretora terá ainda Aleci Moura Silva na vice-presidência, Manoel Messias da Silva na primeira secretaria e Laudelino Rodrigues da Silva na segunda secretaria. Eles assumem em janeiro, com mandato até dezembro de 2028; até lá, a Mesa atual, presidida por Aleci Moura Silva, continua no comando da Câmara.</p>
+        <p class="source">Fonte: <a href="https://www.iguanambi.com.br/noticias/2026/12/01/carlito-anacleto-e-eleito-presidente-da-camara-de-candiba-para-o-bienio-2027-2028-e-retorna-ao-cargo-apos-29-anos/">iGuanambi</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Brumado abre programação de Natal com trem iluminado e apresentações nas praças</h2>
+        <p>A Prefeitura de Brumado abriu nesta quinta-feira (3) a programação do Natal Encantado, com shows, corais e apresentações culturais gratuitas em praças da cidade até 19 de dezembro, organizadas pelas secretarias de Educação e de Cultura, Esporte e Lazer. A abertura, às 19h30, começou no Memorial, ao lado dos Correios, com apresentação de alunos da Escola Idalina e o acendimento da iluminação, seguida de cortejo até a Praça da Matriz. A programação continua no sábado (5), na Praça da Prefeitura; no dia 11, na Praça da Matriz; e no dia 13, de novo na Praça da Prefeitura, com teatro, corais e orquestras de escolas da rede municipal. O encerramento, em 19 de dezembro, na Praça Solon Milton Castro, atrás do Mercado de Artes, terá a chegada do Trem Natalino da VLI, com casinha do Papai Noel e o espetáculo infantil "Pareolhescute".</p>
+        <p class="source">Fonte: <a href="https://www.acheisudoeste.com.br/noticias/brumado/brumado-inicia-calendario-de-natal-e-tera-chegada-de-trem-iluminado">Achei Sudoeste</a></p>
+      </article>
+      </section>
+
+      <section class="edition" id="edicao-7h" aria-labelledby="titulo-edicao-7h">
+        <h3 class="edition-head" id="titulo-edicao-7h">Edição das 7h</h3>
+      <article class="item">
+        <h2>Guanambi abre licitação para novos semáforos na cidade</h2>
+        <p>A Prefeitura de Guanambi lançou processo licitatório, na modalidade Registro de Preços, para instalar novos semáforos e modernizar os 14 cruzamentos que já têm sinalização na cidade. O valor de referência é de R$ 3,38 milhões, e o pregão eletrônico está marcado para 14 de dezembro, às 8h30, pelo site bnc.org.br. Um estudo de tráfego da Superintendência Municipal de Trânsito definiu dez pontos para os novos semáforos, entre eles a Praça do Feijão e a rotatória do Hospital Geral de Guanambi.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/prefeitura-de-guanambi-inicia-processo-licitatorio-para-implantacao-de-novos-semaforos-veja-locais-contemplados-no-estudo-de-trafego/">HR Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Saúde de Pindaí registra mais de 167 mil atendimentos na atenção básica em 2026</h2>
+        <p>Um balanço da Secretaria Municipal de Saúde de Pindaí, de janeiro a outubro deste ano, mostra 167.821 procedimentos nas unidades de atenção básica e 33.870 atendimentos no Hospital Municipal, entre eles 17.680 em clínica geral e 322 atendimentos cirúrgicos. No mesmo período, o município aplicou 10.869 doses de vacina e fez 28.065 visitas domiciliares de combate à dengue.</p>
+        <p class="source">Fonte: <a href="https://www.iguanambi.com.br/noticias/2026/12/03/saude-de-pindai-registra-mais-de-167-mil-procedimentos-na-atencao-basica-e-33-mil-atendimentos-no-hospital-municipal-em-2026/">iGuanambi</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Guanambi registra 45 casos de Covid-19 neste ano e secretário pede calma</h2>
+        <p>A Prefeitura de Guanambi contabilizou 45 casos de Covid-19 em 2026, 36 deles confirmados somente em novembro. O secretário de Saúde, Edmilson Júnior, disse que o município vive um aumento expressivo de casos, mas que não houve registro de quadro grave, internação ou óbito, e pediu à população que não entre em pânico. Ele recomendou o uso de máscara e cuidado redobrado com crianças, idosos e pessoas com comorbidades, e orientou que os moradores procurem os postos de saúde para atualizar a vacinação, já que um novo lote de doses deve chegar ao município entre os dias 10 e 11 de dezembro.</p>
+        <p class="source">Fonte: <a href="https://www.acheisudoeste.com.br/noticias/guanambi/guanambi-registra-45-casos-de-covid-19-e-secretario-tranquiliza-populacao">Achei Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Câmara de Pindaí aprova IPTU diferenciado para loteamentos</h2>
+        <p>Em sessão ordinária de terça-feira (1º), a Câmara de Vereadores de Pindaí aprovou o Projeto de Lei Complementar nº 12/2026, do Poder Executivo, que cria alíquota diferenciada de IPTU para loteamentos aprovados e registrados no município. Os vereadores também votaram, em primeira votação, uma proposta que revoga trechos da Lei Orgânica sobre o orçamento impositivo, mecanismo pelo qual os parlamentares indicam parte dos recursos do orçamento municipal para obras e investimentos.</p>
+        <p class="source">Fonte: <a href="https://www.iguanambi.com.br/noticias/2026/12/03/camara-de-pindai-aprova-projeto-sobre-iptu-e-vota-proposta-que-revoga-orcamento-impositivo/">iGuanambi</a></p>
+      </article>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      Os textos foram escritos com as nossas palavras, com o crédito e o link de cada fonte. As matérias originais não foram copiadas.
+    </footer>
+
+    <nav class="archive-nav" id="nav-arquivo" aria-label="Edições anteriores">
+      <div class="archive-nav-row">
+        <a class="voltar-btn" id="voltar" href="#" aria-disabled="true" tabindex="-1">Voltar</a>
+        <a class="hoje-btn" id="hoje-btn" href="./" hidden>Hoje</a>
+        <div class="date-picker">
+          <label for="seletor-datas">Ir para a data</label>
+          <select id="seletor-datas">
+            <option value="./" selected>1º de dezembro de 2026 (hoje)</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+
+    <aside class="contato" id="contato" aria-label="Contato">
+      <p>Tem uma notícia, sugestão ou correção? Fale com a PixelNexo.</p>
+      <a class="zap-btn" href="https://wa.me/5577981102138?text=Ol%C3%A1!%20Vim%20pelo%20PixelNexo%20Not%C3%ADcias." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1.9.4 1.8 1 2.6 1.1 1.6 2.5 2.9 4.2 3.7 1.6.6 2.2.7 2.9.6.6-.1 1.4-.6 1.6-1.2.2-.5.2-1 .1-1.1l-.6-.2z"/></svg>
+        WhatsApp (77) 98110-2138
+      </a>
+    </aside>
+  </div>
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll("article.item"));
+      var allBtn = document.getElementById("listen-all");
+      var pauseBtn = document.getElementById("listen-pause");
+      var stopBtn = document.getElementById("listen-stop");
+      var synth = window.speechSynthesis;
+      var hasSynth = !!(synth && window.SpeechSynthesisUtterance);
+      var canAudio = typeof Audio !== "undefined";
+      if (!canAudio && !hasSynth) { document.documentElement.classList.add("no-tts"); return; }
+
+      var voice = null, queue = [], chunks = [], current = null, run = 0, mode = null, speakTimer = null;
+      var engine = null; // "mp3" | "tts"
+      var cues = [];
+      var mp3All = null;
+      var mp3Item = items.map(function () { return null; });
+      var DIA = document.body.getAttribute("data-dia");
+      // MP3 só no index (hoje) e só se o cues.json for deste dia e deste número de notícias; senão voz do aparelho.
+      var audioOK = /\/(index\.html)?$/.test(location.pathname);
+
+      // Carimbo de versão nos endereços dos MP3: os nomes se repetem a cada edição e o navegador
+      // guarda MP3 por horas; sem o carimbo tocaria o áudio da edição anterior (notícia trocada).
+      // Vem do cues.json (sempre buscado novo); até ele chegar, usa a hora em que a página abriu.
+      var audioVer = "t" + Date.now();
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function withVer(src) { return src + "?v=" + encodeURIComponent(audioVer); }
+      function itemSrc(i) { return withVer("audio/item-" + pad(i + 1) + ".mp3"); }
+      function allSrc() { return withVer("audio/boletim.mp3"); }
+
+      var audio = null;
+      if (canAudio) {
+        audio = new Audio();
+        audio.preload = "metadata";
+        audio.setAttribute("playsinline", "true");
+        audio.setAttribute("webkit-playsinline", "true");
+      }
+
+      if (canAudio) {
+        fetch("audio/cues.json", { credentials: "same-origin", cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.items) cues = d.items;
+            if (d) audioOK = (!d.dia || d.dia === DIA) && (!d.itens || d.itens === items.length);
+            if (d) audioVer = d.versao || [d.dia, d.itens, d.total].join("-");
+          })
+          .catch(function () {});
+      }
+
+      function pickVoice() {
+        if (!hasSynth) return;
+        var v = synth.getVoices();
+        voice = v.filter(function (x) { return /^pt[-_]BR/i.test(x.lang); })[0]
+          || v.filter(function (x) { return /^pt/i.test(x.lang); })[0]
+          || null;
+      }
+      if (hasSynth) {
+        pickVoice();
+        if ("onvoiceschanged" in synth) synth.onvoiceschanged = pickVoice;
+      }
+
+      function textOf(a) {
+        var parts = [];
+        a.querySelectorAll("h2, p:not(.source):not(.when)").forEach(function (el) { parts.push(el.textContent.trim()); });
+        return parts.join(". ");
+      }
+      function splitText(t) {
+        var out = [], buf = "";
+        var bits = t.split(/(?<=[\.!?…])\s+|\n+/);
+        bits.forEach(function (b) {
+          b = b.trim();
+          if (!b) return;
+          if (buf && (buf + " " + b).length > 180) { out.push(buf); buf = b; }
+          else buf = buf ? buf + " " + b : b;
+        });
+        if (buf) out.push(buf);
+        return out;
+      }
+
+      items.forEach(function (a, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "listen-btn"; b.setAttribute("aria-pressed", "false");
+        b.textContent = "▶ Ouvir";
+        b.setAttribute("aria-label", "Ouvir: " + a.querySelector("h2").textContent);
+        b.addEventListener("click", function () {
+          if (mode === "item" && current === i && engine && !isPaused()) stop();
+          else startItem(i);
+        });
+        a.querySelector("p.source").after(b);
+        a._btn = b;
+      });
+
+      function isPaused() {
+        if (engine === "mp3" && audio) return audio.paused && mode !== null;
+        if (engine === "tts" && synth) return !!synth.paused;
+        return false;
+      }
+
+      function ui() {
+        var on = mode !== null;
+        pauseBtn.hidden = stopBtn.hidden = !on;
+        pauseBtn.textContent = isPaused() ? "▶ Continuar" : "❚❚ Pausar";
+        allBtn.setAttribute("aria-pressed", on && mode === "all" ? "true" : "false");
+        items.forEach(function (a, i) {
+          var here = current === i;
+          a.classList.toggle("listening", here);
+          a._btn.setAttribute("aria-pressed", here && mode === "item" ? "true" : "false");
+          a._btn.textContent = here && mode === "item" ? "■ Parar" : "▶ Ouvir";
+        });
+      }
+
+      function clearAudioHandlers() {
+        if (!audio) return;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.ontimeupdate = null;
+      }
+
+      function hushAudio() {
+        if (!audio) return;
+        clearAudioHandlers();
+        try { audio.pause(); } catch (e) {}
+        try { audio.currentTime = 0; } catch (e) {}
+      }
+
+      function hushTts() {
+        if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+        queue = []; chunks = [];
+        if (hasSynth) { try { synth.cancel(); } catch (e) {} }
+      }
+
+      function stop() {
+        run++;
+        hushTts();
+        hushAudio();
+        current = null; mode = null; engine = null;
+        ui();
+      }
+
+      function highlightFromTime() {
+        if (mode !== "all" || !cues.length || !audio) return;
+        var t = audio.currentTime;
+        var idx = null;
+        for (var i = 0; i < cues.length; i++) {
+          if (t >= cues[i].start && t < cues[i].end) { idx = cues[i].index; break; }
+        }
+        if (idx !== current) {
+          current = idx;
+          ui();
+          if (idx !== null) {
+            try { items[idx].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+          }
+        }
+      }
+
+      // Vídeo da Redação e Ouvir não tocam juntos: um pausa o outro.
+      var videos = Array.prototype.slice.call(document.querySelectorAll("article.item video"));
+      function pauseVideos() { videos.forEach(function (v) { try { v.pause(); } catch (e) {} }); }
+      videos.forEach(function (v) {
+        v.addEventListener("play", function () { if (mode !== null) stop(); });
+      });
+
+      function playMp3(src, m, itemIndex) {
+        var my = ++run;
+        pauseVideos();
+        hushTts();
+        clearAudioHandlers();
+        try { audio.pause(); } catch (e) {}
+        engine = "mp3";
+        mode = m;
+        current = (m === "item") ? itemIndex : null;
+        audio.onended = function () { if (run === my) stop(); };
+        audio.onerror = function () { if (run === my) fallbackTts(m, itemIndex); };
+        audio.ontimeupdate = function () { if (run === my) highlightFromTime(); };
+        audio.src = src;
+        var p = audio.play();
+        if (p && p.catch) {
+          p.catch(function () { if (run === my) fallbackTts(m, itemIndex); });
+        }
+        if (m === "item") {
+          try { items[itemIndex].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+        }
+        ui();
+      }
+
+      function fallbackTts(m, itemIndex) {
+        hushAudio();
+        if (!hasSynth) { stop(); return; }
+        var list = (m === "all") ? items.map(function (_, i) { return i; }) : [itemIndex];
+        startTts(list, m);
+      }
+
+      function speakNext(r) {
+        if (r !== run) return;
+        if (!chunks.length) {
+          if (!queue.length) { current = null; mode = null; engine = null; ui(); return; }
+          current = queue.shift();
+          chunks = splitText(textOf(items[current]));
+          try { items[current].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+        }
+        var u = new SpeechSynthesisUtterance(chunks.shift());
+        u.lang = "pt-BR";
+        if (voice) u.voice = voice;
+        u.rate = 1;
+        u.onend = function () { if (r === run) speakNext(r); };
+        u.onerror = function () { if (r === run) stop(); };
+        synth.speak(u);
+        ui();
+      }
+
+      function startTts(list, m) {
+        run++;
+        pauseVideos();
+        hushAudio();
+        if (speakTimer) clearTimeout(speakTimer);
+        if (hasSynth) { try { synth.cancel(); } catch (e) {} }
+        engine = "tts";
+        mode = m;
+        queue = list.slice();
+        chunks = [];
+        current = null;
+        speakTimer = setTimeout(function () { speakNext(run); }, 80);
+        ui();
+      }
+
+      function startAll() {
+        if (mode === "all" && engine) { stop(); return; }
+        if (canAudio && audioOK && mp3All !== false) playMp3(allSrc(), "all", 0);
+        else if (hasSynth) startTts(items.map(function (_, i) { return i; }), "all");
+      }
+
+      function startItem(i) {
+        if (canAudio && audioOK && mp3Item[i] !== false) playMp3(itemSrc(i), "item", i);
+        else if (hasSynth) startTts([i], "item");
+      }
+
+      allBtn.addEventListener("click", startAll);
+      pauseBtn.addEventListener("click", function () {
+        if (engine === "mp3" && audio) {
+          if (audio.paused) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            audio.pause();
+          }
+          ui();
+        } else if (engine === "tts" && hasSynth) {
+          if (synth.paused) synth.resume(); else synth.pause();
+          ui();
+        }
+      });
+      stopBtn.addEventListener("click", stop);
+      window.addEventListener("pagehide", stop);
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("share-noticias");
+      if (!btn) return;
+      var BASE_URL = "https://noticias.pixelnexo.com.br/";
+      var seg = location.pathname.split("/").pop();
+      var PAGE_URL = (!seg || seg === "index.html") ? BASE_URL : BASE_URL + seg;
+      var SHARE_TITLE = "PixelNexo Notícias";
+      var SHARE_TEXT = "Boletim de notícias de Caetité e região";
+      var WA_TEXT = SHARE_TITLE + " — " + SHARE_TEXT + "\n" + PAGE_URL;
+      function openWhatsApp() {
+        window.open("https://wa.me/?text=" + encodeURIComponent(WA_TEXT), "_blank", "noopener");
+      }
+      btn.addEventListener("click", function () {
+        if (navigator.share) {
+          navigator.share({
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: PAGE_URL
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            openWhatsApp();
+          });
+        } else {
+          openWhatsApp();
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var DIA = document.body.getAttribute("data-dia");
+      var voltar = document.getElementById("voltar");
+      var hojeBtn = document.getElementById("hoje-btn");
+      var sel = document.getElementById("seletor-datas");
+      if (!voltar || !sel) return;
+      voltar.addEventListener("click", function (e) {
+        if (voltar.getAttribute("aria-disabled") === "true") e.preventDefault();
+      });
+      sel.addEventListener("change", function () { if (sel.value) window.location.href = sel.value; });
+      fetch("edicoes.json", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.dias || !d.dias.length) return;
+          var dias = d.dias.slice().sort(function (a, b) { return a.id < b.id ? 1 : (a.id > b.id ? -1 : 0); });
+          var hoje = d.hoje;
+          function href(x) { return x.id === hoje ? "./" : x.url; }
+          sel.innerHTML = "";
+          dias.forEach(function (x) {
+            var o = document.createElement("option");
+            o.value = href(x);
+            o.textContent = x.rotulo + (x.id === hoje ? " (hoje)" : "");
+            if (x.id === DIA) o.selected = true;
+            sel.appendChild(o);
+          });
+          var prev = null;
+          for (var i = 0; i < dias.length; i++) { if (dias[i].id < DIA) { prev = dias[i]; break; } }
+          if (prev) {
+            voltar.setAttribute("href", href(prev));
+            voltar.removeAttribute("aria-disabled");
+            voltar.removeAttribute("tabindex");
+          } else {
+            voltar.setAttribute("href", "#");
+            voltar.setAttribute("aria-disabled", "true");
+            voltar.setAttribute("tabindex", "-1");
+          }
+          if (hojeBtn) hojeBtn.hidden = (DIA === hoje);
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <script>
+    (function () {
+      // Botão Instalar (PWA). Cores do pixelnexo.com.br, ao lado do Compartilhar.
+      var btn = document.getElementById("install-noticias");
+      var hint = document.getElementById("install-hint");
+      var hintText = document.getElementById("install-hint-text");
+      var hintClose = document.getElementById("install-hint-close");
+      if (!btn || !hint) return;
+      var deferred = null;
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      function installed() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) ||
+          window.navigator.standalone === true;
+      }
+      function hide() { btn.hidden = true; hint.hidden = true; }
+      if (installed()) { hide(); return; }
+      btn.hidden = false;
+      if (navigator.getInstalledRelatedApps) {
+        navigator.getInstalledRelatedApps().then(function (apps) { if (apps && apps.length) hide(); }).catch(function () {});
+      }
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferred = e;
+        btn.hidden = false;
+      });
+      window.addEventListener("appinstalled", function () { deferred = null; hide(); });
+      function showHint() {
+        if (isIOS) {
+          hintText.innerHTML = "No iPhone ou iPad: toque em <strong>Compartilhar</strong> (o quadrado com a seta) e depois em <strong>“Adicionar à Tela de Início”</strong>.";
+        } else {
+          hintText.innerHTML = "Use o menu do navegador (⋮ ou ☰) e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.";
+        }
+        hint.hidden = false;
+      }
+      btn.addEventListener("click", function () {
+        if (deferred) {
+          var ev = deferred;
+          deferred = null;
+          try {
+            var r = ev.prompt();
+            if (r && r.catch) r.catch(function () { deferred = ev; showHint(); });
+            if (ev.userChoice) {
+              ev.userChoice.then(function (c) { if (c && c.outcome === "accepted") hide(); }).catch(function () {});
+            }
+          } catch (err) {
+            deferred = ev;
+            showHint();
+          }
+        } else if (hint.hidden) {
+          showHint();
+        } else {
+          hint.hidden = true;
+        }
+      });
+      hintClose.addEventListener("click", function () { hint.hidden = true; });
+    })();
+  </script>
+  <script>
+    // Curtiu / não curtiu: contagem visível para todos. Votos no Supabase (projeto pixelnexo-noticias,
+    // funções pn_votar e pn_contagem). Sem dado pessoal: o aparelho é um código aleatório guardado no navegador.
+    (function () {
+      var API = "https://rgrdanwveyruexzsbbuz.supabase.co/rest/v1/rpc/";
+      var KEY = "sb_publishable_eig_La5yFbsHEzKYZzQN2w_v849TpzP";
+      var DIA = document.body.getAttribute("data-dia");
+      var arts = Array.prototype.slice.call(document.querySelectorAll("article.item"));
+      if (!DIA || !arts.length || !window.fetch) return;
+
+      function store(k, v) {
+        try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+        return null;
+      }
+      function novoId() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
+        });
+      }
+      var aparelho = store("pn-aparelho");
+      if (!/^[0-9a-f-]{36}$/.test(aparelho || "")) { aparelho = novoId(); store("pn-aparelho", aparelho); }
+
+      function slug(t) {
+        return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "") || "item";
+      }
+      function rpc(fn, body) {
+        return fetch(API + fn, {
+          method: "POST",
+          headers: { "apikey": KEY, "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+
+      var porItem = {};
+      arts.forEach(function (a) {
+        var h = a.querySelector("h2");
+        if (!h) return;
+        var id = slug(h.textContent);
+        var box = document.createElement("div");
+        box.className = "votos";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", "Você curtiu esta notícia?");
+        box.innerHTML =
+          '<button type="button" class="voto-btn" data-v="1" aria-pressed="false" aria-label="Curtiu">👍 <span class="n"></span></button>' +
+          '<button type="button" class="voto-btn" data-v="-1" aria-pressed="false" aria-label="Não curtiu">👎 <span class="n"></span></button>';
+        var anchor = a.querySelector(".listen-btn") || a.querySelector("p.source");
+        anchor.after(box);
+        var st = { id: id, up: 0, down: 0, meu: parseInt(store("pn-voto:" + DIA + ":" + id) || "0", 10) || 0, box: box, busy: false };
+        porItem[id] = st;
+        box.addEventListener("click", function (ev) {
+          var b = ev.target.closest(".voto-btn");
+          if (!b || st.busy) return;
+          var v = parseInt(b.getAttribute("data-v"), 10);
+          var novo = (st.meu === v) ? 0 : v;
+          var antes = { up: st.up, down: st.down, meu: st.meu };
+          // mostra na hora; confirma com o servidor
+          if (st.meu === 1) st.up--; if (st.meu === -1) st.down--;
+          if (novo === 1) st.up++; if (novo === -1) st.down++;
+          st.meu = novo; pinta(st);
+          st.busy = true;
+          rpc("pn_votar", { p_dia: DIA, p_item: id, p_aparelho: aparelho, p_voto: novo })
+            .then(function (d) {
+              var r = d && d[0];
+              if (r) { st.up = +r.up; st.down = +r.down; }
+              store("pn-voto:" + DIA + ":" + id, novo ? String(novo) : null);
+            })
+            .catch(function () { st.up = antes.up; st.down = antes.down; st.meu = antes.meu; })
+            .then(function () { st.busy = false; pinta(st); });
+        });
+        pinta(st);
+      });
+
+      function pinta(st) {
+        var bs = st.box.querySelectorAll(".voto-btn");
+        bs[0].setAttribute("aria-pressed", st.meu === 1 ? "true" : "false");
+        bs[1].setAttribute("aria-pressed", st.meu === -1 ? "true" : "false");
+        bs[0].querySelector(".n").textContent = st.up > 0 ? st.up : "";
+        bs[1].querySelector(".n").textContent = st.down > 0 ? st.down : "";
+        bs[0].setAttribute("aria-label", "Curtiu" + (st.up ? " (" + st.up + ")" : ""));
+        bs[1].setAttribute("aria-label", "Não curtiu" + (st.down ? " (" + st.down + ")" : ""));
+      }
+
+      rpc("pn_contagem", { p_dia: DIA }).then(function (rows) {
+        (rows || []).forEach(function (r) {
+          var st = porItem[r.item];
+          if (st) { st.up = +r.up; st.down = +r.down; pinta(st); }
+        });
+      }).catch(function () {});
+    })();
+  </script>
+  <script>
+    // Avisos no celular (Web Push): só nas edições das 7h e das 14h. Inscrições no Supabase (pn_push_inscrever / pn_push_sair).
+    (function () {
+      var bar = document.getElementById("avisos-bar");
+      var btn = document.getElementById("avisos-btn");
+      var msg = document.getElementById("avisos-msg");
+      if (!bar || !btn) return;
+      var API = "https://rgrdanwveyruexzsbbuz.supabase.co/rest/v1/rpc/";
+      var KEY = "sb_publishable_eig_La5yFbsHEzKYZzQN2w_v849TpzP";
+      var VAPID = "BDh4Ja9HM5freM77cPOcBCyrOg7J6Amxn2jGr9Bwi5z1i50cHhnLeXkk666L8QV9QvXhcD5wcyqbW684LmTCizk";
+
+      var ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var instalado = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      var suporta = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+
+      function dizer(html) { msg.innerHTML = html; msg.hidden = !html; }
+      function estado(ligado) {
+        btn.setAttribute("aria-pressed", ligado ? "true" : "false");
+        btn.textContent = ligado ? "🔔 Avisos ligados" : "🔔 Receber avisos";
+      }
+      function rpc(fn, body) {
+        return fetch(API + fn, { method: "POST", headers: { "apikey": KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+      function chave(b64) {
+        var p = "=".repeat((4 - b64.length % 4) % 4);
+        var raw = atob((b64 + p).replace(/-/g, "+").replace(/_/g, "/"));
+        var out = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+      function salvar(sub) {
+        var j = sub.toJSON();
+        return rpc("pn_push_inscrever", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+      }
+
+      if (ios && !instalado) {
+        bar.hidden = false;
+        btn.addEventListener("click", function () {
+          dizer("No iPhone, os avisos funcionam no app instalado: toque em <strong>Compartilhar</strong> e em <strong>Adicionar à Tela de Início</strong>. Depois abra o PixelNexo pelo ícone e toque em Receber avisos.");
+        });
+        return;
+      }
+      if (!suporta) return;
+      bar.hidden = false;
+
+      var reg = null, sub = null, ocupado = false;
+      navigator.serviceWorker.ready.then(function (r) {
+        reg = r;
+        return r.pushManager.getSubscription();
+      }).then(function (s) {
+        sub = s;
+        estado(!!s);
+        if (s) salvar(s).catch(function () {}); // mantém a inscrição em dia no servidor
+      }).catch(function () {});
+
+      btn.addEventListener("click", function () {
+        if (ocupado) return;
+        if (Notification.permission === "denied") {
+          dizer("Os avisos estão <strong>bloqueados</strong> neste aparelho. Para liberar, abra as configurações do navegador ou do celular, procure Notificações e permita noticias.pixelnexo.com.br.");
+          return;
+        }
+        if (!reg) { dizer("Aguarde um instante e toque de novo."); return; }
+        ocupado = true;
+        if (sub) {
+          var ep = sub.endpoint;
+          sub.unsubscribe().then(function () {
+            sub = null; estado(false);
+            dizer("Avisos desligados. Você pode ligar de novo quando quiser.");
+            return rpc("pn_push_sair", { p_endpoint: ep });
+          }).catch(function () {}).then(function () { ocupado = false; });
+          return;
+        }
+        Notification.requestPermission().then(function (p) {
+          if (p !== "granted") { dizer("Sem permissão, não dá para mandar avisos. Se mudar de ideia, toque de novo."); return; }
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave(VAPID) }).then(function (s) {
+            sub = s; estado(true);
+            return salvar(s).then(function () {
+              dizer("Pronto! Você vai receber um aviso quando sair a <strong>edição das 7h</strong> e a <strong>das 14h</strong>.");
+            });
+          });
+        }).catch(function () {
+          dizer("Não consegui ligar os avisos agora. Tente de novo daqui a pouco.");
+        }).then(function () { ocupado = false; });
+      });
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { scope: "./" }));
+    }
+  </script>
+  <script src="atualizar.js" defer></script>
+</body>
+</html>
