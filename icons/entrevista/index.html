@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16081F">
+  <title>Entrevista PixelNexo</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Montserrat"; font-weight: 800; font-display: swap; src: url("../../fonts/montserrat-800.woff2") format("woff2"); }
+    @font-face { font-family: "Newsreader"; font-weight: 600; font-display: swap; src: url("../../fonts/newsreader-600.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../../fonts/sourcesans3-400.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("../../fonts/sourcesans3-600.woff2") format("woff2"); }
+    :root {
+      --bg: #16081F; --bg-2: #1A1020; --card: #221530; --gold: #F5C518; --ink: #FFFFFF;
+      --body: #F3EEE4; --muted: #C9C0B3; --rule: rgba(245, 197, 24, 0.35); --erro: #FF8A80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--body); font-family: "Source Sans 3", "Segoe UI", sans-serif; }
+    body { min-height: 100vh; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 1.25rem 16px 3rem; }
+    .marca { display: flex; align-items: baseline; gap: 0.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); }
+    .marca b { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em; color: var(--ink); }
+    .marca b span { color: var(--gold); }
+    .marca small { color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
+    h1 { font-family: "Newsreader", Georgia, serif; font-weight: 600; color: var(--ink); font-size: 1.6rem; line-height: 1.2; margin: 1.2rem 0 0.5rem; text-wrap: balance; }
+    .intro { line-height: 1.55; font-size: 1.05rem; }
+    .intro strong { color: var(--gold); }
+    .assunto { margin-top: 0.8rem; padding: 0.8rem 1rem; border-left: 3px solid var(--gold); background: var(--bg-2); border-radius: 0 8px 8px 0; font-size: 1.05rem; color: var(--ink); }
+    form { margin-top: 1.4rem; display: grid; gap: 1.1rem; }
+    fieldset { border: 0; display: grid; gap: 1.1rem; }
+    legend { font-weight: 600; color: var(--gold); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem; }
+    label { display: block; font-weight: 600; color: var(--ink); font-size: 1rem; line-height: 1.4; margin-bottom: 0.4rem; }
+    label .num { color: var(--gold); margin-right: 0.3rem; }
+    .dica { color: var(--muted); font-weight: 400; font-size: 0.88rem; }
+    input[type=text], textarea {
+      width: 100%; font: 400 1.05rem/1.5 "Source Sans 3", sans-serif; color: var(--ink);
+      background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 0.7rem 0.85rem;
+    }
+    textarea { min-height: 7.5rem; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+    .autoriza { display: flex; gap: 0.7rem; align-items: flex-start; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem; }
+    .autoriza input { width: 24px; height: 24px; flex: none; accent-color: var(--gold); margin-top: 0.1rem; }
+    .autoriza label { font-weight: 400; color: var(--body); margin: 0; font-size: 0.98rem; }
+    .enviar {
+      min-height: 52px; border: 0; border-radius: 999px; background: #F6D732; color: #1B0F00;
+      font: 700 1.08rem "Source Sans 3", sans-serif; cursor: pointer; padding: 0.6rem 1.4rem;
+    }
+    .enviar:disabled { opacity: 0.6; cursor: wait; }
+    .enviar:focus-visible { outline: 2px solid #F6D732; outline-offset: 3px; }
+    .aviso { margin-top: 0.4rem; font-size: 0.95rem; min-height: 1.2em; }
+    .aviso.erro { color: var(--erro); }
+    .salvo { color: var(--muted); font-size: 0.85rem; }
+    .caixa { margin-top: 1.5rem; padding: 1.2rem; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 12px; line-height: 1.55; }
+    .caixa h2 { font-family: "Newsreader", Georgia, serif; color: var(--ink); font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .caixa a { color: var(--gold); font-weight: 600; }
+    .rodape { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; line-height: 1.5; border-top: 1px solid var(--rule); padding-top: 1rem; }
+    .rodape a { color: var(--gold); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="marca"><b>PIXEL<span>NEXO</span></b><small>Notícias · Entrevista</small></div>
+
+    <div id="carregando" class="caixa">Abrindo a entrevista…</div>
+
+    <div id="erro" class="caixa" hidden>
+      <h2 id="erro-titulo">Entrevista não encontrada</h2>
+      <p id="erro-texto">Confira se o link está completo, do jeito que chegou para você. Se precisar, fale com a Redação pelo WhatsApp <a href="https://wa.me/5577981102138">(77) 98110-2138</a>.</p>
+    </div>
+
+    <section id="entrevista" hidden>
+      <h1>Olá, <span id="nome-saudacao"></span>!</h1>
+      <p class="intro">A <strong>Redação do PixelNexo Notícias</strong> quer ouvir você. Responda com calma, do seu jeito, por escrito. Suas respostas podem virar notícia no <a href="https://noticias.pixelnexo.com.br/" style="color:var(--gold)">PixelNexo Notícias</a>.</p>
+      <p class="assunto" id="assunto"></p>
+
+      <form id="form" novalidate>
+        <fieldset id="perguntas">
+          <legend>Perguntas</legend>
+        </fieldset>
+
+        <fieldset>
+          <legend>Como você quer aparecer na notícia</legend>
+          <div>
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" maxlength="120" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="funcao">Ocupação, cargo ou como é conhecido <span class="dica">(opcional)</span></label>
+            <input type="text" id="funcao" maxlength="160" placeholder="Ex.: comerciante, professora, presidente da associação">
+          </div>
+          <div>
+            <label for="local">Cidade ou bairro <span class="dica">(opcional)</span></label>
+            <input type="text" id="local" maxlength="120" placeholder="Ex.: Caetité, bairro Ovídio Teixeira">
+          </div>
+        </fieldset>
+
+        <div class="autoriza">
+          <input type="checkbox" id="autorizo">
+          <label for="autorizo">Autorizo o PixelNexo Notícias a publicar estas respostas, com o meu nome, no site e nas redes da PixelNexo. Depois de enviadas, as respostas ficam guardadas como estão e não podem ser alteradas. O que aparecer entre aspas na notícia é exatamente o que você escreveu.</label>
+        </div>
+
+        <div>
+          <p class="salvo" style="margin-bottom:0.6rem">Confira antes de enviar: depois do envio, não dá para mudar as respostas.</p>
+          <button type="submit" class="enviar" id="enviar">Enviar respostas</button>
+          <p class="aviso" id="aviso" role="status"></p>
+          <p class="salvo" id="salvo">O que você escreve fica guardado neste celular até enviar.</p>
+        </div>
+      </form>
+    </section>
+
+    <div id="obrigado" class="caixa" hidden>
+      <h2>Muito obrigado! 🙌</h2>
+      <p>Suas respostas chegaram à Redação do PixelNexo Notícias. Quando a notícia for publicada, ela aparece em <a href="https://noticias.pixelnexo.com.br/">noticias.pixelnexo.com.br</a>.</p>
+    </div>
+
+    <p class="rodape">PixelNexo Notícias · Caetité e região. Dúvidas: WhatsApp <a href="https://wa.me/5577981102138">(77) 98110-2138</a>.</p>
+  </div>
+
+  <script>
+    (function () {
+      var API = "https://rgrdanwveyruexzsbbuz.supabase.co/rest/v1/rpc/";
+      var KEY = "sb_publishable_eig_La5yFbsHEzKYZzQN2w_v849TpzP";
+      var token = new URLSearchParams(location.search).get("c") || "";
+      var $ = function (id) { return document.getElementById(id); };
+      var RASC = "pn-ent-rascunho:" + token;
+      var perguntas = [];
+
+      function rpc(fn, body) {
+        return fetch(API + fn, { method: "POST", headers: { "apikey": KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (r) {
+            return r.json().catch(function () { return null; }).then(function (d) {
+              if (!r.ok) throw new Error((d && d.message) || ("erro " + r.status));
+              return d;
+            });
+          });
+      }
+      function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function gravar(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+      function mostrar(id) {
+        ["carregando", "erro", "entrevista", "obrigado"].forEach(function (x) { $(x).hidden = x !== id; });
+      }
+      function erro(titulo, texto) {
+        $("erro-titulo").textContent = titulo;
+        if (texto) $("erro-texto").textContent = texto;
+        mostrar("erro");
+      }
+
+      if (!/^[A-Za-z0-9_-]{16,40}$/.test(token)) { erro("Entrevista não encontrada"); return; }
+
+      rpc("pn_ent_abrir", { p_token: token }).then(function (rows) {
+        var e = rows && rows[0];
+        if (!e) { erro("Entrevista não encontrada"); return; }
+        if (e.status === "cancelada") { erro("Esta entrevista foi encerrada", "Obrigado pelo interesse! Se quiser falar com a Redação, chame no WhatsApp (77) 98110-2138."); return; }
+        if (e.status !== "aberta") { mostrar("obrigado"); $("obrigado").querySelector("h2").textContent = "Esta entrevista já foi respondida. Obrigado! 🙌"; return; }
+        perguntas = e.perguntas || [];
+        $("nome-saudacao").textContent = e.entrevistado;
+        $("assunto").textContent = "Assunto: " + e.assunto;
+        $("nome").value = e.entrevistado;
+        var fs = $("perguntas");
+        perguntas.forEach(function (p, i) {
+          var d = document.createElement("div");
+          var l = document.createElement("label");
+          l.setAttribute("for", "r" + i);
+          var n = document.createElement("span"); n.className = "num"; n.textContent = (i + 1) + ".";
+          l.appendChild(n); l.appendChild(document.createTextNode(p));
+          var t = document.createElement("textarea");
+          t.id = "r" + i; t.maxLength = 6000; t.placeholder = "Escreva sua resposta aqui";
+          d.appendChild(l); d.appendChild(t); fs.appendChild(d);
+        });
+        // rascunho
+        try {
+          var r = JSON.parse(ler(RASC) || "null");
+          if (r) {
+            (r.respostas || []).forEach(function (v, i) { if ($("r" + i)) $("r" + i).value = v; });
+            if (r.nome) $("nome").value = r.nome;
+            if (r.funcao) $("funcao").value = r.funcao;
+            if (r.local) $("local").value = r.local;
+          }
+        } catch (x) {}
+        $("form").addEventListener("input", salvarRascunho);
+        mostrar("entrevista");
+      }).catch(function () {
+        erro("Não consegui abrir agora", "Confira a internet e tente de novo em instantes.");
+      });
+
+      function coletar() {
+        return {
+          respostas: perguntas.map(function (_, i) { return $("r" + i).value.trim(); }),
+          nome: $("nome").value.trim(), funcao: $("funcao").value.trim(), local: $("local").value.trim()
+        };
+      }
+      var timer = null;
+      function salvarRascunho() {
+        clearTimeout(timer);
+        timer = setTimeout(function () { gravar(RASC, JSON.stringify(coletar())); }, 400);
+      }
+
+      $("form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var d = coletar();
+        var aviso = $("aviso");
+        aviso.className = "aviso erro";
+        if (!d.respostas.some(function (x) { return x.length > 0; })) { aviso.textContent = "Responda pelo menos uma pergunta."; $("r0").focus(); return; }
+        if (!d.nome) { aviso.textContent = "Escreva o seu nome."; $("nome").focus(); return; }
+        if (!$("autorizo").checked) { aviso.textContent = "Para enviar, marque a autorização de publicação."; $("autorizo").focus(); return; }
+        aviso.className = "aviso"; aviso.textContent = "Enviando…";
+        $("enviar").disabled = true;
+        rpc("pn_ent_responder", {
+          p_token: token, p_nome: d.nome, p_funcao: d.funcao, p_local: d.local,
+          p_respostas: d.respostas, p_autorizou: true
+        }).then(function () {
+          gravar(RASC, null);
+          mostrar("obrigado");
+          window.scrollTo(0, 0);
+        }).catch(function (e) {
+          aviso.className = "aviso erro";
+          aviso.textContent = "Não foi possível enviar: " + e.message + ". Suas respostas continuam guardadas aqui; tente de novo.";
+          $("enviar").disabled = false;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

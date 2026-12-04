@@ -386,3 +386,19 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 - A previsão (Open-Meteo, Caetité-BA) vem de `clima.json`, que o `edicao.sh` busca e publica sozinho no fim de cada edição. Não edite `clima.json` nem inclua ele no seu commit; se a busca falhar, fica a previsão anterior.
 - O clique no botão só dispara a busca depois de login no Cloudflare Access (e-mail + código, só os dois e-mails do Gilson). A Function `/api/atualizar` (em `functions/`) chama o gatilho da VM (`pn-gatilho`, só em 127.0.0.1, via túnel, com segredo). Não mexa em `functions/`, no túnel nem no Access.
 - A hora e a origem ("por você" ou "automática") vêm de `~/PixelNexo-Noticias-voz/status/ultima.json`, gravado pelo `edicao.sh` no fim de cada rodada. Não edite.
+
+## Entrevistas por escrito (4 de dezembro de 2026)
+
+O Gilson pediu um aplicativo de entrevista: ele manda perguntas, a pessoa responde **por escrito**, e as respostas viram notícia. Só ele usa o painel.
+
+- **Painel do Gilson:** `https://noticias.pixelnexo.com.br/icons/entrevista/painel`, arquivo `icons/entrevista/painel.html`. Entra com a chave (`PN_ENTREVISTA_SEGREDO` em `~/.config/pixelnexo/push.env`; no banco fica só o hash). Nele o Gilson cria a entrevista (nome, assunto, perguntas), manda o link pelo WhatsApp, vê o status e lê as respostas.
+- **Página de quem responde:** `https://noticias.pixelnexo.com.br/icons/entrevista/?c=<token>`, arquivo `icons/entrevista/index.html`. A pessoa confirma nome, ocupação e cidade e marca a autorização para publicar; o rascunho fica no celular dela.
+- **Banco:** Supabase `pixelnexo-noticias`, tabela `pn_entrevistas`, funções `pn_ent_abrir`, `pn_ent_responder`, `pn_ent_criar`, `pn_ent_listar` e `pn_ent_status`.
+- **Regra do Gilson: perguntas e respostas não podem ser alteradas.** O banco trava isso com o trigger `pn_ent_trava`. Depois de criada, a entrevista não muda as perguntas. Depois de respondida, não muda as respostas, não pode ser apagada e não volta a ficar aberta. **Não tente contornar a trava.**
+- **Virar notícia:** quando o Gilson disser que alguém respondeu, leia a entrevista pelo banco: `select * from pn_entrevistas where status='respondida'`. Escreva a notícia da Redação PixelNexo:
+  - fala entre aspas é **exatamente** o que a pessoa escreveu, sem corrigir nem cortar dentro das aspas (o que estiver fora das aspas pode ser resumido);
+  - a pessoa é identificada como ela pediu (nome, ocupação, cidade);
+  - o crédito é `Fonte: <a href="https://noticias.pixelnexo.com.br/">Redação PixelNexo</a>`, com "Entrevista por escrito à Redação PixelNexo" no texto.
+- **Mostre o texto ao Gilson e espere a aprovação antes de publicar.** Isso é exceção à inclusão automática. Depois de publicar, marque a entrevista como `publicada` (`pn_ent_status`).
+- Só entra entrevista com `autorizou = true`.
+- A entrevista "Teste Claude" (cancelada, 4/12) foi o teste do sistema e ficou travada no banco; ignore.
