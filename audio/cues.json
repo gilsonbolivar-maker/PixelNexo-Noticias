@@ -1,50 +1,99 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 6.969342,
-    "duration": 6.969342
+    "end": 7.039002,
+    "duration": 7.039002
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 7.469,
-      "end": 76.454,
-      "duration": 68.985
+      "start": 7.539,
+      "end": 50.561,
+      "duration": 43.022
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 77.104,
-      "end": 118.952,
-      "duration": 41.847
+      "start": 51.211,
+      "end": 91.597,
+      "duration": 40.386
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 119.602,
-      "end": 170.286,
-      "duration": 50.684
+      "start": 92.247,
+      "end": 144.5,
+      "duration": 52.253
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 170.936,
-      "end": 196.773,
-      "duration": 25.837
+      "start": 145.15,
+      "end": 194.269,
+      "duration": 49.119
     },
     {
       "index": 4,
       "file": "item-05",
-      "start": 197.423,
-      "end": 226.07,
-      "duration": 28.647
+      "start": 194.919,
+      "end": 216.288,
+      "duration": 21.369
+    },
+    {
+      "index": 5,
+      "file": "item-06",
+      "start": 216.938,
+      "end": 244.576,
+      "duration": 27.638
+    },
+    {
+      "index": 6,
+      "file": "item-07",
+      "start": 245.226,
+      "end": 276.29,
+      "duration": 31.063
+    },
+    {
+      "index": 7,
+      "file": "item-08",
+      "start": 276.94,
+      "end": 345.971,
+      "duration": 69.031
+    },
+    {
+      "index": 8,
+      "file": "item-09",
+      "start": 346.621,
+      "end": 388.213,
+      "duration": 41.592
+    },
+    {
+      "index": 9,
+      "file": "item-10",
+      "start": 388.863,
+      "end": 439.942,
+      "duration": 51.079
+    },
+    {
+      "index": 10,
+      "file": "item-11",
+      "start": 440.592,
+      "end": 466.661,
+      "duration": 26.069
+    },
+    {
+      "index": 11,
+      "file": "item-12",
+      "start": 467.311,
+      "end": 495.656,
+      "duration": 28.345
     }
   ],
-  "total": 226.42,
+  "total": 496.007,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-05",
-  "itens": 5,
-  "versao": "20261205-100826"
+  "itens": 12,
+  "versao": "20261205-155656"
 }
