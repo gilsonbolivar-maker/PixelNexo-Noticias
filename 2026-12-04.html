@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16081F">
+  <meta name="description" content="Boletim de notícias de Caetité e região, com crédito e link de cada fonte.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PixelNexo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>PixelNexo Notícias — Caetité e região, 4 de dezembro de 2026</title>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url("fonts/montserrat-800.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Newsreader";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/newsreader-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/sourcesans3-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/sourcesans3-400i.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/sourcesans3-600.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #16081F;
+      --bg-2: #1A1020;
+      --gold: #F5C518;
+      --gold-dim: rgba(245, 197, 24, 0.28);
+      --ink: #FFFFFF;
+      --body: #F3EEE4;
+      --muted: #C9C0B3;
+      --rule: rgba(245, 197, 24, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -5%, rgba(245, 197, 24, 0.08), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 38%, var(--bg) 100%);
+    }
+
+    .page {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: 1.25rem 1.15rem 2.5rem;
+    }
+
+    header.masthead {
+      padding: 0.15rem 0 1.15rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.35rem;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .share-btn {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      margin: 0;
+      /* cores do pixelnexo.com.br: --color-primary oklch(88% .17 98) = #F6D732, --color-primary-foreground oklch(18% .04 80) = #1B0F00 */
+      color: #1B0F00;
+      background: #F6D732;
+      border: 1px solid #F6D732;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: 600 0.92rem "Source Sans 3", sans-serif;
+    }
+    .masthead-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .share-btn[hidden] { display: none; }
+    .install-hint {
+      position: relative;
+      margin-top: 0.85rem;
+      padding: 0.85rem 2.6rem 0.85rem 0.95rem;
+      border: 1px solid #F6D732;
+      border-radius: 10px;
+      background: #1A1020;
+      color: #F3EEE4;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .install-hint[hidden] { display: none; }
+    .install-hint strong { color: #F6D732; }
+    .install-hint-close {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.35rem;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #F6D732;
+      font: 600 1.2rem "Source Sans 3", sans-serif;
+      cursor: pointer;
+    }
+    .install-hint-close:focus-visible { outline: 2px solid #F0D862; outline-offset: 2px; }
+    .share-btn svg { width: 22px; height: 22px; display: block; }
+    .share-btn .share-label { display: none; }
+    .share-btn:hover { filter: brightness(1.06); }
+    .share-btn:focus-visible {
+      outline: 2px solid #F0D862;
+      outline-offset: 2px;
+    }
+
+    .mark {
+      flex: 0 0 auto;
+      width: 72px;
+      height: 44px;
+      display: block;
+    }
+
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.82;
+      letter-spacing: -0.04em;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 1.55rem;
+    }
+
+    .wordmark .pixel { color: var(--ink); }
+    .wordmark .nexo { color: var(--gold); }
+
+    .section-name {
+      margin-left: 0.15rem;
+      padding-left: 0.7rem;
+      border-left: 1px solid var(--rule);
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+    h2, .item p, .colophon { overflow-wrap: anywhere; word-break: normal; }
+    .page {
+      padding-left: max(1.15rem, env(safe-area-inset-left));
+      padding-right: max(1.15rem, env(safe-area-inset-right));
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+    }
+    @media (max-width: 359px) {
+      .section-name { border-left: 0; padding-left: 0; margin-left: 0; flex-basis: 100%; }
+      .wordmark { font-size: 1.35rem; }
+      h2 { font-size: 1.25rem; }
+    }
+
+    .dateline {
+      margin-top: 0.95rem;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    article.item {
+      padding: 1.2rem 0 1.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    article.item:last-of-type {
+      border-bottom: 0;
+    }
+
+    .item p.when {
+      display: inline-block;
+      margin-bottom: 0.4rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.38rem;
+      line-height: 1.22;
+      color: var(--ink);
+      text-wrap: balance;
+      margin-bottom: 0.55rem;
+    }
+
+    .item p {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--body);
+    }
+
+    .item p + p { margin-top: 0.55rem; }
+
+    /* Foto de notícia da Redação PixelNexo (icons/fotos/AAAA-MM-DD-nome.webp) */
+    .item figure.foto { margin: 0.2rem 0 0.8rem; }
+    .item figure.foto img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--rule);
+    }
+    /* Vídeo da Redação: mesmo espaço da foto (3:2), toca dentro da página */
+    .item figure.foto video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #000;
+    }
+    /* Vídeo com quadro pequeno de localização por cima (4/12/2026) */
+    .item figure.foto .video-wrap {
+      position: relative;
+      display: block;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+    }
+    .item figure.foto .video-wrap video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 0;
+      background: #000;
+    }
+    .item figure.foto .mapa-inset {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      width: 28%;
+      height: auto;
+      max-height: none;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      z-index: 2;
+      background: #fff;
+    }
+    @media (max-width: 719px) {
+      .item figure.foto .mapa-inset {
+        width: 30%;
+        top: 0.4rem;
+        right: 0.4rem;
+        border-width: 1.5px;
+      }
+    }
+    .item figure.foto figcaption {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .item p.source {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .source a {
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .source a:hover,
+    .source a:focus-visible {
+      color: #ffe36a;
+    }
+
+    footer.colophon {
+      margin-top: 0.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 720px) {
+      .page {
+        width: min(740px, 100%);
+        padding: 2.25rem max(1.75rem, env(safe-area-inset-right)) 3.25rem max(1.75rem, env(safe-area-inset-left));
+      }
+
+      .mark {
+        width: 88px;
+        height: 54px;
+      }
+
+      .wordmark { font-size: 2rem; }
+      .section-name { font-size: 1.7rem; padding-left: 0.9rem; }
+      .share-btn {
+        width: auto;
+        height: auto;
+        padding: 0.4rem 1rem;
+        gap: 0.4rem;
+      }
+      .share-btn .share-label { display: inline; }
+      .dateline { font-size: 1rem; margin-top: 1.15rem; }
+
+      article.item { padding: 1.45rem 0 1.5rem; }
+
+      h2 { font-size: 1.7rem; margin-bottom: 0.65rem; }
+      .item p { font-size: 1.08rem; line-height: 1.58; }
+    }
+    @media (max-width: 719px) {
+      .item p.source { font-size: 0.95rem; line-height: 1.9; }
+      .source a {
+        display: inline-block;
+        padding: 0.35rem 0.15rem;
+        min-height: 44px;
+        line-height: 1.9;
+      }
+    }
+    .listen-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.9rem; }
+    .listen-btn {
+      font: 600 0.92rem "Source Sans 3", sans-serif;
+      color: var(--gold); background: transparent;
+      border: 1px solid var(--rule); border-radius: 999px;
+      min-height: 44px; padding: 0.4rem 1rem; cursor: pointer;
+      display:inline-flex; align-items:center; gap:0.4rem;
+    }
+    .listen-btn:hover, .listen-btn:focus-visible { border-color: var(--gold); background: rgba(245,197,24,0.08); outline:none; }
+    .listen-btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .listen-btn[hidden] { display:none; }
+    .item .listen-btn { margin-top: 0.6rem; min-height: 44px; padding: 0.35rem 0.95rem; font-size: 0.88rem; }
+    .no-tts .listen-bar, .no-tts .item .listen-btn { display:none; }
+    article.item.listening h2 { color: var(--gold); }
+
+    /* Avisos no celular (Web Push) das edições das 7h e das 14h */
+    .avisos-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem; }
+    .avisos-bar[hidden], .avisos-msg[hidden] { display:none; }
+    .avisos-msg { flex-basis:100%; font-size:0.9rem; line-height:1.45; color: var(--muted); }
+    .avisos-msg strong { color: var(--gold); }
+
+    /* Curtiu / não curtiu (votos no Supabase, projeto pixelnexo-noticias) */
+    .votos { display:inline-flex; gap:0.4rem; margin:0.6rem 0 0; vertical-align:middle; }
+    .item .listen-btn + .votos { margin-left:0.4rem; }
+    .voto-btn {
+      font: 600 0.88rem "Source Sans 3", sans-serif;
+      color: var(--body); background: transparent;
+      border: 1px solid var(--rule); border-radius: 999px;
+      min-height: 44px; min-width: 44px; padding: 0.35rem 0.8rem; cursor: pointer;
+      display:inline-flex; align-items:center; gap:0.35rem;
+    }
+    .voto-btn:hover, .voto-btn:focus-visible { border-color: var(--gold); background: rgba(245,197,24,0.08); outline:none; }
+    .voto-btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .voto-btn .n:empty { display:none; }
+
+    /* Contato WhatsApp da PixelNexo no fim da página */
+    .contato {
+      margin-top: 1.5rem;
+      padding: 1.25rem 0 0.5rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .contato p { margin-bottom: 0.7rem; }
+    .zap-btn {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      min-height: 48px; padding: 0.5rem 1.25rem;
+      font: 700 1rem "Source Sans 3", sans-serif;
+      color: #1B0F00; background: #F6D732; border-radius: 999px;
+      text-decoration: none;
+    }
+    .zap-btn:hover, .zap-btn:focus-visible { filter: brightness(1.06); outline: 2px solid #F6D732; outline-offset: 3px; }
+    .zap-btn svg { width: 22px; height: 22px; flex: none; }
+
+    /* Duas edições por dia + arquivo de dias */
+    section.edition { margin: 0; }
+    .edition-head {
+      margin: 0.1rem 0 0;
+      padding: 1.05rem 0 0.45rem;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--rule);
+    }
+    .archive-nav {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+    .archive-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: flex-end;
+    }
+    .voltar-btn, .hoje-btn {
+      /* cores do pixelnexo.com.br: #F6D732 e #1B0F00 */
+      font: 600 0.95rem "Source Sans 3", sans-serif;
+      color: #1B0F00;
+      background: #F6D732;
+      border: 1px solid #F6D732;
+      border-radius: 999px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.4rem 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .hoje-btn[hidden] { display: none; }
+    .voltar-btn:hover, .hoje-btn:hover { filter: brightness(1.06); }
+    .voltar-btn:focus-visible, .hoje-btn:focus-visible { outline: 2px solid #F0D862; outline-offset: 2px; }
+    .voltar-btn[aria-disabled="true"] {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--rule);
+      pointer-events: none;
+      cursor: default;
+    }
+    .date-picker { display: flex; flex-direction: column; gap: 0.35rem; flex: 1 1 14rem; min-width: 12rem; }
+    .date-picker label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .date-picker select {
+      min-height: 44px;
+      width: 100%;
+      background: #1A1020;
+      color: #F3EEE4;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font: 600 1rem "Source Sans 3", sans-serif;
+    }
+    .date-picker select:focus-visible { outline: 2px solid #F6D732; outline-offset: 2px; }
+    @media (min-width: 720px) {
+      .edition-head { font-size: 0.85rem; padding-top: 1.25rem; }
+    }
+  </style>
+</head>
+<body data-dia="2026-12-04">
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 88 54" role="img" aria-label="PixelNexo">
+          <g fill="none" stroke="#F5C518" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="27,6 40.2,13.6 40.2,28.8 27,36.4 13.8,28.8 13.8,13.6"/>
+            <line x1="27" y1="6" x2="27" y2="36.4"/>
+            <line x1="13.8" y1="13.6" x2="40.2" y2="28.8"/>
+            <line x1="40.2" y1="13.6" x2="13.8" y2="28.8"/>
+          </g>
+          <g fill="#F5C518">
+            <circle cx="27" cy="6" r="2.15"/>
+            <circle cx="40.2" cy="13.6" r="2.15"/>
+            <circle cx="40.2" cy="28.8" r="2.15"/>
+            <circle cx="27" cy="36.4" r="2.15"/>
+            <circle cx="13.8" cy="28.8" r="2.15"/>
+            <circle cx="13.8" cy="13.6" r="2.15"/>
+            <circle cx="27" cy="21.2" r="2.55"/>
+            <rect x="50" y="10" width="5" height="5"/>
+            <rect x="56.5" y="10" width="5" height="5"/>
+            <rect x="50" y="16.5" width="5" height="5"/>
+            <rect x="56.5" y="16.5" width="5" height="5"/>
+            <rect x="63" y="16.5" width="5" height="5"/>
+            <rect x="56.5" y="23" width="5" height="5"/>
+            <rect x="63" y="23" width="5" height="5"/>
+            <rect x="63" y="29.5" width="5" height="5"/>
+          </g>
+        </svg>
+        <div class="wordmark">
+          <span class="pixel">Pixel</span>
+          <span class="nexo">Nexo</span>
+        </div>
+        <span class="section-name">Notícias</span>
+      </div>
+        <div class="masthead-actions">
+        <button type="button" class="share-btn install-btn" id="install-noticias" aria-label="Instalar o app" title="Instalar o app" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v10.8"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.2 10.7 12 14.4l3.8-3.7"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 16.5v2a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-2"/>
+          </svg>
+          <span class="share-label">Instalar</span>
+        </button>
+        <button type="button" class="share-btn" id="share-noticias" aria-label="Compartilhar" title="Compartilhar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2v11.3"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.4 6.6 12 3.2l3.6 3.4"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.2 11.2v7.3A1.7 1.7 0 0 0 7.9 20.2h8.2a1.7 1.7 0 0 0 1.7-1.7v-7.3"/>
+          </svg>
+          <span class="share-label">Compartilhar</span>
+        </button>
+        </div>
+      </div>
+      <div class="install-hint" id="install-hint" role="status" hidden>
+        <span id="install-hint-text"></span>
+        <button type="button" class="install-hint-close" id="install-hint-close" aria-label="Fechar">×</button>
+      </div>
+      <p class="dateline">Caetité e região — sexta-feira, 4 de dezembro de 2026</p>
+      <div class="listen-bar" role="group" aria-label="Ouvir o Boletim de Notícias">
+        <button type="button" class="listen-btn" id="listen-all" aria-pressed="false">▶ Ouvir o Boletim de Notícias</button>
+        <button type="button" class="listen-btn" id="listen-pause" hidden>❚❚ Pausar</button>
+        <button type="button" class="listen-btn" id="listen-stop" hidden>■ Parar</button>
+      </div>
+      <div class="avisos-bar" id="avisos-bar" hidden>
+        <button type="button" class="listen-btn" id="avisos-btn" aria-pressed="false">🔔 Receber avisos</button>
+        <p class="avisos-msg" id="avisos-msg" role="status" hidden></p>
+      </div>
+    </header>
+
+    <main>
+      <section class="edition" id="edicao-extra-2115" aria-labelledby="titulo-edicao-extra-2115">
+        <h3 class="edition-head" id="titulo-edicao-extra-2115">Atualização das 21:15</h3>
+      <article class="item">
+        <h2>Agência de turismo fecha em Livramento e deixa clientes com pacotes de viagem não cumpridos</h2>
+        <p>A agência Chapada Turismo, de Livramento de Nossa Senhora, encerrou as atividades na madrugada de terça-feira (1º), primeiro alegando motivo de saúde e depois, em nota, citando "grave crise econômico-financeira". Um levantamento preliminar feito pelos próprios clientes, divulgado pela Rádio 88 FM, soma mais de R$ 1,3 milhão em pacotes de viagens nacionais e internacionais pagos e não cumpridos, valor que a reportagem não confirmou de forma independente. Uma excursão para um resort em Ilhéus, prevista para este domingo (6), foi cancelada, e há relatos de viagens para o Chile também canceladas. A empresa diz fazer um levantamento jurídico dos contratos e afirma não ter condições de devolver os valores de imediato; clientes estão registrando boletim de ocorrência e buscando orientação jurídica.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/livramento/agencia-de-viagens-fecha-em-livramento-de-nossa-senhora-e-clientes-temem-prejuizo-superior-a-r-1-milhao">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Moradores cobram providências sobre mineração no Morro da Horta, em Livramento</h2>
+        <p>Moradores do Morro da Horta, em Livramento de Nossa Senhora, aguardam esclarecimentos e providências sobre os impactos de explosões e da atividade de mineração na região. A 1ª Promotoria de Justiça de Livramento abriu procedimento em 19 de outubro para apurar a regularidade das autorizações ambientais da empresa; segundo o apurado, a licença de operação anterior estava vencida e a autorização de 2026 era apenas prévia e de instalação, que por si só não autoriza o início da extração mineral. O Exército informou ao Ministério Público que a empresa não tem registro na Bahia para comprar, guardar ou usar explosivos. O Ministério Público deu prazo para a empresa explicar o uso de explosivos e recomendou suspender a extração e as detonações; o setor jurídico da Prefeitura disse à Rádio 88 FM que os trabalhos da mineradora foram suspensos temporariamente por descumprimento de condicionantes ambientais. Possíveis irregularidades trabalhistas foram remetidas ao Ministério Público do Trabalho.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/livramento/explosoes-e-degradacao-moradores-cobram-providencias-sobre-mineracao-no-morro-da-horta-em-livramento">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Guanambi reforça campanha contra o Aedes aegypti; 80% dos focos estão dentro de casa</h2>
+        <p>A Secretaria Municipal de Saúde de Guanambi reforçou a campanha contra o Aedes aegypti depois de constatar que, em média, 80% dos focos do mosquito são encontrados dentro das residências. O secretário Edmilson Júnior atribuiu o aumento à influência do El Niño, que eleva as temperaturas e favorece a proliferação do mosquito, e orientou a população a reservar dez minutos por semana para inspecionar quintais e eliminar criadouros. Quem tiver sintomas como febre, dor no corpo, dor de cabeça, dor atrás dos olhos ou manchas no corpo deve procurar o posto de saúde de referência; o Hospital Geral e a UPA 24 Horas ficam reservados para os casos graves. Agentes de combate a endemias fazem visitas diárias de casa em casa, e 32 equipes de saúde da família estão preparadas para atender os casos leves nas unidades básicas.</p>
+        <p class="source">Fonte: <a href="https://www.acheisudoeste.com.br/noticias/guanambi/com-80-dos-focos-dentro-de-casa-guanambi-reforca-campanha-contra-o-aedes-aegypti">Achei Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Polícia Civil apreende máquinas de jogo de azar e mais de R$ 6 mil em Livramento</h2>
+        <p>A Polícia Civil apreendeu três máquinas de jogos de azar e mais de R$ 6 mil em dinheiro em um estabelecimento comercial no centro de Livramento de Nossa Senhora, na quinta-feira (3), como parte de uma investigação sobre a prática do jogo do bicho no município. Uma mulher que trabalhava no local foi levada à delegacia para prestar esclarecimentos. A Polícia Civil informou que as investigações continuam para identificar o responsável pelo estabelecimento.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/livramento/policia-apreende-maquinas-de-jogos-de-azar-e-mais-de-r-6-mil-em-livramento">Rádio 88 FM</a></p>
+      </article>
+      </section>
+      <section class="edition" id="edicao-14h" aria-labelledby="titulo-edicao-14h">
+        <h3 class="edition-head" id="titulo-edicao-14h">Edição das 14h</h3>
+      <article class="item">
+        <h2>Comandante da 94ª CIPM de Caetité recebe medalha da Aviação da PM da Bahia</h2>
+        <p>O tenente-coronel José Roberto Suarez Sant'anna, comandante da 94ª Companhia Independente de Polícia Militar (CIPM), de Caetité, recebeu a Medalha da Aviação Policial Militar da Bahia. A homenagem, instituída pelo Decreto Estadual nº 20.912, de 2021, faz parte das celebrações de aniversário do Grupamento Aéreo da Polícia Militar (Graer) e reconhece profissionais que contribuem para a aviação de segurança pública no estado. Em nota, a 94ª CIPM parabenizou o comandante pela conquista.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/comandante-da-94a-cipm-de-caetite-recebe-medalha-da-aviacao-policial-militar-da-bahia/">HR Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 3 de dezembro</p>
+        <h2>Guanambi confirma Réveillon 2027 com Henry Freitas, Latitude 10, Manu Pinheiro e Nós no Samba</h2>
+        <p>A Prefeitura de Guanambi confirmou a realização do Réveillon 2027 na tradicional Praça do Feijão, com shows de Henry Freitas, Latitude 10, Manu Pinheiro e do grupo Nós no Samba, misturando forró, piseiro e samba. O anúncio foi feito pelo prefeito Nal Azevedo. A festa de virada de ano costuma reunir moradores e visitantes de todo o Sertão Produtivo.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/reveillon-de-guanambi-2027-tera-henry-freitas-latitude-10-manu-pinheiro-e-nos-no-samba-na-praca-do-feijao/">HR Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Brumado inaugura estrada entre Junco 2 e Ubiraçaba no domingo (6)</h2>
+        <p>A Prefeitura de Brumado vai inaugurar no domingo (6), às 9h, a estrada que liga as comunidades rurais de Junco 2 e Ubiraçaba. A obra deve facilitar o deslocamento dos moradores entre as duas localidades.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/brumado/brumado-inaugura-nova-estrada-entre-junco-2-e-ubiracaba-neste-domingo-6">Agora Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <h2>Livramento de Nossa Senhora convoca audiência pública sobre o trânsito</h2>
+        <p>A Prefeitura de Livramento de Nossa Senhora, pela Secretaria Municipal de Transportes e Mobilidade Urbana (Setransp), marcou uma audiência pública sobre o trânsito do município para a quinta-feira (17), às 9h, na Câmara Municipal. O encontro é aberto à população e deve tratar das ações de organização do trânsito e mobilidade urbana, incluindo os principais problemas enfrentados por motoristas, motociclistas, ciclistas e pedestres. O presidente do Conselho Estadual de Trânsito da Bahia (Cetran-BA) deve falar sobre legislação de trânsito e segurança viária.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/livramentodenossasenhora/prefeitura-realiza-audiencia-publica-sobre-o-transito-em-livramento-de-nossa-senhora">Agora Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 3 de dezembro</p>
+        <h2>Polícia Civil prende dois homens em Livramento e apreende dinheiro e arma</h2>
+        <p>A Polícia Civil prendeu dois homens, de 41 e 42 anos, em Livramento de Nossa Senhora, durante o cumprimento de mandados de busca e apreensão ligados a uma investigação de estelionato, apropriação indébita e falsificação de documento público registrada em Paramirim. A operação foi feita pela Delegacia Territorial de Paramirim, com apoio das delegacias de Livramento e da 20ª Coorpin de Brumado. Na casa de um dos suspeitos, os policiais encontraram R$ 18,8 mil em dinheiro, folhas e canhotos de cheques e uma máquina de cartão; dentro de um guarda-roupa, apreenderam uma pistola 9 mm, dois carregadores e 34 munições. O proprietário do imóvel foi preso em flagrante por posse ilegal de arma de uso restrito. Os dois seguem à disposição da Justiça e o caso continua sendo apurado.</p>
+        <p class="source">Fonte: <a href="https://hrba.com.br/policia-civil-prende-dois-homens-em-livramento-e-apreende-r-188-mil-e-arma-9-mm-durante-investigacao/">HR Bahia</a></p>
+      </article>
+      </section>
+      <section class="edition" id="edicao-extra-0717" aria-labelledby="titulo-edicao-extra-0717">
+        <h3 class="edition-head" id="titulo-edicao-extra-0717">Atualização das 07:17</h3>
+      <article class="item">
+        <h2>Fiação em chamas em poste na Avenida Olimar Oliveira, em Caetité</h2>
+        <figure class="foto">
+          <div class="video-wrap">
+            <video controls playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback" poster="icons/videos/2026-12-04-fiacao-olimar-oliveira.jpg" width="1280" height="720">
+              <source src="icons/videos/2026-12-04-fiacao-olimar-oliveira.mp4" type="video/mp4">
+              Seu navegador não toca este vídeo.
+            </video>
+            <img class="mapa-inset" src="icons/fotos/2026-12-04-mapa-inset-olimar-oliveira.webp" alt="Localização: Avenida Olimar Oliveira, em Caetité" width="720" height="720" decoding="async">
+          </div>
+          <figcaption>Vídeo: Redação PixelNexo. Localização: Avenida Olimar Oliveira, em Caetité. Mapa: OpenStreetMap</figcaption>
+        </figure>
+        <p>Por volta das 7h desta sexta-feira (4), a fiação de um poste na Avenida Olimar Oliveira, em Caetité, foi vista em chamas.</p>
+        <p>Um morador disse que a situação já durava mais de uma hora. A redação comunicou as autoridades.</p>
+        <p>A orientação é que as pessoas se mantenham afastadas do local.</p>
+        <p class="source">Fonte: <a href="https://noticias.pixelnexo.com.br/">Redação PixelNexo</a></p>
+      </article>
+      </section>
+      <section class="edition" id="edicao-7h" aria-labelledby="titulo-edicao-7h">
+        <h3 class="edition-head" id="titulo-edicao-7h">Edição das 7h</h3>
+      <article class="item">
+        <h2>Tanhaçu anuncia programação do Natal das Luzes 2026, com música todo fim de semana</h2>
+        <p>A Prefeitura de Tanhaçu divulgou a programação do Natal das Luzes 2026, com atividades culturais ao longo de dezembro. A principal atração é o projeto "Som na Praça – Especial de Natal", com apresentações musicais em todos os fins de semana do mês, já com shows confirmados de Gilson Matos, Grande Guina, Evandro Aguiar, João Pinto, Os Diferentes do Forró, Matheus Aguiar e Rogério e José Lucas. A cidade também vai receber decoração especial e iluminação temática em espaços públicos.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/tanhacu/tanhacu-se-prepara-para-o-natal-das-luzes-2026-com-programacao-musical-durante-todos-os-finais-de-semana-de-dezembro">Agora Sudoeste</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 3 de dezembro</p>
+        <h2>PM prende dois homens suspeitos de tráfico de drogas na BR-430, em Caetité</h2>
+        <p>A Polícia Militar prendeu dois homens suspeitos de tráfico de drogas na tarde de quinta-feira (3), depois de abordar um carro na BR-430, sentido Igaporã, em Caetité. Segundo a corporação, o motorista acelerou ao receber ordem de parada e foi alcançado pouco depois. Os policiais apreenderam 15 porções de cocaína, uma balança de precisão, R$ 150 em dinheiro, dois celulares e o veículo usado pela dupla. Os dois foram levados à Delegacia Territorial de Caetité, onde a Polícia Civil registrou o caso; a droga foi enviada para perícia.</p>
+        <p class="source">Fonte: <a href="https://www.sudoestebahia.com/noticias/caetite/dois-homens-sao-presos-por-suspeita-de-trafico-de-drogas-em-caetite">Sudoeste Bahia</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 3 de dezembro</p>
+        <h2>Polícia apura descumprimento de medida protetiva em Pilões, distrito de Candiba</h2>
+        <p>A Polícia Civil e o Poder Judiciário apuram dois registros de descumprimento de medida protetiva de urgência, feitos em dias consecutivos na comunidade de Pilões, distrito de Candiba. Segundo a Rádio 88 FM, as ocorrências foram levadas ao conhecimento das autoridades, que acompanham os casos; até a publicação da matéria, não havia mais detalhes divulgados sobre os envolvidos ou sobre as providências adotadas.</p>
+        <p class="source">Fonte: <a href="https://www.radio88fm.com.br/noticias/sudoeste-da-bahia/denuncias-de-descumprimento-de-medidas-protetivas-sao-registradas-em-dois-dias-consecutivos-em-piloes-distrito-de-candiba">Rádio 88 FM</a></p>
+      </article>
+
+      <article class="item">
+        <p class="when">Publicado em 3 de dezembro</p>
+        <h2>Saúde de Brumado orienta sobre testagem e prevenção da Covid-19</h2>
+        <p>A Secretaria Municipal de Saúde de Brumado orientou a população sobre testagem e prevenção da Covid-19, em meio ao aumento de casos na cidade. Quem apresentar sintomas gripais deve procurar a Unidade Básica de Saúde (UBS) de referência ou o Hospital Municipal Professor Magalhães Neto. No atendimento, o paciente passa por triagem, relata os sintomas e a data em que começaram, e pode fazer teste rápido quando o quadro for compatível com Covid-19, de preferência entre o terceiro e o quinto dia de sintomas. A Secretaria recomenda o uso de máscara cirúrgica antes de saída de casa e durante a permanência em serviços de saúde.</p>
+        <p class="source">Fonte: <a href="https://www.agorasudoeste.com.br/noticias/brumado/secretaria-de-saude-orienta-populacao-sobre-testagem-e-prevencao-da-covid-19-em-brumado">Agora Sudoeste</a></p>
+      </article>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      Os textos foram escritos com as nossas palavras, com o crédito e o link de cada fonte. As matérias originais não foram copiadas.
+    </footer>
+
+    <nav class="archive-nav" id="nav-arquivo" aria-label="Edições anteriores">
+      <div class="archive-nav-row">
+        <a class="voltar-btn" id="voltar" href="#" aria-disabled="true" tabindex="-1">Voltar</a>
+        <a class="hoje-btn" id="hoje-btn" href="./" hidden>Hoje</a>
+        <div class="date-picker">
+          <label for="seletor-datas">Ir para a data</label>
+          <select id="seletor-datas">
+            <option value="./" selected>1º de dezembro de 2026 (hoje)</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+
+    <aside class="contato" id="contato" aria-label="Contato">
+      <p>Tem uma notícia, sugestão ou correção? Fale com a PixelNexo.</p>
+      <a class="zap-btn" href="https://wa.me/5577981102138?text=Ol%C3%A1!%20Vim%20pelo%20PixelNexo%20Not%C3%ADcias." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1.9.4 1.8 1 2.6 1.1 1.6 2.5 2.9 4.2 3.7 1.6.6 2.2.7 2.9.6.6-.1 1.4-.6 1.6-1.2.2-.5.2-1 .1-1.1l-.6-.2z"/></svg>
+        WhatsApp (77) 98110-2138
+      </a>
+    </aside>
+  </div>
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll("article.item"));
+      var allBtn = document.getElementById("listen-all");
+      var pauseBtn = document.getElementById("listen-pause");
+      var stopBtn = document.getElementById("listen-stop");
+      var synth = window.speechSynthesis;
+      var hasSynth = !!(synth && window.SpeechSynthesisUtterance);
+      var canAudio = typeof Audio !== "undefined";
+      if (!canAudio && !hasSynth) { document.documentElement.classList.add("no-tts"); return; }
+
+      var voice = null, queue = [], chunks = [], current = null, run = 0, mode = null, speakTimer = null;
+      var engine = null; // "mp3" | "tts"
+      var cues = [];
+      var mp3All = null;
+      var mp3Item = items.map(function () { return null; });
+      var DIA = document.body.getAttribute("data-dia");
+      // MP3 só no index (hoje) e só se o cues.json for deste dia e deste número de notícias; senão voz do aparelho.
+      var audioOK = /\/(index\.html)?$/.test(location.pathname);
+
+      // Carimbo de versão nos endereços dos MP3: os nomes se repetem a cada edição e o navegador
+      // guarda MP3 por horas; sem o carimbo tocaria o áudio da edição anterior (notícia trocada).
+      // Vem do cues.json (sempre buscado novo); até ele chegar, usa a hora em que a página abriu.
+      var audioVer = "t" + Date.now();
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function withVer(src) { return src + "?v=" + encodeURIComponent(audioVer); }
+      function itemSrc(i) { return withVer("audio/item-" + pad(i + 1) + ".mp3"); }
+      function allSrc() { return withVer("audio/boletim.mp3"); }
+
+      var audio = null;
+      if (canAudio) {
+        audio = new Audio();
+        audio.preload = "metadata";
+        audio.setAttribute("playsinline", "true");
+        audio.setAttribute("webkit-playsinline", "true");
+      }
+
+      if (canAudio) {
+        fetch("audio/cues.json", { credentials: "same-origin", cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.items) cues = d.items;
+            if (d) audioOK = (!d.dia || d.dia === DIA) && (!d.itens || d.itens === items.length);
+            if (d) audioVer = d.versao || [d.dia, d.itens, d.total].join("-");
+          })
+          .catch(function () {});
+      }
+
+      function pickVoice() {
+        if (!hasSynth) return;
+        var v = synth.getVoices();
+        voice = v.filter(function (x) { return /^pt[-_]BR/i.test(x.lang); })[0]
+          || v.filter(function (x) { return /^pt/i.test(x.lang); })[0]
+          || null;
+      }
+      if (hasSynth) {
+        pickVoice();
+        if ("onvoiceschanged" in synth) synth.onvoiceschanged = pickVoice;
+      }
+
+      function textOf(a) {
+        var parts = [];
+        a.querySelectorAll("h2, p:not(.source):not(.when)").forEach(function (el) { parts.push(el.textContent.trim()); });
+        return parts.join(". ");
+      }
+      function splitText(t) {
+        var out = [], buf = "";
+        var bits = t.split(/(?<=[\.!?…])\s+|\n+/);
+        bits.forEach(function (b) {
+          b = b.trim();
+          if (!b) return;
+          if (buf && (buf + " " + b).length > 180) { out.push(buf); buf = b; }
+          else buf = buf ? buf + " " + b : b;
+        });
+        if (buf) out.push(buf);
+        return out;
+      }
+
+      items.forEach(function (a, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "listen-btn"; b.setAttribute("aria-pressed", "false");
+        b.textContent = "▶ Ouvir";
+        b.setAttribute("aria-label", "Ouvir: " + a.querySelector("h2").textContent);
+        b.addEventListener("click", function () {
+          if (mode === "item" && current === i && engine && !isPaused()) stop();
+          else startItem(i);
+        });
+        a.querySelector("p.source").after(b);
+        a._btn = b;
+      });
+
+      function isPaused() {
+        if (engine === "mp3" && audio) return audio.paused && mode !== null;
+        if (engine === "tts" && synth) return !!synth.paused;
+        return false;
+      }
+
+      function ui() {
+        var on = mode !== null;
+        pauseBtn.hidden = stopBtn.hidden = !on;
+        pauseBtn.textContent = isPaused() ? "▶ Continuar" : "❚❚ Pausar";
+        allBtn.setAttribute("aria-pressed", on && mode === "all" ? "true" : "false");
+        items.forEach(function (a, i) {
+          var here = current === i;
+          a.classList.toggle("listening", here);
+          a._btn.setAttribute("aria-pressed", here && mode === "item" ? "true" : "false");
+          a._btn.textContent = here && mode === "item" ? "■ Parar" : "▶ Ouvir";
+        });
+      }
+
+      function clearAudioHandlers() {
+        if (!audio) return;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.ontimeupdate = null;
+      }
+
+      function hushAudio() {
+        if (!audio) return;
+        clearAudioHandlers();
+        try { audio.pause(); } catch (e) {}
+        try { audio.currentTime = 0; } catch (e) {}
+      }
+
+      function hushTts() {
+        if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+        queue = []; chunks = [];
+        if (hasSynth) { try { synth.cancel(); } catch (e) {} }
+      }
+
+      function stop() {
+        run++;
+        hushTts();
+        hushAudio();
+        current = null; mode = null; engine = null;
+        ui();
+      }
+
+      function highlightFromTime() {
+        if (mode !== "all" || !cues.length || !audio) return;
+        var t = audio.currentTime;
+        var idx = null;
+        for (var i = 0; i < cues.length; i++) {
+          if (t >= cues[i].start && t < cues[i].end) { idx = cues[i].index; break; }
+        }
+        if (idx !== current) {
+          current = idx;
+          ui();
+          if (idx !== null) {
+            try { items[idx].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+          }
+        }
+      }
+
+      // Vídeo da Redação e Ouvir não tocam juntos: um pausa o outro.
+      var videos = Array.prototype.slice.call(document.querySelectorAll("article.item video"));
+      function pauseVideos() { videos.forEach(function (v) { try { v.pause(); } catch (e) {} }); }
+      videos.forEach(function (v) {
+        v.addEventListener("play", function () { if (mode !== null) stop(); });
+      });
+
+      function playMp3(src, m, itemIndex) {
+        var my = ++run;
+        pauseVideos();
+        hushTts();
+        clearAudioHandlers();
+        try { audio.pause(); } catch (e) {}
+        engine = "mp3";
+        mode = m;
+        current = (m === "item") ? itemIndex : null;
+        audio.onended = function () { if (run === my) stop(); };
+        audio.onerror = function () { if (run === my) fallbackTts(m, itemIndex); };
+        audio.ontimeupdate = function () { if (run === my) highlightFromTime(); };
+        audio.src = src;
+        var p = audio.play();
+        if (p && p.catch) {
+          p.catch(function () { if (run === my) fallbackTts(m, itemIndex); });
+        }
+        if (m === "item") {
+          try { items[itemIndex].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+        }
+        ui();
+      }
+
+      function fallbackTts(m, itemIndex) {
+        hushAudio();
+        if (!hasSynth) { stop(); return; }
+        var list = (m === "all") ? items.map(function (_, i) { return i; }) : [itemIndex];
+        startTts(list, m);
+      }
+
+      function speakNext(r) {
+        if (r !== run) return;
+        if (!chunks.length) {
+          if (!queue.length) { current = null; mode = null; engine = null; ui(); return; }
+          current = queue.shift();
+          chunks = splitText(textOf(items[current]));
+          try { items[current].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+        }
+        var u = new SpeechSynthesisUtterance(chunks.shift());
+        u.lang = "pt-BR";
+        if (voice) u.voice = voice;
+        u.rate = 1;
+        u.onend = function () { if (r === run) speakNext(r); };
+        u.onerror = function () { if (r === run) stop(); };
+        synth.speak(u);
+        ui();
+      }
+
+      function startTts(list, m) {
+        run++;
+        pauseVideos();
+        hushAudio();
+        if (speakTimer) clearTimeout(speakTimer);
+        if (hasSynth) { try { synth.cancel(); } catch (e) {} }
+        engine = "tts";
+        mode = m;
+        queue = list.slice();
+        chunks = [];
+        current = null;
+        speakTimer = setTimeout(function () { speakNext(run); }, 80);
+        ui();
+      }
+
+      function startAll() {
+        if (mode === "all" && engine) { stop(); return; }
+        if (canAudio && audioOK && mp3All !== false) playMp3(allSrc(), "all", 0);
+        else if (hasSynth) startTts(items.map(function (_, i) { return i; }), "all");
+      }
+
+      function startItem(i) {
+        if (canAudio && audioOK && mp3Item[i] !== false) playMp3(itemSrc(i), "item", i);
+        else if (hasSynth) startTts([i], "item");
+      }
+
+      allBtn.addEventListener("click", startAll);
+      pauseBtn.addEventListener("click", function () {
+        if (engine === "mp3" && audio) {
+          if (audio.paused) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            audio.pause();
+          }
+          ui();
+        } else if (engine === "tts" && hasSynth) {
+          if (synth.paused) synth.resume(); else synth.pause();
+          ui();
+        }
+      });
+      stopBtn.addEventListener("click", stop);
+      window.addEventListener("pagehide", stop);
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("share-noticias");
+      if (!btn) return;
+      var BASE_URL = "https://noticias.pixelnexo.com.br/";
+      var seg = location.pathname.split("/").pop();
+      var PAGE_URL = (!seg || seg === "index.html") ? BASE_URL : BASE_URL + seg;
+      var SHARE_TITLE = "PixelNexo Notícias";
+      var SHARE_TEXT = "Boletim de notícias de Caetité e região";
+      var WA_TEXT = SHARE_TITLE + " — " + SHARE_TEXT + "\n" + PAGE_URL;
+      function openWhatsApp() {
+        window.open("https://wa.me/?text=" + encodeURIComponent(WA_TEXT), "_blank", "noopener");
+      }
+      btn.addEventListener("click", function () {
+        if (navigator.share) {
+          navigator.share({
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: PAGE_URL
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            openWhatsApp();
+          });
+        } else {
+          openWhatsApp();
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var DIA = document.body.getAttribute("data-dia");
+      var voltar = document.getElementById("voltar");
+      var hojeBtn = document.getElementById("hoje-btn");
+      var sel = document.getElementById("seletor-datas");
+      if (!voltar || !sel) return;
+      voltar.addEventListener("click", function (e) {
+        if (voltar.getAttribute("aria-disabled") === "true") e.preventDefault();
+      });
+      sel.addEventListener("change", function () { if (sel.value) window.location.href = sel.value; });
+      fetch("edicoes.json", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.dias || !d.dias.length) return;
+          var dias = d.dias.slice().sort(function (a, b) { return a.id < b.id ? 1 : (a.id > b.id ? -1 : 0); });
+          var hoje = d.hoje;
+          function href(x) { return x.id === hoje ? "./" : x.url; }
+          sel.innerHTML = "";
+          dias.forEach(function (x) {
+            var o = document.createElement("option");
+            o.value = href(x);
+            o.textContent = x.rotulo + (x.id === hoje ? " (hoje)" : "");
+            if (x.id === DIA) o.selected = true;
+            sel.appendChild(o);
+          });
+          var prev = null;
+          for (var i = 0; i < dias.length; i++) { if (dias[i].id < DIA) { prev = dias[i]; break; } }
+          if (prev) {
+            voltar.setAttribute("href", href(prev));
+            voltar.removeAttribute("aria-disabled");
+            voltar.removeAttribute("tabindex");
+          } else {
+            voltar.setAttribute("href", "#");
+            voltar.setAttribute("aria-disabled", "true");
+            voltar.setAttribute("tabindex", "-1");
+          }
+          if (hojeBtn) hojeBtn.hidden = (DIA === hoje);
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <script>
+    (function () {
+      // Botão Instalar (PWA). Cores do pixelnexo.com.br, ao lado do Compartilhar.
+      var btn = document.getElementById("install-noticias");
+      var hint = document.getElementById("install-hint");
+      var hintText = document.getElementById("install-hint-text");
+      var hintClose = document.getElementById("install-hint-close");
+      if (!btn || !hint) return;
+      var deferred = null;
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      function installed() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) ||
+          window.navigator.standalone === true;
+      }
+      function hide() { btn.hidden = true; hint.hidden = true; }
+      if (installed()) { hide(); return; }
+      btn.hidden = false;
+      if (navigator.getInstalledRelatedApps) {
+        navigator.getInstalledRelatedApps().then(function (apps) { if (apps && apps.length) hide(); }).catch(function () {});
+      }
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferred = e;
+        btn.hidden = false;
+      });
+      window.addEventListener("appinstalled", function () { deferred = null; hide(); });
+      function showHint() {
+        if (isIOS) {
+          hintText.innerHTML = "No iPhone ou iPad: toque em <strong>Compartilhar</strong> (o quadrado com a seta) e depois em <strong>“Adicionar à Tela de Início”</strong>.";
+        } else {
+          hintText.innerHTML = "Use o menu do navegador (⋮ ou ☰) e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.";
+        }
+        hint.hidden = false;
+      }
+      btn.addEventListener("click", function () {
+        if (deferred) {
+          var ev = deferred;
+          deferred = null;
+          try {
+            var r = ev.prompt();
+            if (r && r.catch) r.catch(function () { deferred = ev; showHint(); });
+            if (ev.userChoice) {
+              ev.userChoice.then(function (c) { if (c && c.outcome === "accepted") hide(); }).catch(function () {});
+            }
+          } catch (err) {
+            deferred = ev;
+            showHint();
+          }
+        } else if (hint.hidden) {
+          showHint();
+        } else {
+          hint.hidden = true;
+        }
+      });
+      hintClose.addEventListener("click", function () { hint.hidden = true; });
+    })();
+  </script>
+  <script>
+    // Curtiu / não curtiu: contagem visível para todos. Votos no Supabase (projeto pixelnexo-noticias,
+    // funções pn_votar e pn_contagem). Sem dado pessoal: o aparelho é um código aleatório guardado no navegador.
+    (function () {
+      var API = "https://rgrdanwveyruexzsbbuz.supabase.co/rest/v1/rpc/";
+      var KEY = "sb_publishable_eig_La5yFbsHEzKYZzQN2w_v849TpzP";
+      var DIA = document.body.getAttribute("data-dia");
+      var arts = Array.prototype.slice.call(document.querySelectorAll("article.item"));
+      if (!DIA || !arts.length || !window.fetch) return;
+
+      function store(k, v) {
+        try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+        return null;
+      }
+      function novoId() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
+        });
+      }
+      var aparelho = store("pn-aparelho");
+      if (!/^[0-9a-f-]{36}$/.test(aparelho || "")) { aparelho = novoId(); store("pn-aparelho", aparelho); }
+
+      function slug(t) {
+        return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "") || "item";
+      }
+      function rpc(fn, body) {
+        return fetch(API + fn, {
+          method: "POST",
+          headers: { "apikey": KEY, "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+
+      var porItem = {};
+      arts.forEach(function (a) {
+        var h = a.querySelector("h2");
+        if (!h) return;
+        var id = slug(h.textContent);
+        var box = document.createElement("div");
+        box.className = "votos";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", "Você curtiu esta notícia?");
+        box.innerHTML =
+          '<button type="button" class="voto-btn" data-v="1" aria-pressed="false" aria-label="Curtiu">👍 <span class="n"></span></button>' +
+          '<button type="button" class="voto-btn" data-v="-1" aria-pressed="false" aria-label="Não curtiu">👎 <span class="n"></span></button>';
+        var anchor = a.querySelector(".listen-btn") || a.querySelector("p.source");
+        anchor.after(box);
+        var st = { id: id, up: 0, down: 0, meu: parseInt(store("pn-voto:" + DIA + ":" + id) || "0", 10) || 0, box: box, busy: false };
+        porItem[id] = st;
+        box.addEventListener("click", function (ev) {
+          var b = ev.target.closest(".voto-btn");
+          if (!b || st.busy) return;
+          var v = parseInt(b.getAttribute("data-v"), 10);
+          var novo = (st.meu === v) ? 0 : v;
+          var antes = { up: st.up, down: st.down, meu: st.meu };
+          // mostra na hora; confirma com o servidor
+          if (st.meu === 1) st.up--; if (st.meu === -1) st.down--;
+          if (novo === 1) st.up++; if (novo === -1) st.down++;
+          st.meu = novo; pinta(st);
+          st.busy = true;
+          rpc("pn_votar", { p_dia: DIA, p_item: id, p_aparelho: aparelho, p_voto: novo })
+            .then(function (d) {
+              var r = d && d[0];
+              if (r) { st.up = +r.up; st.down = +r.down; }
+              store("pn-voto:" + DIA + ":" + id, novo ? String(novo) : null);
+            })
+            .catch(function () { st.up = antes.up; st.down = antes.down; st.meu = antes.meu; })
+            .then(function () { st.busy = false; pinta(st); });
+        });
+        pinta(st);
+      });
+
+      function pinta(st) {
+        var bs = st.box.querySelectorAll(".voto-btn");
+        bs[0].setAttribute("aria-pressed", st.meu === 1 ? "true" : "false");
+        bs[1].setAttribute("aria-pressed", st.meu === -1 ? "true" : "false");
+        bs[0].querySelector(".n").textContent = st.up > 0 ? st.up : "";
+        bs[1].querySelector(".n").textContent = st.down > 0 ? st.down : "";
+        bs[0].setAttribute("aria-label", "Curtiu" + (st.up ? " (" + st.up + ")" : ""));
+        bs[1].setAttribute("aria-label", "Não curtiu" + (st.down ? " (" + st.down + ")" : ""));
+      }
+
+      rpc("pn_contagem", { p_dia: DIA }).then(function (rows) {
+        (rows || []).forEach(function (r) {
+          var st = porItem[r.item];
+          if (st) { st.up = +r.up; st.down = +r.down; pinta(st); }
+        });
+      }).catch(function () {});
+    })();
+  </script>
+  <script>
+    // Avisos no celular (Web Push): só nas edições das 7h e das 14h. Inscrições no Supabase (pn_push_inscrever / pn_push_sair).
+    (function () {
+      var bar = document.getElementById("avisos-bar");
+      var btn = document.getElementById("avisos-btn");
+      var msg = document.getElementById("avisos-msg");
+      if (!bar || !btn) return;
+      var API = "https://rgrdanwveyruexzsbbuz.supabase.co/rest/v1/rpc/";
+      var KEY = "sb_publishable_eig_La5yFbsHEzKYZzQN2w_v849TpzP";
+      var VAPID = "BDh4Ja9HM5freM77cPOcBCyrOg7J6Amxn2jGr9Bwi5z1i50cHhnLeXkk666L8QV9QvXhcD5wcyqbW684LmTCizk";
+
+      var ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var instalado = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      var suporta = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+
+      function dizer(html) { msg.innerHTML = html; msg.hidden = !html; }
+      function estado(ligado) {
+        btn.setAttribute("aria-pressed", ligado ? "true" : "false");
+        btn.textContent = ligado ? "🔔 Avisos ligados" : "🔔 Receber avisos";
+      }
+      function rpc(fn, body) {
+        return fetch(API + fn, { method: "POST", headers: { "apikey": KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+      function chave(b64) {
+        var p = "=".repeat((4 - b64.length % 4) % 4);
+        var raw = atob((b64 + p).replace(/-/g, "+").replace(/_/g, "/"));
+        var out = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+      function salvar(sub) {
+        var j = sub.toJSON();
+        return rpc("pn_push_inscrever", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+      }
+
+      if (ios && !instalado) {
+        bar.hidden = false;
+        btn.addEventListener("click", function () {
+          dizer("No iPhone, os avisos funcionam no app instalado: toque em <strong>Compartilhar</strong> e em <strong>Adicionar à Tela de Início</strong>. Depois abra o PixelNexo pelo ícone e toque em Receber avisos.");
+        });
+        return;
+      }
+      if (!suporta) return;
+      bar.hidden = false;
+
+      var reg = null, sub = null, ocupado = false;
+      navigator.serviceWorker.ready.then(function (r) {
+        reg = r;
+        return r.pushManager.getSubscription();
+      }).then(function (s) {
+        sub = s;
+        estado(!!s);
+        if (s) salvar(s).catch(function () {}); // mantém a inscrição em dia no servidor
+      }).catch(function () {});
+
+      btn.addEventListener("click", function () {
+        if (ocupado) return;
+        if (Notification.permission === "denied") {
+          dizer("Os avisos estão <strong>bloqueados</strong> neste aparelho. Para liberar, abra as configurações do navegador ou do celular, procure Notificações e permita noticias.pixelnexo.com.br.");
+          return;
+        }
+        if (!reg) { dizer("Aguarde um instante e toque de novo."); return; }
+        ocupado = true;
+        if (sub) {
+          var ep = sub.endpoint;
+          sub.unsubscribe().then(function () {
+            sub = null; estado(false);
+            dizer("Avisos desligados. Você pode ligar de novo quando quiser.");
+            return rpc("pn_push_sair", { p_endpoint: ep });
+          }).catch(function () {}).then(function () { ocupado = false; });
+          return;
+        }
+        Notification.requestPermission().then(function (p) {
+          if (p !== "granted") { dizer("Sem permissão, não dá para mandar avisos. Se mudar de ideia, toque de novo."); return; }
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave(VAPID) }).then(function (s) {
+            sub = s; estado(true);
+            return salvar(s).then(function () {
+              dizer("Pronto! Você vai receber um aviso quando sair a <strong>edição das 7h</strong> e a <strong>das 14h</strong>.");
+            });
+          });
+        }).catch(function () {
+          dizer("Não consegui ligar os avisos agora. Tente de novo daqui a pouco.");
+        }).then(function () { ocupado = false; });
+      });
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { scope: "./" }));
+    }
+  </script>
+  <script src="atualizar.js" defer></script>
+</body>
+</html>
