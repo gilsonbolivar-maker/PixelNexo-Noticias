@@ -2,7 +2,10 @@
    Carregado por <script src="atualizar.js" defer> no index.html. Cria o próprio bloco e o próprio CSS,
    então sobrevive quando o Claude reescreve o index a cada edição.
    - GET  /api/status          (público)  hora e origem da última atualização, se tem busca rodando
-   - POST /api/atualizar       (Access)   dispara a busca extra; sem login, passa por /api/atualizar/entrar */
+   - POST /api/atualizar       (Access)   dispara a busca extra; sem login, passa por /api/atualizar/entrar
+   O botão só aparece para o dono (6/12/2026, pedido do Gilson): flag "pn_dono" no localStorage.
+   Liga: abrir /?dono=1, ou tocar 5 vezes seguidas na marca "PixelNexo Notícias" (funciona no PWA), ou voltar do login
+   (/?atualizar=1). Desliga: /?dono=0 ou os mesmos 5 toques. A previsão do tempo aparece para todos. */
 (function () {
   "use strict";
   var TZ = "America/Bahia";
@@ -11,6 +14,32 @@
   var minha = false;          // a busca em andamento foi disparada daqui
   var minhaDesde = 0;
   var timer = null;
+  var FLAG = "pn_dono";
+
+  function ehDono() { try { return localStorage.getItem(FLAG) === "1"; } catch (e) { return false; } }
+  function gravarDono(v) { try { if (v) localStorage.setItem(FLAG, "1"); else localStorage.removeItem(FLAG); } catch (e) {} }
+  function limparUrl() {
+    if (window.history && history.replaceState) {
+      var q = location.search.replace(/([?&])(dono|atualizar)=[^&]*(&|$)/g, function (m, a, k, b) { return b ? a : ""; });
+      q = q.replace(/[?&]$/, "");
+      history.replaceState(null, "", location.pathname + q + location.hash);
+    }
+  }
+  /* 5 toques seguidos (em 4 s) na marca ligam/desligam o botão neste aparelho. Só visual: o disparo é protegido no servidor. */
+  function gestoDono() {
+    var w = document.querySelector(".wordmark");
+    var alvo = w && w.parentNode ? w.parentNode : null;
+    if (!alvo) return;
+    alvo.style.touchAction = "manipulation";
+    var n = 0, t0 = 0;
+    alvo.addEventListener("click", function () {
+      var agora = Date.now();
+      if (agora - t0 > 4000) n = 0;
+      if (n === 0) t0 = agora;
+      n++;
+      if (n >= 5) { n = 0; gravarDono(!ehDono()); location.reload(); }
+    });
+  }
 
   function css() {
     var s = document.createElement("style");
@@ -218,12 +247,16 @@
 
   function iniciar() {
     if (document.getElementById("pn-atualizar")) return;
-    css(); carregarClima(); montar(); pintarEstado();
     var auto = /[?&]atualizar=1(&|$)/.test(location.search);
-    if (auto && window.history && history.replaceState) {
-      history.replaceState(null, "", location.pathname + location.hash);
+    var donoUrl = (location.search.match(/[?&]dono=([01])(&|$)/) || [])[1];
+    if (donoUrl === "1" || auto) gravarDono(true);   // voltou do login do Access ou abriu /?dono=1
+    else if (donoUrl === "0") gravarDono(false);
+    if (donoUrl || auto) limparUrl();
+    css(); carregarClima(); gestoDono();
+    if (ehDono()) {
+      montar(); pintarEstado();
+      buscarStatus().then(function () { if (auto) clicar(true); });
     }
-    buscarStatus().then(function () { if (auto) clicar(true); });
     iniciarChecagemPagina();
   }
 
