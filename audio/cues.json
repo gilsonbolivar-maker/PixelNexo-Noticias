@@ -1,50 +1,85 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 6.725533,
-    "duration": 6.725533
+    "end": 6.690703,
+    "duration": 6.690703
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 7.226,
-      "end": 47.789,
-      "duration": 40.564
+      "start": 7.191,
+      "end": 46.021,
+      "duration": 38.83
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 48.439,
-      "end": 100.495,
-      "duration": 52.056
+      "start": 46.671,
+      "end": 108.189,
+      "duration": 61.518
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 101.145,
-      "end": 146.723,
-      "duration": 45.578
+      "start": 108.839,
+      "end": 140.75,
+      "duration": 31.911
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 147.373,
-      "end": 193.785,
-      "duration": 46.412
+      "start": 141.4,
+      "end": 162.083,
+      "duration": 20.682
     },
     {
       "index": 4,
       "file": "item-05",
-      "start": 194.435,
-      "end": 246.761,
-      "duration": 52.326
+      "start": 162.733,
+      "end": 196.315,
+      "duration": 33.583
+    },
+    {
+      "index": 5,
+      "file": "item-06",
+      "start": 196.965,
+      "end": 237.68,
+      "duration": 40.715
+    },
+    {
+      "index": 6,
+      "file": "item-07",
+      "start": 238.33,
+      "end": 290.641,
+      "duration": 52.311
+    },
+    {
+      "index": 7,
+      "file": "item-08",
+      "start": 291.291,
+      "end": 337.113,
+      "duration": 45.821
+    },
+    {
+      "index": 8,
+      "file": "item-09",
+      "start": 337.763,
+      "end": 384.279,
+      "duration": 46.516
+    },
+    {
+      "index": 9,
+      "file": "item-10",
+      "start": 384.929,
+      "end": 437.29,
+      "duration": 52.361
     }
   ],
-  "total": 247.111,
+  "total": 437.64,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-06",
-  "itens": 5,
-  "versao": "20261206-071327"
+  "itens": 10,
+  "versao": "20261206-170702"
 }
