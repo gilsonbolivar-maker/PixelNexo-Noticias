@@ -59,22 +59,57 @@
       ".pn-atu-ultima{margin:.55rem 0 0;font-size:.92rem;color:var(--body,#F3EEE4)}" +
       ".pn-atu-msg{margin:.35rem 0 0;font-size:.9rem;color:var(--gold,#F5C518);min-height:1.2em}" +
       ".pn-atu-msg.aviso{color:#F6D732;font-weight:600}" +
-      ".pn-clima{margin:0 0 1.1rem;padding:.8rem .9rem .7rem;border:1px solid var(--rule,rgba(245,197,24,.35));border-radius:14px;background:rgba(245,197,24,.04)}" +
+      ".pn-clima{margin:0 0 1.1rem;padding:.8rem .9rem .75rem;border:1px solid var(--rule,rgba(245,197,24,.35));border-radius:16px;background:linear-gradient(155deg,rgba(245,197,24,.10),rgba(245,197,24,.025) 52%,rgba(150,90,210,.12))}" +
       ".pn-clima[hidden]{display:none}" +
-      ".pn-clima-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem .8rem;margin-bottom:.55rem}" +
+      ".pn-clima-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.15rem .8rem;margin-bottom:.55rem}" +
       ".pn-clima-tit{margin:0;font:800 .78rem 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#F5C518)}" +
-      ".pn-clima-hora{font-size:.8rem;color:var(--muted,#C9C0B3)}" +
+      ".pn-clima-hora{font-size:.78rem;color:var(--muted,#C9C0B3)}" +
+      ".pn-cl-agora{display:flex;align-items:center;gap:.75rem}" +
+      ".pn-cl-ico{font-size:2.7rem;line-height:1;flex:none}" +
+      ".pn-cl-temp{font:800 2.7rem/1 'Montserrat',sans-serif;color:var(--body,#F3EEE4);flex:none}" +
+      ".pn-cl-txt{min-width:0}" +
+      ".pn-cl-cond{font-size:1rem;font-weight:700;color:var(--body,#F3EEE4);line-height:1.2}" +
+      ".pn-cl-sub{font-size:.8rem;color:var(--muted,#C9C0B3);line-height:1.35;margin-top:.1rem}" +
+      ".pn-cl-sub b{color:var(--gold,#F5C518);font-weight:700}" +
+      ".pn-cl-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin:.7rem 0 .55rem}" +
+      "@media (min-width:560px){.pn-cl-chips{grid-template-columns:repeat(4,minmax(0,1fr))}}" +
+      ".pn-cl-chip{display:flex;align-items:center;gap:.45rem;padding:.38rem .55rem;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(245,197,24,.12);min-width:0}" +
+      ".pn-cl-chip i{font-style:normal;font-size:1.15rem;line-height:1;flex:none}" +
+      ".pn-cl-chip span{display:block;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#C9C0B3);line-height:1.1}" +
+      ".pn-cl-chip strong{display:block;font-size:.88rem;font-weight:700;color:var(--body,#F3EEE4);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".pn-clima-dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}" +
-      "@media (max-width:480px){.pn-clima{padding:.7rem .55rem .6rem}.pn-clima-dia{padding:.4rem .1rem}.pn-clima-nome{font-size:.68rem}.pn-clima-ico{font-size:1.2rem}.pn-clima-t{font-size:.84rem}.pn-clima-cond{font-size:.64rem}.pn-clima-chuva{font-size:.68rem}}" +
-      ".pn-clima-dia{text-align:center;padding:.45rem .2rem;border-radius:10px;border:1px solid transparent;color:var(--body,#F3EEE4)}" +
+      "@media (max-width:480px){.pn-clima{padding:.7rem .6rem .65rem}.pn-clima-dia{padding:.4rem .1rem}.pn-clima-nome{font-size:.68rem}.pn-clima-ico{font-size:1.2rem}.pn-clima-t{font-size:.84rem}.pn-clima-chuva{font-size:.68rem}.pn-cl-ico,.pn-cl-temp{font-size:2.3rem}}" +
+      ".pn-clima-dia{text-align:center;padding:.4rem .2rem;border-radius:10px;border:1px solid transparent;color:var(--body,#F3EEE4)}" +
       ".pn-clima-dia.hoje{border-color:var(--gold,#F5C518);background:rgba(245,197,24,.09)}" +
-      ".pn-clima-nome{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#C9C0B3)}" +
+      ".pn-clima-nome{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#C9C0B3)}" +
       ".pn-clima-dia.hoje .pn-clima-nome{color:var(--gold,#F5C518)}" +
-      ".pn-clima-ico{font-size:1.45rem;line-height:1.5}" +
-      ".pn-clima-t{font-size:.95rem;font-weight:600}.pn-clima-t small{font-weight:400;color:var(--muted,#C9C0B3)}" +
-      ".pn-clima-cond{font-size:.72rem;color:var(--muted,#C9C0B3);min-height:2em;line-height:1.15}" +
-      ".pn-clima-chuva{font-size:.78rem;color:#9fd0ff}" +
-      ".pn-clima-fonte{margin:.5rem 0 0;font-size:.74rem;color:var(--muted,#C9C0B3)}" +
+      ".pn-clima-ico{font-size:1.4rem;line-height:1.45}" +
+      ".pn-clima-t{font-size:.93rem;font-weight:700}.pn-clima-t small{font-weight:400;color:var(--muted,#C9C0B3)}" +
+      ".pn-clima-chuva{font-size:.76rem;color:#9fd0ff;min-height:1.1em}" +
+      ".pn-cl-det{margin-top:.55rem;border-top:1px solid rgba(245,197,24,.18)}" +
+      ".pn-cl-det>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;gap:.4rem;font:700 .86rem 'Source Sans 3',sans-serif;color:var(--gold,#F5C518);-webkit-tap-highlight-color:transparent}" +
+      ".pn-cl-det>summary::-webkit-details-marker{display:none}" +
+      ".pn-cl-det>summary::after{content:'▾';font-size:.9rem;transition:transform .2s}" +
+      ".pn-cl-det[open]>summary::after{transform:rotate(180deg)}" +
+      ".pn-cl-det>summary:focus-visible{outline:2px solid #F0D862;outline-offset:2px;border-radius:8px}" +
+      ".pn-cl-h3{margin:.35rem 0 .35rem;font:800 .7rem 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#F5C518)}" +
+      ".pn-cl-horas{display:flex;gap:.3rem;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}" +
+      ".pn-cl-h{flex:0 0 3.6rem;text-align:center;padding:.35rem .1rem;border-radius:10px;background:rgba(255,255,255,.045);color:var(--body,#F3EEE4)}" +
+      ".pn-cl-h b{display:block;font-size:.72rem;font-weight:600;color:var(--muted,#C9C0B3)}" +
+      ".pn-cl-h em{display:block;font-style:normal;font-size:1.25rem;line-height:1.5}" +
+      ".pn-cl-h strong{display:block;font-size:.9rem}" +
+      ".pn-cl-h small{display:block;font-size:.68rem;color:#9fd0ff;min-height:1em}" +
+      ".pn-cl-sol{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:.55rem 0 .1rem;font-size:.86rem;color:var(--body,#F3EEE4)}" +
+      ".pn-cl-lista{display:grid;gap:.2rem}" +
+      ".pn-cl-lin{display:grid;grid-template-columns:3.1rem 1.7rem minmax(0,1fr) auto;align-items:center;gap:.4rem;padding:.32rem .45rem;border-radius:9px;background:rgba(255,255,255,.035);font-size:.84rem;color:var(--body,#F3EEE4)}" +
+      ".pn-cl-lin.hoje{background:rgba(245,197,24,.09);box-shadow:inset 0 0 0 1px var(--gold,#F5C518)}" +
+      ".pn-cl-lin b{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#C9C0B3)}" +
+      ".pn-cl-lin.hoje b{color:var(--gold,#F5C518)}" +
+      ".pn-cl-lin em{font-style:normal;font-size:1.25rem;text-align:center}" +
+      ".pn-cl-lin span{font-size:.74rem;color:var(--muted,#C9C0B3);min-width:0}" +
+      ".pn-cl-lin span u{text-decoration:none;color:#9fd0ff}" +
+      ".pn-cl-lin strong{font-size:.9rem;white-space:nowrap}.pn-cl-lin strong small{font-weight:400;color:var(--muted,#C9C0B3)}" +
+      ".pn-clima-fonte{margin:.45rem 0 0;font-size:.72rem;color:var(--muted,#C9C0B3)}" +
       ".pn-clima-fonte a{color:var(--gold,#F5C518)}"+ ".pn-novas{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:center;padding:.45rem .7rem;background:var(--gold,#F5C518);box-shadow:0 2px 10px rgba(0,0,0,.28)}"+ ".pn-novas-btn{font:700 1rem 'Source Sans 3',sans-serif;color:var(--bg,#16081F);background:transparent;border:0;min-height:44px;padding:.2rem .8rem;cursor:pointer}";
     document.head.appendChild(s);
   }
@@ -208,6 +243,19 @@
     if (Math.round((d - a) / 864e5) === 1) return "Amanhã";
     return new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", weekday: "short" }).format(d).replace(".", "");
   }
+  function ok(v) { return typeof v === "number" && isFinite(v); }
+  function fnum(v, d) { return v.toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function dirVento(g) { return ok(g) ? ["N", "NE", "L", "SE", "S", "SO", "O", "NO"][Math.round(g / 45) % 8] : ""; }
+  function nivelUv(u) { return u < 3 ? "baixo" : u < 6 ? "moderado" : u < 8 ? "alto" : u < 11 ? "muito alto" : "extremo"; }
+  function hhmmIso(t) { return typeof t === "string" ? t.slice(11, 16) : ""; }
+  function iconeClima(cod, noite) {
+    if (noite && (cod === 0 || cod === 1)) return "🌙";
+    if (noite && cod === 2) return "☁️";
+    return (WMO[cod] || ["🌡️"])[0];
+  }
+  function chipClima(ico, rot, val) {
+    return '<div class="pn-cl-chip"><i aria-hidden="true">' + ico + "</i><div><span>" + rot + "</span><strong>" + val + "</strong></div></div>";
+  }
   function pintarClima(c) {
     if (!c || !c.dias || !c.dias.length) return;
     var q = document.getElementById("pn-clima");
@@ -220,22 +268,74 @@
     var hojeBahia = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     var dias = c.dias.filter(function (d) { return d.data >= hojeBahia; });
     if (!dias.length) dias = c.dias;
-    var html = "";
-    dias.slice(0, 5).forEach(function (d, i) {
+    var a = c.agora || {};
+    var hoje = dias[0] && dias[0].data === hojeBahia ? dias[0] : null;
+    var noite = a.dia === 0;
+    var h = "";
+
+    /* resumo: agora */
+    if (ok(a.temp)) {
+      var w0 = WMO[a.codigo] || ["🌡️", "—"];
+      var sub = [];
+      if (ok(a.sensacao)) sub.push("Sensação <b>" + a.sensacao + "°</b>");
+      if (hoje) sub.push("Máx <b>" + hoje.max + "°</b> · Mín <b>" + hoje.min + "°</b>");
+      h += '<div class="pn-cl-agora"><div class="pn-cl-ico" aria-hidden="true">' + iconeClima(a.codigo, noite) + "</div>" +
+        '<div class="pn-cl-temp" aria-label="Agora ' + a.temp + ' graus">' + a.temp + "°</div>" +
+        '<div class="pn-cl-txt"><div class="pn-cl-cond">' + esc(w0[1]) + '</div><div class="pn-cl-sub">' + sub.join(" · ") + "</div></div></div>";
+    }
+    /* chips */
+    var chips = "";
+    if (ok(a.umidade)) chips += chipClima("💧", "Umidade", a.umidade + "%");
+    if (ok(a.vento)) chips += chipClima("💨", "Vento", Math.round(a.vento) + " km/h " + dirVento(a.direcao));
+    if (hoje && hoje.chuva != null) chips += chipClima("☔", "Chuva hoje", hoje.chuva + "%" + (ok(hoje.chuva_mm) ? " · " + fnum(hoje.chuva_mm, 1) + " mm" : ""));
+    if (hoje && ok(hoje.uv)) chips += chipClima("☀️", "Índice UV", fnum(hoje.uv, 1) + " · " + nivelUv(hoje.uv));
+    if (chips) h += '<div class="pn-cl-chips">' + chips + "</div>";
+
+    /* próximos 5 dias (compacto) */
+    var mini = "";
+    dias.slice(0, 5).forEach(function (d) {
       var w = WMO[d.codigo] || ["🌡️", "—"];
-      html += '<div class="pn-clima-dia' + (d.data === hojeBahia ? " hoje" : "") + '">' +
-        '<div class="pn-clima-nome">' + esc(nomeDia(d.data, i, hojeBahia)) + "</div>" +
+      mini += '<div class="pn-clima-dia' + (d.data === hojeBahia ? " hoje" : "") + '" title="' + esc(w[1]) + '">' +
+        '<div class="pn-clima-nome">' + esc(nomeDia(d.data, 0, hojeBahia)) + "</div>" +
         '<div class="pn-clima-ico" aria-hidden="true">' + w[0] + "</div>" +
         '<div class="pn-clima-t">' + d.max + "° <small>" + d.min + "°</small></div>" +
-        '<div class="pn-clima-cond">' + esc(w[1]) + "</div>" +
-        '<div class="pn-clima-chuva">' + (d.chuva == null ? "" : "chuva " + d.chuva + "%") + "</div></div>";
+        '<div class="pn-clima-chuva">' + (d.chuva == null ? "" : "☔ " + d.chuva + "%") + "</div></div>";
     });
+    h += '<div class="pn-clima-dias">' + mini + "</div>";
+
+    /* detalhes expansíveis: próximas horas, sol, 7 dias */
+    var det = "";
+    if (c.horas && c.horas.length) {
+      var hs = "";
+      c.horas.forEach(function (x) {
+        hs += '<div class="pn-cl-h"><b>' + esc(x.h) + 'h</b><em aria-hidden="true">' + iconeClima(x.c, x.n) + "</em><strong>" + x.t + "°</strong>" +
+          "<small>" + (x.p ? x.p + "%" : "") + "</small></div>";
+      });
+      det += '<h3 class="pn-cl-h3">Próximas horas</h3><div class="pn-cl-horas">' + hs + "</div>";
+    }
+    if (hoje && (hoje.nasce || hoje.poe)) {
+      det += '<div class="pn-cl-sol">' + (hoje.nasce ? "<span>🌅 Nascer do sol <b>" + esc(hoje.nasce) + "</b></span>" : "") +
+        (hoje.poe ? "<span>🌇 Pôr do sol <b>" + esc(hoje.poe) + "</b></span>" : "") + "</div>";
+    }
+    var lin = "";
+    dias.slice(0, 7).forEach(function (d) {
+      var w = WMO[d.codigo] || ["🌡️", "—"];
+      var info = [esc(w[1])];
+      var ex = [];
+      if (d.chuva != null) ex.push("<u>☔ " + d.chuva + "%" + (ok(d.chuva_mm) && d.chuva_mm > 0 ? " · " + fnum(d.chuva_mm, 1) + " mm" : "") + "</u>");
+      if (ok(d.uv)) ex.push("UV " + fnum(d.uv, 0));
+      if (ok(d.vento_max)) ex.push("💨 " + Math.round(d.vento_max));
+      lin += '<div class="pn-cl-lin' + (d.data === hojeBahia ? " hoje" : "") + '"><b>' + esc(nomeDia(d.data, 0, hojeBahia)) + "</b><em aria-hidden=\"true\">" + w[0] + "</em>" +
+        "<span>" + info.join("") + (ex.length ? "<br>" + ex.join(" · ") : "") + "</span><strong>" + d.max + "° <small>" + d.min + "°</small></strong></div>";
+    });
+    det += '<h3 class="pn-cl-h3">Próximos dias</h3><div class="pn-cl-lista">' + lin + "</div>";
+    h += '<details class="pn-cl-det"' + (q.querySelector("details[open]") ? " open" : "") + "><summary>Ver detalhes</summary>" + det + "</details>";
+
     var f = c.fonte || {};
     q.innerHTML =
       '<div class="pn-clima-top"><h2 class="pn-clima-tit">Previsão do tempo · ' + esc(c.local || "Caetité, BA") + "</h2>" +
-      '<span class="pn-clima-hora">' + (c.agora ? "agora " + c.agora.temp + "° · " : "") + "Atualizado às " + esc(c.atualizado_hhmm || "") + "</span></div>" +
-      '<div class="pn-clima-dias">' + html + "</div>" +
-      '<p class="pn-clima-fonte">Máxima e mínima do dia e chance de chuva. Fonte: <a href="' + esc(f.url || "https://open-meteo.com/") +
+      '<span class="pn-clima-hora">Atualizado às ' + esc(c.atualizado_hhmm || "") + "</span></div>" + h +
+      '<p class="pn-clima-fonte">Vento em km/h (direção de onde sopra). Fonte: <a href="' + esc(f.url || "https://open-meteo.com/") +
       '" target="_blank" rel="noopener">' + esc(f.nome || "Open-Meteo") + "</a></p>";
   }
   function carregarClima() {
