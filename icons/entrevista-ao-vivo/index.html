@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrevista PixelNexo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: redação ágil, direta, de repórter na rua
+   IDEA: o bloco de anotações do repórter — uma pergunta por folha
+   PICTURE: a folha da pergunta atual, grande, com o botão de microfone
+   COLOUR and TYPE: papel branco, tinta quase preta, vermelho de manchete; Archivo + Inter
+   LAYOUT: cabeçalho de jornal, 4 etapas em abas, uma etapa por vez, coluna única */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121314);--paper:light-dark(#ffffff,#1c1d1f);--ink:light-dark(#141414,#efefec);--mute:light-dark(#5d5f63,#a4a6aa);--line:light-dark(#dedfdb,#33353a);--red:light-dark(#c8102e,#ff4d5e);--redsoft:light-dark(#fde8eb,#3a1a1f);--ok:light-dark(#1d7a46,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{background:var(--ink);color:var(--bg);padding:18px max(5vw,16px) 0}
+.mast .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:980px;margin:auto}
+.mast h1{font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:-.01em}
+.mast h1 span{color:var(--red)}
+.mast .sub{font-size:14px;opacity:.75}
+.steps{display:flex;gap:4px;max-width:980px;margin:14px auto 0;overflow-x:auto}
+.steps button{flex:1 0 auto;min-height:48px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--bg);opacity:.7;font-weight:600;padding:8px 14px;cursor:pointer}
+.steps button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;margin-right:6px;font-size:13px}
+.steps button[aria-current=true]{background:var(--bg);color:var(--ink);opacity:1}
+.steps button[aria-current=true] b{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<header class="mast">
+  <div class="top">
+    <h1>Notícias <span>PixelNexo</span></h1>
+    <div class="sub">Bloco de entrevista · <span id="saveState">rascunho neste aparelho</span></div>
+  </div>
+  <nav class="steps" id="steps">
+    <button data-v="ficha"><b>1</b>Ficha</button>
+    <button data-v="roteiro"><b>2</b>Perguntas</button>
+    <button data-v="entrevista"><b>3</b>Entrevista</button>
+    <button data-v="materia"><b>4</b>Matéria</button>
+  </nav>
+</header>
+
+<style>
+main{max-width:980px;margin:auto;padding:24px max(4vw,14px) 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 1px 0 var(--line)}
+.goal{display:flex;gap:10px;align-items:flex-start;background:var(--redsoft);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:15px}
+.goal strong{color:var(--red);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=text],input[type=date],textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+textarea{resize:vertical}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}
+.check input{width:24px;height:24px;accent-color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.row .sp{flex:1}
+h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:14px}
+.hint{color:var(--mute);font-size:14px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+
+<section class="view" id="v-ficha">
+  <div class="goal"><strong>Agora:</strong><span>preencha quem é a pessoa e qual é a pauta. Só o nome é obrigatório.</span></div>
+  <div class="card">
+    <h2>Ficha da entrevista</h2>
+    <form class="grid" id="fichaForm" autocomplete="off">
+      <div><label for="f-nome">Nome do entrevistado *</label><input type="text" id="f-nome" name="nome" placeholder="Ex.: Maria da Silva"></div>
+      <div><label for="f-funcao">Quem é / o que faz</label><input type="text" id="f-funcao" name="funcao" placeholder="Ex.: comerciante, presidente da associação"></div>
+      <div><label for="f-local">Local</label><input type="text" id="f-local" name="local" placeholder="Ex.: Caetité (BA)"></div>
+      <div><label for="f-data">Data</label><input type="date" id="f-data" name="data"></div>
+      <div class="full"><label for="f-pauta">Pauta (sobre o que é a matéria)</label><textarea id="f-pauta" name="pauta" rows="2" placeholder="Ex.: reabertura da feira livre depois da reforma"></textarea></div>
+      <div class="full"><label class="check"><input type="checkbox" id="f-aut" name="autorizou"> A pessoa autorizou a publicação da entrevista</label></div>
+    </form>
+    <div class="row"><span class="sp"></span><button class="btn pri" data-go="roteiro">Próximo: perguntas →</button></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Minhas entrevistas</h2>
+    <div id="lista" class="hint">Nenhuma entrevista salva ainda.</div>
+    <div class="row"><button class="btn" id="nova">+ Começar entrevista nova</button></div>
+  </div>
+</section>
+
+<style>
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qlist li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:start}
+.qlist .n{font-family:Archivo;font-weight:800;color:var(--red);font-size:20px;padding-top:8px;text-align:center}
+.qlist textarea{min-height:48px}
+.ic{display:flex;gap:4px}
+.ic button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);padding:6px 14px;cursor:pointer;font-weight:500}
+</style>
+<section class="view" id="v-roteiro">
+  <div class="goal"><strong>Agora:</strong><span>monte o roteiro. Escolha um modelo e ajuste as perguntas do seu jeito.</span></div>
+  <div class="card">
+    <h2>Perguntas</h2>
+    <div class="presets" id="presets"></div>
+    <ol class="qlist" id="qlist"></ol>
+    <div class="row">
+      <button class="btn" id="addQ">+ Pergunta</button>
+      <span class="sp"></span>
+      <button class="btn pri" data-go="entrevista">Começar entrevista →</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,40px);position:relative;
+  background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);background-position:0 120px}
+.sheet::before{content:"";position:absolute;left:clamp(10px,2vw,22px);top:0;bottom:0;border-left:2px solid var(--red);opacity:.35}
+.qmeta{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--mute);font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:10px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qtext{font-family:Archivo;font-weight:700;font-size:clamp(24px,4.2vw,40px);line-height:1.12;margin-bottom:22px}
+.mic{display:flex;gap:16px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.micBtn{width:84px;height:84px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px color-mix(in srgb,var(--red) 35%,transparent)}
+.micBtn svg{width:36px;height:36px}
+.micBtn.live{animation:pulse 1.3s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}50%{box-shadow:0 0 0 16px transparent}}
+.micState{font-weight:600}
+.partial{color:var(--mute);font-style:italic;min-height:1.5em;margin-bottom:8px}
+#resp{min-height:180px;background:transparent;line-height:1.6}
+.nav3{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nav3 .sp{flex:1}
+.empty{padding:30px;text-align:center}
+</style>
+<section class="view" id="v-entrevista">
+  <div class="goal"><strong>Agora:</strong><span>leia a pergunta, toque no microfone e deixe a pessoa falar. Você pode corrigir o texto depois.</span></div>
+  <div class="sheet" id="sheet">
+    <div class="qmeta"><span id="qNum">Pergunta 1 de 5</span><span id="qWho"></span></div>
+    <div class="bar"><i id="qBar" style="width:0"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div class="mic" id="micBox" hidden>
+      <button class="micBtn" id="micBtn" aria-label="Gravar resposta por voz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <div><div class="micState" id="micState">Toque para gravar a resposta</div><div class="hint">O texto aparece abaixo enquanto a pessoa fala.</div></div>
+    </div>
+    <p class="hint" id="micNo">Dica: aqui o microfone do app não está disponível. Use o <b>microfone do teclado do celular</b> dentro da caixa de resposta.</p>
+    <div class="partial" id="partial"></div>
+    <label for="resp">Resposta</label>
+    <textarea id="resp" placeholder="A resposta aparece aqui. Você também pode digitar."></textarea>
+    <div class="nav3">
+      <button class="btn" id="prevQ">← Anterior</button>
+      <span class="sp"></span>
+      <button class="btn pri" id="nextQ">Próxima →</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:120px;font-size:16px}
+.out.art{font-family:Inter;line-height:1.65}
+.tabs2{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs2 button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.tabs2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.warn{color:var(--red);font-weight:600}
+</style>
+<section class="view" id="v-materia">
+  <div class="goal"><strong>Agora:</strong><span id="goalMat">confira a transcrição. Depois toque em <b>Escrever matéria</b> para o Claude montar o texto do jornal.</span></div>
+  <div class="card">
+    <h2 id="mTitle">Resultado</h2>
+    <p class="warn" id="autWarn" hidden>Atenção: a autorização de publicação não foi marcada na ficha.</p>
+    <div class="tabs2">
+      <button id="tTrans" aria-pressed="true">Transcrição</button>
+      <button id="tMat" aria-pressed="false">Matéria</button>
+    </div>
+    <div id="pTrans"><div class="out" id="trans"></div></div>
+    <div id="pMat" hidden>
+      <div class="out art" id="mat">A matéria ainda não foi escrita.</div>
+      <p class="hint">O Claude usa só o que foi dito na entrevista. Revise antes de publicar.</p>
+    </div>
+    <div class="row">
+      <button class="btn pri" id="gerar">Escrever matéria</button>
+      <button class="btn" id="copiar">Copiar</button>
+      <button class="btn" id="baixar" hidden>Baixar .txt</button>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const PRESETS={
+  'Perfil de pessoa':['Quem é você e o que você faz?','Como essa história começou?','Qual foi o momento mais difícil até aqui?','Do que você mais se orgulha?','O que as pessoas ainda não sabem sobre o seu trabalho?','Que recado você deixa para quem está lendo?'],
+  'Fato ou acontecimento':['O que aconteceu, com suas palavras?','Quando e onde foi isso?','Quem foi afetado?','O que já foi feito para resolver?','O que você espera que aconteça agora?'],
+  'Evento ou festa':['Que evento é esse e desde quando ele acontece?','O que o público vai encontrar este ano?','Quem organiza e quem ajuda?','Qual a importância do evento para a cidade?','Data, horário e local: como participar?'],
+  'Comércio ou serviço':['Que negócio é esse e há quanto tempo existe?','O que vocês oferecem de diferente?','Como está o movimento hoje?','Quais os planos para o futuro?','Endereço e contato para os leitores?']
+};
+const novo=()=>({id:'e'+Date.now().toString(36),criado:new Date().toISOString(),ficha:{nome:'',funcao:'',local:'',data:hoje(),pauta:'',autorizou:false},perguntas:PRESETS['Perfil de pessoa'].map(q=>({q,a:''})),materia:''});
+let E=novo(),idx=0,view='ficha',db=null,col=null,lista={};
+try{const s=JSON.parse(localStorage.getItem('pxn-ent')||'null');if(s&&s.cur)E=s.cur;if(s&&s.lista)lista=s.lista}catch(e){}
+
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2200)};
+let saveT;
+function save(){
+  lista[E.id]={id:E.id,nome:E.ficha.nome,pauta:E.ficha.pauta,data:E.ficha.data,criado:E.criado};
+  try{localStorage.setItem('pxn-ent',JSON.stringify({cur:E,lista}))}catch(e){}
+  clearTimeout(saveT);
+  if(col&&E.ficha.nome.trim())saveT=setTimeout(()=>{col.doc(E.id).set(JSON.parse(JSON.stringify(E))).then(()=>{$('#saveState').textContent='salvo na sua conta'}).catch(()=>{$('#saveState').textContent='salvo neste aparelho'})},900);
+  renderLista();
+}
+
+function go(v){
+  if(v!=='ficha'&&!E.ficha.nome.trim()){toast('Escreva o nome do entrevistado primeiro');v='ficha';$('#f-nome').focus()}
+  view=v;
+  for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='v-'+v);
+  for(const b of document.querySelectorAll('#steps button'))b.setAttribute('aria-current',b.dataset.v===v);
+  if(v==='roteiro')renderQ();
+  if(v==='entrevista')renderSheet();
+  if(v==='materia')renderMat();
+  window.scrollTo({top:0});
+}
+
+/* Ficha */
+function fillFicha(){const f=E.ficha;$('#f-nome').value=f.nome;$('#f-funcao').value=f.funcao;$('#f-local').value=f.local;$('#f-data').value=f.data;$('#f-pauta').value=f.pauta;$('#f-aut').checked=!!f.autorizou}
+$('#fichaForm').addEventListener('input',e=>{const t=e.target;E.ficha[t.name]=t.type==='checkbox'?t.checked:t.value;save()});
+$('#fichaForm').addEventListener('submit',e=>e.preventDefault());
+function renderLista(){
+  const it=Object.values(lista).filter(x=>x.nome).sort((a,b)=>b.criado.localeCompare(a.criado));
+  $('#lista').innerHTML=it.length?it.map(x=>`<div class="row" style="margin-top:8px"><div class="sp"><b>${esc(x.nome)}</b><br><span class="hint">${esc(x.pauta||'sem pauta')} · ${esc(x.data||'')}</span></div>${x.id===E.id?'<span class="hint">aberta</span>':`<button class="btn" data-abrir="${esc(x.id)}">Abrir</button>`}</div>`).join(''):'Nenhuma entrevista salva ainda.';
+}
+$('#lista').addEventListener('click',async e=>{
+  const id=e.target.dataset.abrir;if(!id)return;
+  let d=null;
+  if(col){try{const s=await col.doc(id).get();d=s&&(typeof s.data==='function'?s.data():s)}catch(err){}}
+  if(!d){try{const s=JSON.parse(localStorage.getItem('pxn-ent-'+id)||'null');d=s}catch(err){}}
+  if(!d||!d.ficha){toast('Não consegui abrir essa entrevista');return}
+  try{localStorage.setItem('pxn-ent-'+E.id,JSON.stringify(E))}catch(err){}
+  E=d;idx=0;fillFicha();save();toast('Entrevista aberta');
+});
+$('#nova').addEventListener('click',()=>{try{localStorage.setItem('pxn-ent-'+E.id,JSON.stringify(E))}catch(e){}E=novo();idx=0;fillFicha();save();$('#f-nome').focus();toast('Entrevista nova')});
+
+/* Roteiro */
+$('#presets').innerHTML=Object.keys(PRESETS).map(k=>`<button data-p="${esc(k)}">${esc(k)}</button>`).join('');
+$('#presets').addEventListener('click',e=>{const k=e.target.dataset.p;if(!k)return;
+  const tem=E.perguntas.some(p=>p.a.trim());
+  if(tem){toast('Já há respostas: modelo não trocado');return}
+  E.perguntas=PRESETS[k].map(q=>({q,a:''}));save();renderQ();toast('Modelo: '+k)});
+function renderQ(){
+  $('#qlist').innerHTML=E.perguntas.map((p,i)=>`<li><span class="n">${i+1}</span><textarea data-i="${i}" rows="2" aria-label="Pergunta ${i+1}">${esc(p.q)}</textarea><span class="ic"><button data-up="${i}" aria-label="Subir">↑</button><button data-del="${i}" aria-label="Apagar">×</button></span></li>`).join('');
+}
+$('#qlist').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){E.perguntas[i].q=e.target.value;save()}});
+$('#qlist').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.del!=null){const i=+t.dataset.del;if(E.perguntas.length<2)return;E.perguntas.splice(i,1)}
+  if(t.dataset.up!=null){const i=+t.dataset.up;if(i<1)return;[E.perguntas[i-1],E.perguntas[i]]=[E.perguntas[i],E.perguntas[i-1]]}
+  save();renderQ()});
+$('#addQ').addEventListener('click',()=>{E.perguntas.push({q:'',a:''});save();renderQ();const tas=document.querySelectorAll('#qlist textarea');tas[tas.length-1].focus()});
+
+/* Entrevista */
+let dict=null,listening=false;
+function renderSheet(){
+  const ps=E.perguntas.filter(p=>p.q.trim());
+  if(!ps.length){$('#qText').textContent='Adicione pelo menos uma pergunta na etapa 2.';return}
+  if(idx>=E.perguntas.length)idx=E.perguntas.length-1;
+  const p=E.perguntas[idx],n=E.perguntas.length;
+  $('#qNum').textContent=`Pergunta ${idx+1} de ${n}`;
+  $('#qWho').textContent=E.ficha.nome;
+  $('#qBar').style.width=((idx+1)/n*100)+'%';
+  $('#qText').textContent=p.q||'(pergunta em branco)';
+  $('#resp').value=p.a;
+  $('#partial').textContent='';
+  $('#prevQ').disabled=idx===0;
+  $('#nextQ').textContent=idx===n-1?'Terminar →':'Próxima →';
+}
+$('#resp').addEventListener('input',()=>{E.perguntas[idx].a=$('#resp').value;save()});
+function appendText(t){const r=$('#resp');const cur=r.value.trim();r.value=(cur?cur+' ':'')+t.trim();E.perguntas[idx].a=r.value;save()}
+async function stopMic(){if(dict&&listening){try{await dict.stop()}catch(e){}}}
+$('#prevQ').addEventListener('click',async()=>{await stopMic();if(idx>0){idx--;renderSheet()}});
+$('#nextQ').addEventListener('click',async()=>{await stopMic();if(idx<E.perguntas.length-1){idx++;renderSheet()}else go('materia')});
+$('#micBtn').addEventListener('click',()=>{
+  if(!dict)return;
+  if(listening){dict.stop().catch(()=>{});return}
+  dict.start().catch(err=>{const c=err&&err.code||err&&err.message||'';
+    if(String(c).includes('not_granted')){$('#micBox').hidden=true;$('#micNo').hidden=false;toast('Microfone não autorizado — digite ou use o teclado')}
+    else toast('Não foi possível ligar o microfone')});
+});
+
+/* Matéria */
+function transcricao(){
+  const f=E.ficha;
+  const cab=[`ENTREVISTA — ${f.nome}`,f.funcao&&`Quem é: ${f.funcao}`,f.local&&`Local: ${f.local}`,f.data&&`Data: ${f.data.split('-').reverse().join('/')}`,f.pauta&&`Pauta: ${f.pauta}`,`Publicação autorizada: ${f.autorizou?'sim':'não informado'}`].filter(Boolean).join('\n');
+  const qa=E.perguntas.filter(p=>p.q.trim()).map((p,i)=>`P${i+1}: ${p.q}\nR: ${p.a.trim()||'(sem resposta)'}`).join('\n\n');
+  return cab+'\n\n'+qa;
+}
+let aba='trans';
+function setAba(a){aba=a;$('#tTrans').setAttribute('aria-pressed',a==='trans');$('#tMat').setAttribute('aria-pressed',a==='mat');$('#pTrans').hidden=a!=='trans';$('#pMat').hidden=a!=='mat'}
+$('#tTrans').addEventListener('click',()=>setAba('trans'));
+$('#tMat').addEventListener('click',()=>setAba('mat'));
+function renderMat(){
+  $('#mTitle').textContent='Entrevista com '+(E.ficha.nome||'—');
+  $('#autWarn').hidden=!!E.ficha.autorizou;
+  $('#trans').textContent=transcricao();
+  $('#mat').textContent=E.materia||'A matéria ainda não foi escrita.';
+}
+let sample=null,gerando=null;
+$('#gerar').addEventListener('click',async()=>{
+  if(!sample){toast('O Claude não está disponível nesta tela');return}
+  if(gerando){gerando.abort();return}
+  const respondidas=E.perguntas.filter(p=>p.a.trim());
+  if(!respondidas.length){toast('Ainda não há respostas');return}
+  setAba('mat');$('#mat').textContent='Escrevendo…';
+  gerando=new AbortController();$('#gerar').textContent='Parar';
+  const prompt=`Você é redator do portal Notícias PixelNexo. Escreva uma matéria jornalística em português do Brasil a partir da entrevista abaixo.
+Regras:
+- Use SOMENTE informações que estão na entrevista. Não invente fatos, números, datas, nomes ou falas.
+- Inclua citações diretas entre aspas, tiradas das respostas (pode corrigir erros de fala, sem mudar o sentido).
+- Formato: TÍTULO (uma linha), LINHA FINA (uma frase), depois o texto em parágrafos curtos, começando pelo lead (o quê, quem, onde, quando).
+- Tom claro, direto, para leitor comum. Entre 300 e 500 palavras.
+- Sem markdown, sem asteriscos, sem cabeçalhos além do título e da linha fina.
+
+${transcricao()}`;
+  try{
+    const r=await sample(prompt,{signal:gerando.signal,cache:false,onText:({text})=>{$('#mat').textContent=text}});
+    E.materia=r.text;save();$('#mat').textContent=r.text;toast('Matéria pronta');
+  }catch(err){
+    const c=err&&err.code;
+    if(c==='not_granted'){$('#gerar').hidden=true;$('#mat').textContent='Sem permissão para usar o Claude nesta página.'}
+    else if(err&&err.name==='AbortError'||c==='aborted'){$('#mat').textContent=E.materia||'Parado.'}
+    else $('#mat').textContent=(err&&err.text)||'Não consegui escrever agora. Tente de novo em instantes.';
+  }finally{gerando=null;$('#gerar').textContent=E.materia?'Reescrever matéria':'Escrever matéria'}
+});
+const textoAtual=()=>aba==='mat'&&E.materia?E.materia:transcricao();
+$('#copiar').addEventListener('click',()=>{navigator.clipboard.writeText(textoAtual()).then(()=>toast('Copiado')).catch(()=>toast('Não consegui copiar'))});
+let downloads=null;
+$('#baixar').addEventListener('click',async()=>{
+  if(!downloads)return;
+  const nome=(E.ficha.nome||'entrevista').normalize('NFD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').toLowerCase();
+  const txt=transcricao()+(E.materia?'\n\n———— MATÉRIA ————\n\n'+E.materia:'');
+  try{await downloads.save({filename:`entrevista-${nome}.txt`,data:txt})}
+  catch(err){try{await downloads.save({filename:`entrevista-${nome}.txt`,data:new Blob([txt],{type:'text/plain'})})}catch(e){toast('Download cancelado')}}
+});
+
+/* Navegação */
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+fillFicha();renderLista();go('ficha');
+$('#gerar').textContent=E.materia?'Reescrever matéria':'Escrever matéria';
+
+/* Fora do Claude (GitHub / site): microfone do navegador e download direto */
+if(!(window.claude&&claude.use)){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    let rec=null,quer=false;
+    const setL=v=>{listening=v;$('#micBtn').classList.toggle('live',v);$('#micState').textContent=v?'Gravando… toque para parar':'Toque para gravar a resposta'};
+    const novoRec=()=>{const r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=true;
+      r.onresult=ev=>{let parc='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)appendText(t);else parc+=t}$('#partial').textContent=parc};
+      r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){quer=false;toast('Microfone não autorizado')}};
+      r.onend=()=>{$('#partial').textContent='';if(quer){try{r.start()}catch(e){setL(false)}}else setL(false)};
+      return r};
+    dict={start:()=>new Promise((ok,no)=>{try{rec=novoRec();quer=true;rec.start();setL(true);ok()}catch(e){no(e)}}),
+          stop:()=>new Promise(ok=>{quer=false;try{rec&&rec.stop()}catch(e){}ok()})};
+    $('#micBox').hidden=false;$('#micNo').hidden=true;
+  }
+  downloads={save:({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);return Promise.resolve()}};
+  $('#baixar').hidden=false;
+  $('#gerar').hidden=true;
+  $('#goalMat').textContent='confira a transcrição. Toque em Copiar ou Baixar .txt e mande para o Claude escrever a matéria.';
+  $('#saveState').textContent='salvo neste aparelho';
+}
+
+/* Capacidades */
+if(window.claude&&claude.use){
+  claude.use('dictation').then(d=>{if(!d)return;dict=d;$('#micBox').hidden=false;$('#micNo').hidden=true;
+    d.onPartial(({text})=>{$('#partial').textContent=text});
+    d.onFinal(({text})=>{$('#partial').textContent='';if(text)appendText(text)});
+    d.onState(({state})=>{listening=state==='listening';$('#micBtn').classList.toggle('live',listening);$('#micState').textContent=listening?'Gravando… toque para parar':'Toque para gravar a resposta'});
+  }).catch(()=>{});
+  claude.use('sample').then(s=>{sample=s;if(!s)$('#gerar').hidden=true}).catch(()=>{});
+  claude.use('downloads').then(d=>{downloads=d;if(d)$('#baixar').hidden=false}).catch(()=>{});
+  Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{
+    if(!d||!u)return;db=d;const uid=await u.id();col=db.collection('data/users/'+uid);
+    try{const snap=await col.get();const docs=snap&&(snap.docs||snap)||[];
+      for(const x of docs){const v=typeof x.data==='function'?x.data():x;if(v&&v.ficha)lista[v.id]={id:v.id,nome:v.ficha.nome,pauta:v.ficha.pauta,data:v.ficha.data,criado:v.criado}}
+      $('#saveState').textContent='salvo na sua conta';renderLista();
+    }catch(e){}
+    save();
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
