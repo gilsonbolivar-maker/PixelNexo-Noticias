@@ -234,14 +234,14 @@ O Gilson pediu 👍 e 👎 abaixo de cada notícia, com a **contagem visível pa
 
 ## Avisos no celular (Web Push), desde 3 de dezembro de 2026
 
-O Gilson escolheu a **opção A**: avisar **só nas edições das 7h e das 14h**, no máximo 2 avisos por dia. Atualização extra, notícia da Redação e notícia que ele manda **não** geram aviso.
+O Gilson escolheu a **opção A**: avisar **só nas edições das 7h e das 14h** (desde 7/12/2026 também **das 19h**, no máximo 3 avisos por dia). Atualização extra, notícia da Redação e notícia que ele manda **não** geram aviso.
 
 - **Na página:** o botão "🔔 Receber avisos" (`#avisos-bar`, `#avisos-btn`, `#avisos-msg`) fica logo abaixo do "Ouvir o Boletim de Notícias". O `<script>` dos avisos fica no fim do `index.html`, antes do registro do service worker. **Ao reescrever o index, mantenha o botão, o CSS `.avisos-*` e esse script.**
 - No iPhone, os avisos só funcionam com o app instalado na tela inicial (iOS 16.4 ou mais novo); o botão explica isso. No Android e no computador, funcionam direto.
 - **`sw.js`:** os eventos `push` (mostra o aviso) e `notificationclick` (abre o boletim) ficam no fim do arquivo. Mantenha.
 - **Inscrições:** ficam no Supabase `pixelnexo-noticias`, tabela `pn_push`, com o endereço técnico do navegador e nenhum dado pessoal. O público só chama `pn_push_inscrever` e `pn_push_sair`. A lista só sai por `pn_push_listar`, com a senha.
-- **Envio:** `~/PixelNexo-Noticias-voz/push/enviar.js 07h|14h|teste [--seco]` (Node + `web-push`). As chaves VAPID e a senha ficam em `~/.config/pixelnexo/push.env` (fora do git, chmod 600); nunca copie esse arquivo para o repositório nem para o site. A chave pública VAPID fica no `index.html` (é pública mesmo).
-- O `edicao.sh` chama `enviar.js` sozinho no fim das edições 07h/14h, **só se a linha `RESULTADO:` for `PUBLICADO`**. Cada edição é avisada uma vez só (`push/enviados.log`). O texto do aviso é "📰 PixelNexo Notícias · Edição das 7h", com o título da primeira notícia da faixa e "e mais N notícias".
+- **Envio:** `~/PixelNexo-Noticias-voz/push/enviar.js 07h|14h|19h|teste [--seco]` (Node + `web-push`). As chaves VAPID e a senha ficam em `~/.config/pixelnexo/push.env` (fora do git, chmod 600); nunca copie esse arquivo para o repositório nem para o site. A chave pública VAPID fica no `index.html` (é pública mesmo).
+- O `edicao.sh` chama `enviar.js` sozinho no fim das edições 07h/14h/19h, **só se a linha `RESULTADO:` for `PUBLICADO`**. Cada edição é avisada uma vez só (`push/enviados.log`). O texto do aviso é "📰 PixelNexo Notícias · Edição das 7h", com o título da primeira notícia da faixa e "e mais N notícias".
 - Quando você (Claude) roda pelo cron, **não chame `enviar.js`**: quem chama é o `edicao.sh`.
 - Teste manual, quando o Gilson pedir: `node ~/PixelNexo-Noticias-voz/push/enviar.js teste`. Isso manda "Aviso de teste" para todos os inscritos, então use com cuidado depois que houver leitores inscritos.
 
@@ -281,6 +281,8 @@ Quando o Gilson pedir **"destaques do dia"** (ou "chamada do boletim"), ele quer
 
 ## Duas edições por dia (7h e 14h) — no ar desde 1º de dezembro de 2026
 
+> **Desde 7 de dezembro de 2026 são TRÊS edições por dia: 7h, 14h e 19h (Bahia).** Onde esta seção diz “duas edições”, leia também a das 19h; ela fica no topo, acima da das 14h. Veja “Terceira edição (19h)” logo abaixo.
+
 O Gilson pediu duas buscas por dia, no horário da Bahia (UTC-3): **7h** e **14h**. Autorizou a inclusão automática das notícias e reforçou: **nunca esquecer de citar a fonte**. Quem faz as buscas é o **Claude Code desta VM, por cron** (seção "Rotina automática" mais abaixo).
 
 ### Como a página funciona
@@ -317,6 +319,16 @@ O Gilson pediu duas buscas por dia, no horário da Bahia (UTC-3): **7h** e **14h
 1. Pesquise de novo. Só entra o que **não** está na página de hoje. Coloque a nova `<section id="edicao-14h">` no **topo** do `<main>` (acima de atualizações extras e da das 7h), no mesmo `index.html`. Não apague, não reescreva e não reordene faixas já publicadas hoje (7h ou "Atualização").
 2. Se o `data-dia` do index não for o de hoje (a das 7h não rodou), faça primeiro a abertura do dia como na das 7h; a página terá só a faixa das 14h.
 3. Áudio de **todos** os itens da página (faixa mais nova no topo), `VERSION` `pn-vN-AAAA-MM-DD-14h`, commit, push, conferir no ar.
+
+### Terceira edição (19h) — pedida pelo Gilson em 7/12/2026
+
+O Gilson pediu mais uma edição automática, às **19h da Bahia (22:00 UTC)**. Ela se comporta como a das 14h:
+
+1. Pesquise de novo. Só entra o que **não** está na página de hoje. Coloque `<section class="edition" id="edicao-19h" aria-labelledby="titulo-edicao-19h">` com `<h3 class="edition-head" id="titulo-edicao-19h">Edição das 19h</h3>` no **topo** do `<main>`, acima de **tudo** que já saiu hoje (atualizações extras, 14h e 7h). Não apague, não reescreva e não reordene faixas já publicadas.
+2. Se o `data-dia` do index não for o de hoje, abra o dia novo como na das 7h; a página terá só a faixa das 19h.
+3. Ordem na página, de cima para baixo: 19h, 14h, 7h (atualizações extras ficam onde já estiverem, sempre acima da edição que já existia quando saíram).
+4. Áudio de **todos** os itens (faixa mais nova no topo), `VERSION` `pn-vN-AAAA-MM-DD-19h`, commit, push, conferir no ar. Sem notícia que valha: `RESULTADO: SEM-PUBLICACAO`. A das 14h **não** é a última do dia.
+5. Aviso no celular (Web Push) também às 19h, só se publicou: "📰 PixelNexo Notícias · Edição das 19h" (id `edicao-19h`). Isso vale no lugar do “só 7h e 14h” da seção de avisos.
 
 ### Atualização extra (comando /atualizar do Jarvis)
 
@@ -363,10 +375,11 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 - **Horário:** a VM está em UTC. Bahia (UTC-3) 7h = **10:00 UTC**; Bahia 14h = **17:00 UTC**:
   - `0 10 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 07h`
   - `0 17 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 14h`
+  - `0 22 * * * /home/ubuntu/PixelNexo-Noticias-voz/scripts/edicao.sh 19h` (Bahia 19h = 22:00 UTC; incluída em 7/12/2026 a pedido do Gilson)
   - A linha antiga do AA232 (`*/10 * * * * … atualiza-auto.sh`) não é desta rotina: não mexa.
-- **Script:** `~/PixelNexo-Noticias-voz/scripts/edicao.sh 07h|14h|extra` (também `teste` e `teste-perm`, que não publicam). O modo `extra` é disparado pelo Jarvis (`/atualizar` ou voz), só pelo chat do Gilson, com o mesmo `flock` do cron (`/tmp/pn-edicao.lock`): se já houver uma edição em andamento, o Jarvis avisa e não começa outra. Usa `flock`, confere que o git está limpo, `git pull --ff-only`, copia o estado atual para `~/PixelNexo-Noticias-voz/arquivo/pre-edicao-…` e chama `claude -p` com `--permission-mode dontAsk`, ferramentas liberadas (Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash) e **proibidos** `rm`, `unlink`, `find -delete`, `git clean`, `git reset --hard`, `git push --force`, `sudo`, `crontab`, `systemctl`, `ssh`, `wrangler`. No fim confere o git e o site no ar.
+- **Script:** `~/PixelNexo-Noticias-voz/scripts/edicao.sh 07h|14h|19h|extra` (também `teste` e `teste-perm`, que não publicam). O modo `extra` é disparado pelo Jarvis (`/atualizar` ou voz), só pelo chat do Gilson, com o mesmo `flock` do cron (`/tmp/pn-edicao.lock`): se já houver uma edição em andamento, o Jarvis avisa e não começa outra. Usa `flock`, confere que o git está limpo, `git pull --ff-only`, copia o estado atual para `~/PixelNexo-Noticias-voz/arquivo/pre-edicao-…` e chama `claude -p` com `--permission-mode dontAsk`, ferramentas liberadas (Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Bash) e **proibidos** `rm`, `unlink`, `find -delete`, `git clean`, `git reset --hard`, `git push --force`, `sudo`, `crontab`, `systemctl`, `ssh`, `wrangler`. No fim confere o git e o site no ar.
 - **Log:** `~/PixelNexo-Noticias-voz/logs/edicao.log`. Cada execução termina com `RESULTADO: PUBLICADO <hash>`, `SEM-PUBLICACAO <motivo>` ou `FALHOU <motivo>`.
-- Para pausar: o Gilson ou a Erika comentam as duas linhas no `crontab -e`. Não ligue outro agendador para o Notícias.
+- Para pausar: o Gilson ou a Erika comentam as três linhas das edições no `crontab -e`. Não ligue outro agendador para o Notícias.
 - Quando você (Claude) for chamado por esse cron ou por uma atualização extra do Jarvis, não pergunte nada: siga este arquivo, publique ou deixe como está, e feche com a linha `RESULTADO:`.
 
 ## Regras que não mudam
