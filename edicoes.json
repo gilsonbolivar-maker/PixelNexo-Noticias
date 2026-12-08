@@ -1,9 +1,14 @@
 {
-  "hoje": "2026-12-07",
+  "hoje": "2026-12-08",
   "dias": [
     {
-      "id": "2026-12-07",
+      "id": "2026-12-08",
       "url": "index.html",
+      "rotulo": "8 de dezembro de 2026"
+    },
+    {
+      "id": "2026-12-07",
+      "url": "2026-12-07.html",
       "rotulo": "7 de dezembro de 2026"
     },
     {
