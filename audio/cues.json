@@ -1,57 +1,92 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 6.911293,
-    "duration": 6.911293
+    "end": 6.841633,
+    "duration": 6.841633
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 7.411,
-      "end": 47.008,
-      "duration": 39.597
+      "start": 7.342,
+      "end": 52.292,
+      "duration": 44.951
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 47.658,
-      "end": 83.795,
-      "duration": 36.137
+      "start": 52.942,
+      "end": 102.039,
+      "duration": 49.097
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 84.445,
-      "end": 112.513,
-      "duration": 28.068
+      "start": 102.689,
+      "end": 149.765,
+      "duration": 47.075
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 113.163,
-      "end": 143.785,
-      "duration": 30.622
+      "start": 150.415,
+      "end": 178.947,
+      "duration": 28.532
     },
     {
       "index": 4,
       "file": "item-05",
-      "start": 144.435,
-      "end": 185.53,
-      "duration": 41.094
+      "start": 179.597,
+      "end": 212.725,
+      "duration": 33.128
     },
     {
       "index": 5,
       "file": "item-06",
-      "start": 186.18,
-      "end": 212.669,
-      "duration": 26.489
+      "start": 213.375,
+      "end": 252.728,
+      "duration": 39.353
+    },
+    {
+      "index": 6,
+      "file": "item-07",
+      "start": 253.378,
+      "end": 289.596,
+      "duration": 36.218
+    },
+    {
+      "index": 7,
+      "file": "item-08",
+      "start": 290.246,
+      "end": 318.071,
+      "duration": 27.824
+    },
+    {
+      "index": 8,
+      "file": "item-09",
+      "start": 318.721,
+      "end": 349.262,
+      "duration": 30.541
+    },
+    {
+      "index": 9,
+      "file": "item-10",
+      "start": 349.912,
+      "end": 391.389,
+      "duration": 41.478
+    },
+    {
+      "index": 10,
+      "file": "item-11",
+      "start": 392.039,
+      "end": 418.726,
+      "duration": 26.686
     }
   ],
-  "total": 213.019,
+  "total": 419.076,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-08",
-  "itens": 6,
-  "versao": "20261208-100853"
+  "itens": 11,
+  "versao": "20261208-170625"
 }
