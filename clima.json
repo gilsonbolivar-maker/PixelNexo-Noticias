@@ -1,90 +1,55 @@
 {
  "versao": 2,
  "local": "Caetité, BA",
- "atualizado_utc": "2026-12-12T17:03:24Z",
- "atualizado_hhmm": "14:03",
+ "atualizado_utc": "2026-12-12T22:04:12Z",
+ "atualizado_hhmm": "19:04",
  "fonte": {
   "nome": "Open-Meteo",
   "url": "https://open-meteo.com/"
  },
  "agora": {
-  "temp": 33,
+  "temp": 29,
   "codigo": 2,
-  "sensacao": 35,
-  "umidade": 32,
-  "vento": 9,
-  "direcao": 144,
+  "sensacao": 30,
+  "umidade": 41,
+  "vento": 8,
+  "direcao": 121,
   "chuva_mm": 0.0,
-  "dia": 1
+  "dia": 0
  },
  "horas": [
   {
-   "h": "15",
-   "t": 33,
-   "c": 2,
-   "p": 37,
-   "n": 0
-  },
-  {
-   "h": "16",
-   "t": 33,
-   "c": 0,
-   "p": 30,
-   "n": 0
-  },
-  {
-   "h": "17",
-   "t": 32,
-   "c": 1,
-   "p": 21,
-   "n": 0
-  },
-  {
-   "h": "18",
-   "t": 30,
-   "c": 2,
-   "p": 14,
-   "n": 0
-  },
-  {
-   "h": "19",
-   "t": 29,
-   "c": 3,
-   "p": 8,
-   "n": 1
-  },
-  {
    "h": "20",
    "t": 28,
-   "c": 1,
+   "c": 2,
    "p": 3,
    "n": 1
   },
   {
    "h": "21",
    "t": 27,
-   "c": 0,
+   "c": 1,
    "p": 0,
    "n": 1
   },
   {
    "h": "22",
    "t": 26,
-   "c": 1,
+   "c": 0,
    "p": 0,
    "n": 1
   },
   {
    "h": "23",
    "t": 26,
-   "c": 1,
+   "c": 0,
    "p": 0,
    "n": 1
   },
   {
    "h": "00",
    "t": 25,
-   "c": 0,
+   "c": 1,
    "p": 0,
    "n": 1
   },
@@ -97,10 +62,45 @@
   },
   {
    "h": "02",
-   "t": 23,
+   "t": 24,
+   "c": 0,
+   "p": 0,
+   "n": 1
+  },
+  {
+   "h": "03",
+   "t": 22,
    "c": 1,
    "p": 0,
    "n": 1
+  },
+  {
+   "h": "04",
+   "t": 22,
+   "c": 3,
+   "p": 0,
+   "n": 1
+  },
+  {
+   "h": "05",
+   "t": 21,
+   "c": 3,
+   "p": 0,
+   "n": 1
+  },
+  {
+   "h": "06",
+   "t": 22,
+   "c": 3,
+   "p": 0,
+   "n": 0
+  },
+  {
+   "h": "07",
+   "t": 24,
+   "c": 1,
+   "p": 0,
+   "n": 0
   }
  ],
  "dias": [
@@ -108,25 +108,25 @@
    "data": "2026-12-12",
    "codigo": 51,
    "min": 20,
-   "max": 34,
+   "max": 33,
    "chuva": 48,
-   "chuva_mm": 0.2,
-   "uv": 8.6,
+   "chuva_mm": 0.1,
+   "uv": 8.7,
    "nasce": "05:14",
    "poe": "18:11",
-   "vento_max": 11
+   "vento_max": 10
   },
   {
    "data": "2026-12-13",
-   "codigo": 3,
+   "codigo": 51,
    "min": 21,
    "max": 34,
    "chuva": 6,
-   "chuva_mm": 0.0,
-   "uv": 9.3,
+   "chuva_mm": 0.1,
+   "uv": 9.5,
    "nasce": "05:15",
    "poe": "18:12",
-   "vento_max": 16
+   "vento_max": 17
   },
   {
    "data": "2026-12-14",
@@ -135,58 +135,58 @@
    "max": 34,
    "chuva": 2,
    "chuva_mm": 0.0,
-   "uv": 9.1,
+   "uv": 9.4,
    "nasce": "05:15",
    "poe": "18:13",
-   "vento_max": 17
+   "vento_max": 20
   },
   {
    "data": "2026-12-15",
-   "codigo": 1,
+   "codigo": 3,
    "min": 20,
    "max": 34,
    "chuva": 4,
    "chuva_mm": 0.0,
-   "uv": 9.6,
+   "uv": 8.6,
    "nasce": "05:16",
    "poe": "18:13",
-   "vento_max": 15
-  },
-  {
-   "data": "2026-12-16",
-   "codigo": 51,
-   "min": 20,
-   "max": 35,
-   "chuva": 16,
-   "chuva_mm": 0.3,
-   "uv": 9.6,
-   "nasce": "05:16",
-   "poe": "18:14",
    "vento_max": 13
   },
   {
+   "data": "2026-12-16",
+   "codigo": 3,
+   "min": 21,
+   "max": 36,
+   "chuva": 16,
+   "chuva_mm": 0.0,
+   "uv": 9.6,
+   "nasce": "05:16",
+   "poe": "18:14",
+   "vento_max": 12
+  },
+  {
    "data": "2026-12-17",
-   "codigo": 80,
-   "min": 22,
-   "max": 35,
+   "codigo": 53,
+   "min": 23,
+   "max": 36,
    "chuva": 53,
-   "chuva_mm": 3.4,
-   "uv": 8.2,
+   "chuva_mm": 2.9,
+   "uv": 9.2,
    "nasce": "05:17",
    "poe": "18:14",
-   "vento_max": 15
+   "vento_max": 9
   },
   {
    "data": "2026-12-18",
-   "codigo": 80,
-   "min": 20,
-   "max": 32,
+   "codigo": 51,
+   "min": 21,
+   "max": 33,
    "chuva": 64,
-   "chuva_mm": 7.6,
-   "uv": 9.1,
+   "chuva_mm": 2.7,
+   "uv": 7.3,
    "nasce": "05:17",
    "poe": "18:15",
-   "vento_max": 20
+   "vento_max": 9
   }
  ]
 }
