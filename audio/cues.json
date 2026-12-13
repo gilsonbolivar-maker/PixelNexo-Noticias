@@ -1,0 +1,43 @@
+{
+  "intro": {
+    "start": 0.0,
+    "end": 6.621043,
+    "duration": 6.621043
+  },
+  "items": [
+    {
+      "index": 0,
+      "file": "item-01",
+      "start": 7.121,
+      "end": 29.442,
+      "duration": 22.321
+    },
+    {
+      "index": 1,
+      "file": "item-02",
+      "start": 30.092,
+      "end": 53.284,
+      "duration": 23.192
+    },
+    {
+      "index": 2,
+      "file": "item-03",
+      "start": 53.934,
+      "end": 75.86,
+      "duration": 21.926
+    },
+    {
+      "index": 3,
+      "file": "item-04",
+      "start": 76.51,
+      "end": 98.853,
+      "duration": 22.343
+    }
+  ],
+  "total": 99.203,
+  "pause_between_items": 0.65,
+  "pause_after_intro": 0.5,
+  "dia": "2026-12-13",
+  "itens": 4,
+  "versao": "20261213-100244"
+}
