@@ -417,3 +417,17 @@ O Gilson pediu um aplicativo de entrevista: ele manda perguntas, a pessoa respon
 - **Mostre o texto ao Gilson e espere a aprovação antes de publicar.** Isso é exceção à inclusão automática. Depois de publicar, marque a entrevista como `publicada` (`pn_ent_status`).
 - Só entra entrevista com `autorizou = true`.
 - A entrevista "Teste Claude" (cancelada, 4/12) foi o teste do sistema e ficou travada no banco; ignore.
+
+## Áudios: só os últimos 7 dias, e histórico do git enxuto (13 de dezembro de 2026)
+
+O Gilson pediu: "Não salve áudios com mais de 7 dias" e "Limpe os áudios do GitHub". Isso muda a regra antiga de nunca apagar áudio:
+
+- **Arquivo local:** `~/PixelNexo-Noticias-voz/scripts/pn-limpeza-audio.sh` roda todo dia às 03h30 (Bahia), pelo cron. Ele apaga só os `.mp3` e `.wav` do `arquivo/` com mais de 7 dias. Páginas, textos falados, `cues.json` e cópias de scripts continuam guardados. Log em `logs/limpeza.log`.
+- **Histórico do git/GitHub:** `~/PixelNexo-Noticias-voz/scripts/pn-enxugar-git.sh` roda todo domingo às 04h (Bahia). Ele:
+  - tira a pasta `audio/` de todo o histórico com `git filter-repo` e põe de volta os áudios atuais num commit novo;
+  - confere que o conteúdo final é idêntico;
+  - faz push forçado com lease e troca o clone local;
+  - usa o lock das edições.
+
+  Log em `logs/enxugar-git.log`. Depois disso, **os hashes de commit antigos mudam**: não estranhe.
+- Esses dois scripts são a única exceção combinada às regras de "nunca `rm`" e "nunca `git push --force`". Nas edições, continua proibido apagar ou forçar qualquer coisa.
