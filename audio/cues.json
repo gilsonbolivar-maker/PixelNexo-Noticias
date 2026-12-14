@@ -1,29 +1,57 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 7.097052,
-    "duration": 7.097052
+    "end": 7.213152,
+    "duration": 7.213152
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 7.597,
-      "end": 27.153,
-      "duration": 19.556
+      "start": 7.713,
+      "end": 66.816,
+      "duration": 59.103
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 27.803,
-      "end": 73.462,
-      "duration": 45.659
+      "start": 67.466,
+      "end": 108.294,
+      "duration": 40.827
+    },
+    {
+      "index": 2,
+      "file": "item-03",
+      "start": 108.944,
+      "end": 150.038,
+      "duration": 41.094
+    },
+    {
+      "index": 3,
+      "file": "item-04",
+      "start": 150.688,
+      "end": 204.056,
+      "duration": 53.368
+    },
+    {
+      "index": 4,
+      "file": "item-05",
+      "start": 204.706,
+      "end": 224.367,
+      "duration": 19.661
+    },
+    {
+      "index": 5,
+      "file": "item-06",
+      "start": 225.017,
+      "end": 270.768,
+      "duration": 45.752
     }
   ],
-  "total": 73.812,
+  "total": 271.119,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-14",
-  "itens": 2,
-  "versao": "20261214-100707"
+  "itens": 6,
+  "versao": "20261214-170733"
 }
