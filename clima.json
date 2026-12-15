@@ -1,19 +1,19 @@
 {
  "versao": 2,
  "local": "Caetité, BA",
- "atualizado_utc": "2026-12-15T17:00:12Z",
- "atualizado_hhmm": "14:00",
+ "atualizado_utc": "2026-12-15T17:46:21Z",
+ "atualizado_hhmm": "14:46",
  "fonte": {
   "nome": "Open-Meteo",
   "url": "https://open-meteo.com/"
  },
  "agora": {
   "temp": 34,
-  "codigo": 1,
-  "sensacao": 36,
-  "umidade": 28,
-  "vento": 8,
-  "direcao": 121,
+  "codigo": 0,
+  "sensacao": 35,
+  "umidade": 29,
+  "vento": 7,
+  "direcao": 115,
   "chuva_mm": 0.0,
   "dia": 1
  },
@@ -147,7 +147,7 @@
    "max": 35,
    "chuva": 24,
    "chuva_mm": 0.0,
-   "uv": 9.4,
+   "uv": 9.2,
    "nasce": "05:17",
    "poe": "18:15",
    "vento_max": 12
@@ -159,7 +159,7 @@
    "max": 35,
    "chuva": 4,
    "chuva_mm": 0.0,
-   "uv": 9.7,
+   "uv": 9.2,
    "nasce": "05:18",
    "poe": "18:15",
    "vento_max": 18
@@ -171,7 +171,7 @@
    "max": 33,
    "chuva": 0,
    "chuva_mm": 0.0,
-   "uv": 9.6,
+   "uv": 9.5,
    "nasce": "05:18",
    "poe": "18:16",
    "vento_max": 23
