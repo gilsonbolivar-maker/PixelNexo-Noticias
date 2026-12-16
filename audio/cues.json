@@ -1,50 +1,92 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 6.864853,
-    "duration": 6.864853
+    "end": 7.039002,
+    "duration": 7.039002
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 7.365,
-      "end": 56.682,
-      "duration": 49.318
+      "start": 7.539,
+      "end": 70.44,
+      "duration": 62.901
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 57.332,
-      "end": 128.941,
-      "duration": 71.609
+      "start": 71.09,
+      "end": 123.541,
+      "duration": 52.451
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 129.591,
-      "end": 178.594,
-      "duration": 49.002
+      "start": 124.191,
+      "end": 177.559,
+      "duration": 53.368
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 179.244,
-      "end": 245.686,
-      "duration": 66.442
+      "start": 178.209,
+      "end": 234.096,
+      "duration": 55.887
     },
     {
       "index": 4,
       "file": "item-05",
-      "start": 246.336,
-      "end": 312.233,
-      "duration": 65.897
+      "start": 234.746,
+      "end": 269.931,
+      "duration": 35.185
+    },
+    {
+      "index": 5,
+      "file": "item-06",
+      "start": 270.581,
+      "end": 314.51,
+      "duration": 43.929
+    },
+    {
+      "index": 6,
+      "file": "item-07",
+      "start": 315.16,
+      "end": 364.408,
+      "duration": 49.248
+    },
+    {
+      "index": 7,
+      "file": "item-08",
+      "start": 365.058,
+      "end": 436.98,
+      "duration": 71.922
+    },
+    {
+      "index": 8,
+      "file": "item-09",
+      "start": 437.63,
+      "end": 486.946,
+      "duration": 49.316
+    },
+    {
+      "index": 9,
+      "file": "item-10",
+      "start": 487.596,
+      "end": 554.004,
+      "duration": 66.408
+    },
+    {
+      "index": 10,
+      "file": "item-11",
+      "start": 554.654,
+      "end": 620.794,
+      "duration": 66.14
     }
   ],
-  "total": 312.583,
+  "total": 621.144,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-16",
-  "itens": 5,
-  "versao": "20261216-100847"
+  "itens": 11,
+  "versao": "20261216-171029"
 }
