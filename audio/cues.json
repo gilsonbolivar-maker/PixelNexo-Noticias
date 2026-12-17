@@ -9,84 +9,49 @@
       "index": 0,
       "file": "item-01",
       "start": 7.539,
-      "end": 70.44,
-      "duration": 62.901
+      "end": 52.385,
+      "duration": 44.846
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 71.09,
-      "end": 123.541,
-      "duration": 52.451
+      "start": 53.035,
+      "end": 94.572,
+      "duration": 41.537
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 124.191,
-      "end": 177.559,
-      "duration": 53.368
+      "start": 95.222,
+      "end": 132.996,
+      "duration": 37.774
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 178.209,
-      "end": 234.096,
-      "duration": 55.887
+      "start": 133.646,
+      "end": 165.267,
+      "duration": 31.621
     },
     {
       "index": 4,
       "file": "item-05",
-      "start": 234.746,
-      "end": 269.931,
-      "duration": 35.185
+      "start": 165.917,
+      "end": 216.812,
+      "duration": 50.895
     },
     {
       "index": 5,
       "file": "item-06",
-      "start": 270.581,
-      "end": 314.51,
-      "duration": 43.929
-    },
-    {
-      "index": 6,
-      "file": "item-07",
-      "start": 315.16,
-      "end": 364.408,
-      "duration": 49.248
-    },
-    {
-      "index": 7,
-      "file": "item-08",
-      "start": 365.058,
-      "end": 436.98,
-      "duration": 71.922
-    },
-    {
-      "index": 8,
-      "file": "item-09",
-      "start": 437.63,
-      "end": 486.946,
-      "duration": 49.316
-    },
-    {
-      "index": 9,
-      "file": "item-10",
-      "start": 487.596,
-      "end": 554.004,
-      "duration": 66.408
-    },
-    {
-      "index": 10,
-      "file": "item-11",
-      "start": 554.654,
-      "end": 620.794,
-      "duration": 66.14
+      "start": 217.462,
+      "end": 244.114,
+      "duration": 26.652
     }
   ],
-  "total": 621.144,
+  "total": 244.464,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
-  "dia": "2026-12-16",
-  "itens": 11,
-  "versao": "20261216-171029"
+  "dia": "2026-12-17",
+  "itens": 6,
+  "versao": "20261217-100742"
 }
