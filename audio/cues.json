@@ -1,43 +1,85 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 6.795193,
-    "duration": 6.795193
+    "end": 6.864853,
+    "duration": 6.864853
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 7.295,
-      "end": 45.684,
-      "duration": 38.389
+      "start": 7.365,
+      "end": 34.492,
+      "duration": 27.128
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 46.334,
-      "end": 84.853,
-      "duration": 38.519
+      "start": 35.142,
+      "end": 72.465,
+      "duration": 37.323
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 85.503,
-      "end": 133.598,
-      "duration": 48.095
+      "start": 73.115,
+      "end": 108.602,
+      "duration": 35.487
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 134.248,
-      "end": 168.888,
-      "duration": 34.639
+      "start": 109.252,
+      "end": 144.542,
+      "duration": 35.289
+    },
+    {
+      "index": 4,
+      "file": "item-05",
+      "start": 145.192,
+      "end": 193.532,
+      "duration": 48.341
+    },
+    {
+      "index": 5,
+      "file": "item-06",
+      "start": 194.182,
+      "end": 237.401,
+      "duration": 43.219
+    },
+    {
+      "index": 6,
+      "file": "item-07",
+      "start": 238.051,
+      "end": 276.742,
+      "duration": 38.691
+    },
+    {
+      "index": 7,
+      "file": "item-08",
+      "start": 277.392,
+      "end": 316.271,
+      "duration": 38.879
+    },
+    {
+      "index": 8,
+      "file": "item-09",
+      "start": 316.921,
+      "end": 365.225,
+      "duration": 48.304
+    },
+    {
+      "index": 9,
+      "file": "item-10",
+      "start": 365.875,
+      "end": 400.352,
+      "duration": 34.477
     }
   ],
-  "total": 169.238,
+  "total": 400.702,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-19",
-  "itens": 4,
-  "versao": "20261219-100733"
+  "itens": 10,
+  "versao": "20261219-170907"
 }
