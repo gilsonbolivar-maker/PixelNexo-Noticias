@@ -14,7 +14,7 @@ Página estática de notícias de **Caetité e região** (sudoeste da Bahia), co
 
 ## Identidade visual (não mude sem o Gilson pedir)
 
-**Marca e “Boletim de Notícias” (4 de dezembro de 2026, pedido do Gilson):** a marca no topo permanece **PixelNexo Notícias**, exatamente como está: o wordmark Pixel/Nexo e o `<span class="section-name">Notícias</span>`. Mantenha também o `<div class="section-block">` com o `<span class="section-name">Notícias</span>` e o `<span class="horarios">ATUALIZA ÀS:<br>07h/14h/19h</span>` (horários das edições, pedido do Gilson em 8/12/2026) exatamente como estão; nunca remova nem altere. Não troque esse texto, o `<title>`, o `manifest` nem o `SHARE_TITLE`. O botão do áudio no `.listen-bar` (`#listen-all`) e o `aria-label` do grupo passam a ser **“Ouvir o Boletim de Notícias”**. O “▶ Ouvir” de cada notícia não muda. **Ao reescrever o `index.html` (edições das 7h, das 14h ou extra), mantenha a marca e esse rótulo do botão.** Não altere o rótulo nas páginas de arquivo (`AAAA-MM-DD.html` de dias anteriores). A abertura falada continua “Pícsel Nécsso Notícias”.
+**Marca e “Boletim de Notícias” (4 de dezembro de 2026, pedido do Gilson):** a marca no topo permanece **PixelNexo Notícias**, exatamente como está: o wordmark Pixel/Nexo e o `<span class="section-name">Notícias</span>`. Mantenha também o `<div class="section-block">` com o `<span class="section-name">Notícias</span>` e o `<span class="horarios">ATUALIZA ÀS:<br>07h/14h/19h</span>` (horários das edições, pedido do Gilson em 8/12/2026) exatamente como estão; nunca remova nem altere. Não troque esse texto, o `<title>`, o `manifest` nem o `SHARE_TITLE`. O botão do áudio no `.listen-bar` (`#listen-all`) e o `aria-label` do grupo passam a ser **“Ouvir o Boletim de Notícias”**. O “▶ Ouvir” de cada notícia não muda. **Ao reescrever o `index.html` (edições das 7h, das 14h ou extra), mantenha a marca e esse rótulo do botão.** Não altere o rótulo nas páginas de arquivo (`AAAA-MM-DD.html` de dias anteriores). A abertura falada é “Picseunexo Notícias” (pronúncia corrigida por Gilson em 20/12/2026: dizer “picseunexo”, nunca “pichelnexo”).
 
 
 - Fundo `#16081F` / `#1A1020`, texto branco, dourado `#F5C518`.
@@ -182,12 +182,12 @@ O Gilson gostou da voz da Oracle e pediu áudio em cada notícia. É de graça: 
 ### Passo a passo quando o boletim mudar
 1. `cd ~/PixelNexo-Noticias && git pull`
 2. Edite os `<article>` (regras de sempre; fonte em cada um; 14h em cima, 7h embaixo). A inclusão automática está autorizada (veja a seção "Duas edições por dia"): não precisa mostrar o texto antes de publicar.
-3. Escreva o **texto falado** em `~/PixelNexo-Noticias-voz/scripts/textos/`: `intro.txt` e `item-01.txt` … `item-NN.txt` (título + texto; sem data `.when`, sem Fonte, sem rodapé), **na mesma ordem da página** (14h em cima, 7h embaixo). Abertura (`intro.txt`): "Pícsel Nécsso Notícias. Caetité, e região, <dia da semana>, <data por extenso>." Em edição das 7h (dia novo), mova a pasta antiga: `mv ~/PixelNexo-Noticias-voz/scripts/textos ~/PixelNexo-Noticias-voz/arquivo/textos-AAAA-MM-DD-HHMM && mkdir ~/PixelNexo-Noticias-voz/scripts/textos`. Em edição das 14h, os textos das 7h já estão lá: renumere (as novas ficam em `item-01…`, as das 7h seguem) sem deixar buraco nem sobra. Expanda para a voz:
+3. Escreva o **texto falado** em `~/PixelNexo-Noticias-voz/scripts/textos/`: `intro.txt` e `item-01.txt` … `item-NN.txt` (título + texto; sem data `.when`, sem Fonte, sem rodapé), **na mesma ordem da página** (14h em cima, 7h embaixo). Abertura (`intro.txt`): "Picseunexo Notícias. Caetité, e região, <dia da semana>, <data por extenso>." Em edição das 7h (dia novo), mova a pasta antiga: `mv ~/PixelNexo-Noticias-voz/scripts/textos ~/PixelNexo-Noticias-voz/arquivo/textos-AAAA-MM-DD-HHMM && mkdir ~/PixelNexo-Noticias-voz/scripts/textos`. Em edição das 14h, os textos das 7h já estão lá: renumere (as novas ficam em `item-01…`, as das 7h seguem) sem deixar buraco nem sobra. Expanda para a voz:
    - números e porcentagens: "51,23%" → "cinquenta e um vírgula vinte e três por cento"; "1,5 milhão" → "um milhão e quinhentos mil"
    - datas: "1º" → "primeiro"; "quarta (2)" → "quarta, dia dois"; anos por extenso
    - "R$ 35 mil" → "trinta e cinco mil reais"; "8h às 14h" → "oito horas às quatorze horas"; "nº 302" → "número trezentos e dois"; "Dra." → "Doutora"; "17º BPM" → "décimo sétimo Batalhão de Polícia Militar"; "m³" → "metros cúbicos"; "5 MW" → "cinco megawatts"
    - siglas soletradas com espaço: "U B S", "F P M", "I C M S", "C G N"; "INMET" → "Inmet"
-   - "PixelNexo" → "Pícsel Nécsso" (nunca "Pixel Nexo": o Piper diz "pichéu"); tire travessões e aspas; tire parênteses
+   - "PixelNexo" → "Picseunexo" (pronúncia corrigida por Gilson em 20/12/2026: "picseunexo", nunca "pichelnexo"); tire travessões e aspas; tire parênteses
    - **Não mude o sentido.** O texto da página continua o original.
 4. (Passo antigo do `textos_falados.py`: não se usa mais.)
 5. Arquive o `audio/` atual do site antes de trocar: `mkdir -p ~/PixelNexo-Noticias-voz/arquivo/AAAA-MM-DD-HHMM && mv ~/PixelNexo-Noticias/audio/* ~/PixelNexo-Noticias-voz/arquivo/AAAA-MM-DD-HHMM/` (nunca `rm`).
@@ -213,7 +213,7 @@ O Gilson combinou (1º/12) liberar espaço: `audio/` no site guarda **só o bole
 
 ### Pronúncia
 O Piper erra números com vírgula, ordinais, siglas e palavras em inglês ("data center", "megawatts", "Satoshi") e nomes raros ("Jhade"). Quando algo soar mal, reescreva só o texto falado (por extenso, separando sílabas ou trocando por sinônimo) e gere de novo.
-- **Marca e Caetité na voz (Gilson aprovou em 1º/12):** no texto falado, escreva a marca como "Pícsel Nécsso" (com "Pixel Nexo" o Piper diz "pichéu nécsso"). Na abertura falada, use vírgula: "Pícsel Nécsso Notícias. Caetité, e região, …". Na página, continua "PixelNexo" e "Caetité e região". Só muda o texto falado.
+- **Marca e Caetité na voz (pronúncia corrigida por Gilson em 20/12/2026):** no texto falado, escreva a marca como "Picseunexo" para sair "picseunexo" (nunca "pichelnexo" nem "Pícsel Nécsso"). Na abertura falada, use vírgula: "Picseunexo Notícias. Caetité, e região, …". Na página, continua "PixelNexo" e "Caetité e região". Só muda o texto falado.
 
 ## Botão Instalar (1º de dezembro de 2026)
 
@@ -354,7 +354,7 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 ### Áudio (Piper) com duas edições
 
 - A ordem dos `<article class="item">` na página manda no arquivo: o primeiro item da página é `item-01.mp3`. A faixa mais nova fica no topo (atualização extra, depois 14h, depois 7h, conforme o que já tiver saído).
-- "Ouvir o Boletim de Notícias" toca um único `audio/boletim.mp3` com **o que está no index hoje**. Abertura falada: "Pícsel Nécsso Notícias. Caetité, e região, …" com a data. Na página o texto continua "PixelNexo" e "Caetité e região".
+- "Ouvir o Boletim de Notícias" toca um único `audio/boletim.mp3` com **o que está no index hoje**. Abertura falada: "Picseunexo Notícias. Caetité, e região, …" com a data. Na página o texto continua "PixelNexo" e "Caetité e região".
 - Às 14h regenere **todos** os itens e o boletim do dia (nunca só os novos), seguindo o "Passo a passo". Rode `DIA=AAAA-MM-DD bash scripts/gerar-mp3.sh`.
 - `audio/` no site guarda **só o boletim atual** (o do `index.html`). A página só toca o MP3 se `cues.json` tiver o `dia` igual ao `data-dia` e `itens` igual ao número de notícias; em página de dia antigo ou se não bater, cai na voz do aparelho. O áudio velho fica em `~/PixelNexo-Noticias-voz/arquivo/`; nada se apaga.
 - Na página a linha "Fonte:" nunca pode faltar, mesmo que a voz não a leia.
