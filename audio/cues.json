@@ -1,92 +1,43 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 3.567619,
-    "duration": 3.567619
+    "end": 3.625669,
+    "duration": 3.625669
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 4.068,
-      "end": 23.765,
-      "duration": 19.697
+      "start": 4.126,
+      "end": 37.674,
+      "duration": 33.548
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 24.415,
-      "end": 46.258,
-      "duration": 21.843
+      "start": 38.324,
+      "end": 67.634,
+      "duration": 29.31
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 46.908,
-      "end": 69.972,
-      "duration": 23.064
+      "start": 68.284,
+      "end": 98.382,
+      "duration": 30.098
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 70.622,
-      "end": 94.615,
-      "duration": 23.993
-    },
-    {
-      "index": 4,
-      "file": "item-05",
-      "start": 95.265,
-      "end": 117.401,
-      "duration": 22.135
-    },
-    {
-      "index": 5,
-      "file": "item-06",
-      "start": 118.051,
-      "end": 139.756,
-      "duration": 21.706
-    },
-    {
-      "index": 6,
-      "file": "item-07",
-      "start": 140.406,
-      "end": 161.727,
-      "duration": 21.321
-    },
-    {
-      "index": 7,
-      "file": "item-08",
-      "start": 162.377,
-      "end": 195.113,
-      "duration": 32.735
-    },
-    {
-      "index": 8,
-      "file": "item-09",
-      "start": 195.763,
-      "end": 217.652,
-      "duration": 21.89
-    },
-    {
-      "index": 9,
-      "file": "item-10",
-      "start": 218.302,
-      "end": 244.629,
-      "duration": 26.327
-    },
-    {
-      "index": 10,
-      "file": "item-11",
-      "start": 245.279,
-      "end": 268.122,
-      "duration": 22.844
+      "start": 99.032,
+      "end": 128.379,
+      "duration": 29.347
     }
   ],
-  "total": 268.473,
+  "total": 128.729,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
-  "dia": "2026-12-25",
-  "itens": 11,
-  "versao": "20261225-214735"
+  "dia": "2026-12-26",
+  "itens": 4,
+  "versao": "20261226-094441"
 }
