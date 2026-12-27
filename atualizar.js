@@ -548,3 +548,37 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar);
   else montar();
 })();
+
+
+/* Contagem invisível de acessos (27/12/2026, pedido do Gilson): um sinal discreto no carregamento
+   da página avisa a VM (pela Function /api/visita) que alguém abriu o boletim, para ele poder
+   perguntar "quantas pessoas acessaram hoje". Condição expressa dele: NADA aparece na página —
+   este bloco não cria elemento, não muda texto nem layout; só envia o sinal. Um sinal por sessão
+   e página (sessionStorage); a VM ainda deduplica o mesmo visitante por 30 min. O bloco mora no
+   fim do atualizar.js pelo mesmo motivo das manchetes clicáveis: arquivo .js novo na raiz não
+   é copiado pelo build da Cloudflare. */
+(function () {
+  "use strict";
+  try {
+    var chave = "pn-visita:" + location.pathname;
+    if (sessionStorage.getItem(chave)) return;
+    sessionStorage.setItem(chave, "1");
+    var sec = document.querySelector("section.edition");
+    var corpo = JSON.stringify({
+      pagina: location.pathname || "/",
+      edicao: sec ? sec.id || "" : "",
+      ancora: location.hash ? location.hash.slice(1, 120) : ""
+    });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("/api/visita", new Blob([corpo], { type: "application/json" }));
+    } else {
+      fetch("/api/visita", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: corpo,
+        keepalive: true,
+        credentials: "omit"
+      }).catch(function () {});
+    }
+  } catch (e) {}
+})();

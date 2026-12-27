@@ -442,3 +442,12 @@ O Gilson pediu: "Não salve áudios com mais de 7 dias" e "Limpe os áudios do G
 
   Log em `logs/enxugar-git.log`. Depois disso, **os hashes de commit antigos mudam**: não estranhe.
 - Esses dois scripts são a única exceção combinada às regras de "nunca `rm`" e "nunca `git push --force`". Nas edições, continua proibido apagar ou forçar qualquer coisa.
+
+
+## Contagem invisível de acessos (27 de dezembro de 2026)
+
+- Pedido do Gilson: saber "quantas pessoas acessaram hoje" **sem mostrar contador nenhum** — nada de número, selo ou texto novo na página. Só ele consulta, perguntando à Clara.
+- Quem conta é o bloco **"Contagem invisível" no fim do `atualizar.js`** (IIFE depois da das manchetes clicáveis): um sinal discreto (`sendBeacon`) no carregamento de cada página para `POST /api/visita`, um por sessão e página. Ele **não cria elemento nem muda o visual**.
+- A Function `functions/api/visita.js` repassa para a VM (`pn-gatilho.py`, `POST /visita`, com o segredo de sempre), levando o IP e o navegador do visitante. A VM grava em `~/PixelNexo-Noticias-voz/status/visitas/visitas-<dia Bahia>.jsonl`: hora (Bahia), página, edição, aparelho simples (celular/tablet/computador/robô), navegador e um **hash curto do visitante** (segredo + IP + navegador). **O IP não fica guardado.**
+- O mesmo visitante repetido em menos de 30 min conta uma vez só (deduplicação na VM).
+- Consulta: `python3 ~/PixelNexo-Noticias-voz/scripts/pn-visitas.py [AAAA-MM-DD]` na VM mostra acessos, visitantes únicos estimados e a quebra por página/aparelho. Também existe `GET /visitas?dia=` no gatilho (com segredo).
