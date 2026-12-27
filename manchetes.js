@@ -91,7 +91,7 @@
     if (location.hash && location.hash.length > 1) {
       var alvo = null;
       try { alvo = document.querySelector(location.hash); } catch (e) { alvo = null; }
-      if (alvo) setTimeout(function () { alvo.scrollIntoView(); }, 60);
+      if (alvo) setTimeout(function () { try { alvo.scrollIntoView(); } catch (e) {} }, 60);
     }
   }
 
