@@ -401,6 +401,16 @@ Em 1º de dezembro de 2026 o Gilson autorizou a inclusão automática, desde já
 - O clique no botão só dispara a busca depois de login no Cloudflare Access (e-mail + código, só os dois e-mails do Gilson). A Function `/api/atualizar` (em `functions/`) chama o gatilho da VM (`pn-gatilho`, só em 127.0.0.1, via túnel, com segredo). Não mexa em `functions/`, no túnel nem no Access.
 - A hora e a origem ("por você" ou "automática") vêm de `~/PixelNexo-Noticias-voz/status/ultima.json`, gravado pelo `edicao.sh` no fim de cada rodada. Não edite.
 
+## Manchetes clicáveis: âncora por notícia e sumário da edição (27 de dezembro de 2026)
+
+O Gilson pediu em 27/12/2026: clicar numa manchete leva direto àquela notícia.
+
+- Quem faz isso é o `manchetes.js`, carregado pela tag `<script src="manchetes.js" defer></script>` no fim do `<body>` do `index.html`, junto da tag do `atualizar.js`. **Ao reescrever o index (edição 7h, 14h, 19h ou extra), mantenha essa tag.** Se ela sumir, o `edicao.sh` religa sozinho. Não crie o sumário nem as âncoras na mão no HTML.
+- O script cria o próprio CSS e os próprios blocos (mesmo padrão do `atualizar.js`): cada `<article class="item">` ganha `id` com o slug do título (`h2`) — minúsculas, sem acento, palavras separadas por hífen, até ~60 letras; slug repetido ganha `-2`, `-3`… Se o `<article>` já tiver `id` no HTML, ele é respeitado.
+- No topo de cada `<section class="edition">`, logo depois do `.edition-head`, o script monta um sumário "Nesta edição" só com as manchetes daquela edição, cada uma ligando para `#<slug>` da sua notícia na mesma página. Assim, `https://noticias.pixelnexo.com.br/#<slug>` abre a página já posicionada naquela notícia.
+- **Não quebre o áudio:** o `manchetes.js` só acrescenta o `id` no `<article>` e o sumário na seção; ele não mexe no texto, na ordem dos itens nem nos botões de ouvir. O player individual de cada notícia (Piper, `audio/item-NN.mp3` pela ordem dos `<article>`) e o "Ouvir o Boletim de Notícias" (ouvir todas em sequência) continuam exatamente como estão. A ordem dos `<article>` continua mandando no número do MP3.
+- As páginas de arquivo (`AAAA-MM-DD.html` de dias anteriores) não ganham a tag: a regra vale para o `index.html` a partir da edição das 7h de 27/12/2026.
+
 ## Entrevistas por escrito (4 de dezembro de 2026)
 
 O Gilson pediu um aplicativo de entrevista: ele manda perguntas, a pessoa responde **por escrito**, e as respostas viram notícia. Só ele usa o painel.
