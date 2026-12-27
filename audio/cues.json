@@ -1,29 +1,64 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 3.579229,
-    "duration": 3.579229
+    "end": 3.521179,
+    "duration": 3.521179
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 4.079,
-      "end": 31.358,
-      "duration": 27.279
+      "start": 4.021,
+      "end": 28.931,
+      "duration": 24.91
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 32.008,
-      "end": 65.534,
-      "duration": 33.526
+      "start": 29.581,
+      "end": 59.542,
+      "duration": 29.96
+    },
+    {
+      "index": 2,
+      "file": "item-03",
+      "start": 60.192,
+      "end": 84.823,
+      "duration": 24.631
+    },
+    {
+      "index": 3,
+      "file": "item-04",
+      "start": 85.473,
+      "end": 108.944,
+      "duration": 23.47
+    },
+    {
+      "index": 4,
+      "file": "item-05",
+      "start": 109.594,
+      "end": 137.323,
+      "duration": 27.73
+    },
+    {
+      "index": 5,
+      "file": "item-06",
+      "start": 137.973,
+      "end": 165.728,
+      "duration": 27.755
+    },
+    {
+      "index": 6,
+      "file": "item-07",
+      "start": 166.378,
+      "end": 199.626,
+      "duration": 33.248
     }
   ],
-  "total": 65.884,
+  "total": 199.976,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-27",
-  "itens": 2,
-  "versao": "20261227-094326"
+  "itens": 7,
+  "versao": "20261227-165450"
 }
