@@ -2,7 +2,7 @@
 // Páginas do boletim (index, AAAA-MM-DD.html) e edicoes.json: rede primeiro (sem cache HTTP), cache só se estiver offline.
 // atualizar.js e clima.json (botão Atualizar, manchetes clicáveis e previsão do tempo): rede primeiro.
 // Fontes e ícones: cache primeiro. Áudio: rede primeiro.
-const VERSION = "pn-v117-2026-12-28-canal-whatsapp";
+const VERSION = "pn-v118-2026-12-28-19h";
 const STATIC = [
   "./",
   "./index.html",
