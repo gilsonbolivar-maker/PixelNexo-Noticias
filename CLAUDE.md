@@ -451,3 +451,10 @@ O Gilson pediu: "Não salve áudios com mais de 7 dias" e "Limpe os áudios do G
 - A Function `functions/api/visita.js` repassa para a VM (`pn-gatilho.py`, `POST /visita`, com o segredo de sempre), levando o IP e o navegador do visitante. A VM grava em `~/PixelNexo-Noticias-voz/status/visitas/visitas-<dia Bahia>.jsonl`: hora (Bahia), página, edição, aparelho simples (celular/tablet/computador/robô), navegador e um **hash curto do visitante** (segredo + IP + navegador). **O IP não fica guardado.**
 - O mesmo visitante repetido em menos de 30 min conta uma vez só (deduplicação na VM).
 - Consulta: `python3 ~/PixelNexo-Noticias-voz/scripts/pn-visitas.py [AAAA-MM-DD]` na VM mostra acessos, visitantes únicos estimados e a quebra por página/aparelho. Também existe `GET /visitas?dia=` no gatilho (com segredo).
+
+## Canal oficial no WhatsApp (28 de dezembro de 2026)
+
+- O Gilson criou o canal oficial do PixelNexo Notícias no WhatsApp em 28/12/2026: `https://whatsapp.com/channel/0029VbEunkJICVfuXq2DfK0L`.
+- O convite permanente fica só na página inicial e é montado pelo bloco **"Canal oficial no WhatsApp" no fim do `atualizar.js`**: uma faixa discreta no rodapé, depois da navegação do arquivo e antes do contato, com o texto "Siga o PixelNexo Notícias no WhatsApp" ligando para o canal. Não coloque a faixa à mão no HTML e não recrie arquivo `.js` separado sem garantir que ele entra no build da Cloudflare.
+- O canal é divulgação. **Não poste nada dentro dele**: quem posta é o Gilson, pelo WhatsApp dele.
+- Os agendamentos das edições incluem o convite com o link na legenda/divulgação do story, mas a entrega dos relatos continua no chat principal + Messenger, sem WhatsApp; o adesivo de link do story continua apontando para o site.

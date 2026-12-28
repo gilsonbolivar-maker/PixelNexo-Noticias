@@ -582,3 +582,64 @@
     }
   } catch (e) {}
 })();
+
+/* Canal oficial no WhatsApp (28/12/2026, pedido do Gilson): convite permanente e discreto
+   para o canal do PixelNexo Notícias, só na página inicial. O bloco mora no fim do
+   atualizar.js pelo mesmo motivo das manchetes clicáveis e da contagem invisível:
+   arquivo .js novo na raiz não é copiado pelo build da Cloudflare. A faixa entra no
+   rodapé, depois da navegação do arquivo e antes do contato, para não empurrar as
+   edições. Quem posta dentro do canal é o Gilson, pelo WhatsApp dele. */
+(function () {
+  "use strict";
+
+  var URL_CANAL = "https://whatsapp.com/channel/0029VbEunkJICVfuXq2DfK0L";
+
+  function ehPaginaInicial() {
+    var p = location.pathname || "/";
+    return p === "/" || p.endsWith("/index.html");
+  }
+
+  function css() {
+    if (document.getElementById("pn-canal-whatsapp-css")) return;
+    var s = document.createElement("style");
+    s.id = "pn-canal-whatsapp-css";
+    s.textContent =
+      ".pn-canal-whatsapp{margin:1rem 0 0}" +
+      ".pn-canal-link{display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;border:1px solid var(--rule,rgba(245,197,24,.35));border-radius:14px;background:rgba(245,197,24,.05);color:var(--body,#F3EEE4);text-decoration:none}" +
+      ".pn-canal-link:hover,.pn-canal-link:focus-visible{border-color:var(--gold,#F5C518);background:rgba(245,197,24,.09);outline:none}" +
+      ".pn-canal-link svg{flex:0 0 auto;width:27px;height:27px;color:var(--gold,#F5C518)}" +
+      ".pn-canal-texto{display:block;min-width:0}" +
+      ".pn-canal-texto strong{display:block;font:800 .92rem 'Montserrat',sans-serif;letter-spacing:.01em;color:var(--ink,#fff)}" +
+      ".pn-canal-texto small{display:block;margin-top:.16rem;font-size:.93rem;line-height:1.35;color:var(--muted,#C9C0B3)}" +
+      ".pn-canal-seta{margin-left:auto;color:var(--gold,#F5C518);font-size:1.65rem;line-height:1}";
+    document.head.appendChild(s);
+  }
+
+  function montar() {
+    if (!ehPaginaInicial() || document.getElementById("pn-canal-whatsapp")) return;
+    css();
+
+    var aside = document.createElement("aside");
+    aside.id = "pn-canal-whatsapp";
+    aside.className = "pn-canal-whatsapp";
+    aside.setAttribute("aria-label", "Canal oficial do PixelNexo Notícias no WhatsApp");
+    aside.innerHTML =
+      '<a class="pn-canal-link" href="' + URL_CANAL + '" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1.9.4 1.8 1 2.6 1.1 1.6 2.5 2.9 4.2 3.7 1.6.6 2.2.7 2.9.6.6-.1 1.4-.6 1.6-1.2.2-.5.2-1 .1-1.1l-.6-.2z"/></svg>' +
+      '<span class="pn-canal-texto"><strong>Siga o PixelNexo Notícias no WhatsApp</strong>' +
+      '<small>Receba as edições no canal oficial</small></span>' +
+      '<span class="pn-canal-seta" aria-hidden="true">›</span></a>';
+
+    var arquivo = document.querySelector(".archive-nav");
+    var contato = document.getElementById("contato");
+    if (arquivo && arquivo.parentNode) arquivo.parentNode.insertBefore(aside, arquivo.nextSibling);
+    else if (contato && contato.parentNode) contato.parentNode.insertBefore(aside, contato);
+    else {
+      var pagina = document.querySelector(".page") || document.body;
+      if (pagina) pagina.appendChild(aside);
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar);
+  else montar();
+})();
