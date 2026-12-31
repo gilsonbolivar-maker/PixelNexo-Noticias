@@ -1,57 +1,92 @@
 {
   "intro": {
     "start": 0.0,
-    "end": 3.614059,
-    "duration": 3.614059
+    "end": 3.567619,
+    "duration": 3.567619
   },
   "items": [
     {
       "index": 0,
       "file": "item-01",
-      "start": 4.114,
-      "end": 56.76,
-      "duration": 52.646
+      "start": 4.068,
+      "end": 50.526,
+      "duration": 46.458
     },
     {
       "index": 1,
       "file": "item-02",
-      "start": 57.41,
-      "end": 98.064,
-      "duration": 40.653
+      "start": 51.176,
+      "end": 91.202,
+      "duration": 40.026
     },
     {
       "index": 2,
       "file": "item-03",
-      "start": 98.714,
-      "end": 144.092,
-      "duration": 45.379
+      "start": 91.852,
+      "end": 145.927,
+      "duration": 54.074
     },
     {
       "index": 3,
       "file": "item-04",
-      "start": 144.742,
-      "end": 188.286,
-      "duration": 43.544
+      "start": 146.577,
+      "end": 185.893,
+      "duration": 39.316
     },
     {
       "index": 4,
       "file": "item-05",
-      "start": 188.936,
-      "end": 232.817,
-      "duration": 43.881
+      "start": 186.543,
+      "end": 230.145,
+      "duration": 43.602
     },
     {
       "index": 5,
       "file": "item-06",
-      "start": 233.467,
-      "end": 264.043,
-      "duration": 30.576
+      "start": 230.795,
+      "end": 283.383,
+      "duration": 52.588
+    },
+    {
+      "index": 6,
+      "file": "item-07",
+      "start": 284.033,
+      "end": 324.431,
+      "duration": 40.398
+    },
+    {
+      "index": 7,
+      "file": "item-08",
+      "start": 325.081,
+      "end": 370.437,
+      "duration": 45.355
+    },
+    {
+      "index": 8,
+      "file": "item-09",
+      "start": 371.087,
+      "end": 414.05,
+      "duration": 42.964
+    },
+    {
+      "index": 9,
+      "file": "item-10",
+      "start": 414.7,
+      "end": 459.173,
+      "duration": 44.473
+    },
+    {
+      "index": 10,
+      "file": "item-11",
+      "start": 459.823,
+      "end": 490.422,
+      "duration": 30.599
     }
   ],
-  "total": 264.393,
+  "total": 490.772,
   "pause_between_items": 0.65,
   "pause_after_intro": 0.5,
   "dia": "2026-12-31",
-  "itens": 6,
-  "versao": "20261231-095117"
+  "itens": 11,
+  "versao": "20261231-164838"
 }
